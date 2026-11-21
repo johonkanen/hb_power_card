@@ -1,0 +1,120 @@
+# Half-bridge power card – research
+
+Started 2026-11-21. Goal (user): a **half-bridge daughter card** that stands vertically on the baseboard and carries
+**both switches and their gate drivers**, plus local DC-link / half-bridge capacitors, so that the baseboard no
+longer routes switch nodes and gate loops. Device technology open: GaN, SiC or IGBT.
+
+Starting point: the user's GaN totem-pole switch card v3 (Proteus, 2022), CADCAM in
+`reference/gan_totempole_sw_card_v3/`. First target system: the AC PSU (`~/dev/ac_psu_kicad`, v5 layout).
+
+## 1. What the AC PSU needs (from ~/dev/ac_psu_kicad, 2026-11-21)
+
+Today: 12 × Wolfspeed C3M0065090D (900 V, 65 mΩ, TO-247-3 without Kelvin source), standing vertically in the
+baseboard and clamped to two heatsink walls (photo `reference/built_unit_iso_heatsink.jpg`: ISO-side wall,
+clamp bar with screws over the packages, three gate-drive cards in front).
+
+| Half bridge | Switches | Bus | Domain | Known operating point |
+|---|---|---|---|---|
+| AFE leg 1 | Q1 (hi) / Q2 (lo) | DC+ / PGND ≤ 450 V | primary | ? |
+| AFE leg 2 | Q3 / Q4 | DC+ / PGND | primary | ? |
+| DAB primary | Q9 / Q10 | DC+ / PGND | primary | 66 kHz, 20–25 A peak, 10–12 A RMS |
+| DAB secondary | Q11 / Q12 | ISODC+ / ISOPGND ≤ 410 V | ISO | 66 kHz, 20–25 A peak, 10–12 A RMS |
+| Inverter leg 1 | Q5 / Q6 | ISODC+ / ISOPGND | ISO | ? (output ≤ 290 Vrms) |
+| Inverter leg 2 | Q7 / Q8 | ISODC+ / ISOPGND | ISO | ? |
+
+Six identical half bridges, so **one card design × 6** is the attraction.
+
+Facts that shape the card:
+- **Today's gate-drive cards are not half-bridge cards.** J1 drives both AFE low sides (G2, G4), J2 both AFE high
+  sides (G1, G3), J8 both inverter high sides (Q5, Q7), J6 both inverter low sides (Q6, Q8); only J3 (DAB primary)
+  and J4 (DAB secondary) drive one half bridge. So a half-bridge card regroups the channels: the baseboard PWM
+  and isolator assignment changes with it.
+- Baseboard headers J1–J4, J6, J8: 2×24 at 1.27 mm, footprint "Pins15-48". Pins 15–40 carry the switch source
+  and gate nets **down** to the TO-247s, 43/44 the two PWMs, 45 5 V, 46 GND, 47 PWM_TRANS (gate-supply transformer
+  drive), 48 15 V; 25 / 39 carry SDM_RAW_VOLTAGE on some headers (open item in the gate-drive repo).
+- Current shunts sit in switch paths: R48 (AFE, in the G1 source path), R64 (DAB secondary, low-side return
+  DAB_GROUND → ISOPGND), R91 (inverter output, Q7_S path), each read by an ADuM7701 sigma-delta modulator on the
+  baseboard through 12.4 Ω / RC filters. Moving the switch to a card moves or splits these sense paths.
+- Gate drive today (repo `~/dev/ac_psu_gate_drive`, board gate_drive_power_asym_fb_v3_ee10): Si8271 per switch,
+  IXDD609 driving an EE10 gate-supply transformer from PWM_TRANS, rails +14.5…16 V / −3…−4.5 V.
+- Card PWM inputs come from the baseboard's reinforced isolators, i.e. they are already in the power domain
+  (primary or ISO). The **card is one domain**; the reinforced barrier stays on the baseboard. Only the
+  per-switch gate isolation (functional) and the device-tab-to-heatsink insulation (basic, 2.5 mm class to PE)
+  are on or at the card.
+- Standard: IEC 61010-1, PD2, insulation targets 5.0 mm reinforced / 2.5 mm basic (see ac_psu
+  CTRL_ISOLATION_PLAN.md).
+
+## 2. Reference: GaN totem-pole switch card v3 (CADCAM read 2026-11-21)
+
+- **Board:** 32.9 × 48.3 mm, 2 layers, 1.48 mm FR4, 35 µm copper. Tracks down to 0.152 mm.
+- **Connector J9:** 2×25 at 1.27 mm, the same header family as the AC PSU baseboard but with **pins 1–14 used**:
+  | Pins | Net |
+  |---|---|
+  | 1–12 | DC+ |
+  | 15–26 | switch node (SIC_HI_SOURCE) |
+  | 29–40 | DC− (SIC_LO_SOURCE) |
+  | 43 / 50 | PWM_HI / PWM_LO |
+  | 44 | 5 V (logic side of the drivers) |
+  | 47 | PWM_TRANS (gate-supply transformer drive) |
+  | 48 | 15 V (transformer driver supply) |
+  | 49 | GND (logic) |
+  | 45, 46 | not connected |
+  So the power already went through the header: 12 pins per power net. At roughly 1 A per 1.27 mm pin this is
+  ≈ 12 A per net, below the DAB's 20–25 A peak / 10–12 A RMS with margin. **The AC PSU card needs a different
+  power connection** (2.54 mm pins, press-fit or solder tabs, or bus bars).
+- **Switches GAN1 / GAN2:** SMD, one 5.81 × 0.84 mm drain strip, one 4.24 × 0.84 mm source strip 3.6 mm away, and
+  two 0.84 mm gate / source-sense corner pads. That looks like a GaN Systems GaNPX package (e.g. GS66508T,
+  top-side cooled); **to confirm with the user.** Gate to source resistors R6 / R8.
+- **Gate drivers DRV1 / DRV2:** 8-pin, pinout matches **Si8271** (1 VI, 2 VDDI, 3 GNDI, 4 EN, 5 GNDA, 6 VO+,
+  7 VO−, 8 VDDA): separate turn-on / turn-off resistors (R5 / R2, R7 / R4). Inferred from the netlist, not
+  confirmed.
+- **Gate supply:** DRV3, 9 pins with pin 9 = exposed pad on GND, pinout matches **IXDD609** (1/8 VCC, 2 IN, 4/5 GND,
+  6/7 OUT), driving a transformer from PWM_TRANS. The transformer is off-card or a fly-lead part: single-pin pads
+  J1–J7 with diodes D1–D4 make each driver's split rail (DRV_VCC / DRV_RET around the source, C1 / C2 and C3 / C4,
+  bleed R9 / R10). Same scheme as today's AC PSU gate-drive card (yellow transformers in the photo).
+- **Half-bridge capacitors:** C7, C8 (pads 1.40 × 5.26 mm, 5.2 mm apart: a large MLCC, about 2220) from DC+ to
+  DC−, right beside the GaN pair. That's the commutation loop on the card, as intended for the new card.
+- **Test / wire pads:** J5 switch node, J8 DC−.
+
+## 3. Design space (to research)
+
+1. **Devices.** For 450 V bus, 66 kHz, 25 A peak:
+   - **GaN 650 V** (top-cooled SMD): best switching, but 650 V margin at 450 V plus ringing has to be checked.
+     Needs very tight gate loops and a precise negative or zero turn-off.
+   - **SiC 650/750/900/1200 V**: TO-247-4 (Kelvin source, same heatsink mounting as today), or top-side-cooled
+     SMD (TOLT, QDPAK, D2PAK-7 bottom-cooled through the board does not suit a vertical card on a heatsink).
+     Today's C3M0065090D is the baseline.
+   - **IGBT**: possible for the inverter legs at low frequency, **not** for the 66 kHz DAB (tail current).
+     One card design for all six bridges would rule IGBT out unless the card takes either footprint.
+2. **Mechanics.** Card parallel to the heatsink wall, devices on the heatsink face of the card, pressed by the
+   existing clamp bar or spring clips; or TO-247 legs bent 90° through the card. Card height limited by the
+   heatsink and the lid (measurement needed). Insulating pad between tab and heatsink (heatsink = PE?).
+3. **Power connection to the baseboard:** DC+ / DC− / switch node. Pin count and current per pin, or a soldered
+   tab or bus bar. Switch node: to the baseboard (filters, DAB transformer leads) or **straight off the card**
+   (blade tab on the card for the DAB transformer lead, as in v5 step 11).
+4. **Local capacitors:** film or MLCC on the card, sized for HF ripple; bulk stays on the baseboard.
+5. **Gate drive:** keep Si8271 + transformer supply (proven on the built unit), or a dual isolated driver with
+   bootstrap / isolated DC/DC module per card. Miller clamp / negative bias depending on device.
+6. **Current sense:** shunt and ADuM7701 on the card (only clock / data cross the connector), or Kelvin lines
+   through the connector (noise; the built board's measurements were noisy).
+7. **Fit to the AC PSU v5/v6 baseboard:** which headers stay, what the baseboard loses (power-stage pours,
+   Q5_S / Q7_S switch-node copper near the routing passage), and what it means for the Proteus parity checks.
+
+## 4. Questions for the user
+
+1. GaN part on the v3 card and how the card behaved (built? switching frequency, voltage, current reached)?
+2. AFE and inverter switching frequencies and currents.
+3. Mechanical: free height above the TO-247 tops to the heatsink top / lid, distance from the heatsink face to
+   the gate cards, heatsink potential (PE?).
+4. Is this card for the AC PSU only, or also for other projects (the GaN bridge, the tube PSU)?
+5. Should this live in its own GitHub repo, as `ac_psu_gate_drive` does? (Local repo only for now.)
+
+## 5. Plan
+
+- Phase 1 – requirements and reference (this file, sections 1–2): done for what the repo shows; the questions above
+  fill the gaps.
+- Phase 2 – device survey: candidates in each technology with price and stock (JLC / Mouser / DigiKey), losses at
+  the DAB operating point, package and mounting.
+- Phase 3 – card concept: mechanics drawing, connector, gate drive, capacitors, sense; two or three variants with
+  a recommendation.
+- Phase 4 – baseboard impact on the AC PSU (v5 vs a v6), then the decision.
