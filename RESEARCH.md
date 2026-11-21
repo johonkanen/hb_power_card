@@ -102,6 +102,10 @@ Facts that shape the card:
 
 ## 4. Questions for the user
 
+User 2026-11-21: "The board was designed for 65mOhm sic part so anything in that range should work." Device
+target for the survey: **R_DS(on) about 50–80 mΩ class** (the AC PSU's thermal and current design assumes
+C3M0065090D, 65 mΩ at 25 °C).
+
 1. GaN part on the v3 card and how the card behaved (built? switching frequency, voltage, current reached)?
 2. AFE and inverter switching frequencies and currents.
 3. Mechanical: free height above the TO-247 tops to the heatsink top / lid, distance from the heatsink face to
@@ -109,11 +113,37 @@ Facts that shape the card:
 4. Is this card for the AC PSU only, or also for other projects (the GaN bridge, the tube PSU)?
 5. Should this live in its own GitHub repo, as `ac_psu_gate_drive` does? (Local repo only for now.)
 
-## 5. Plan
+## 5. Device survey – first pass (2026-11-21)
+
+Details, tables and sources: `survey/sic.md`, `survey/gan.md` (research agents; stock and prices are snapshots,
+items marked unverified need a datasheet check before any decision).
+
+- **Size by hot R_DS(on), not the 25 °C figure.** Today's C3M0065090D is about 85–95 mΩ hot: 11–14 W per switch at
+  12 A RMS. SiC G2 parts at 40–50 mΩ give 7–10 W; GaN roughly doubles hot, so GaN needs the **25–35 mΩ class** to
+  match, and 50–70 mΩ GaN only suits lighter legs.
+- **Use a Kelvin-source part** (TO-247-4 or a top-side-cooled SMD): the DAB turns off at 20–25 A.
+- **Voltage:** 650 V on a 450 V bus is 69 % before overshoot. Prefer 750 V SiC (or 1200 V); 650 V GaN relies on
+  its 750–900 V transient ratings and a tight loop.
+- **Gate drive decides as much as the device:**
+  - runs on today's +15 / −4 V rails: Wolfspeed C4MS065120K (TO-247-4, 1200 V, in stock), C3M0075120K,
+    C3M0060065K (650 V), E4M0045075U2 (top-side cooled U2, availability unclear);
+  - Infineon CoolSiC G2 (IMZA75R050M2H / 040M2H, IMLT65R040M2H TOLT) wants +18 V / 0 V;
+  - GaN cascode (Renesas TP65H030G4PRS / TP65H070G4RS, TOLT) reuses the Si8271 + split rail at +12 / 0 V;
+  - e-mode GaN (GS66516T) needs a +6 V rail; integrated GaN (TI LMG3522, Navitas GaNSafe) replaces the Si8271 and
+    brings fast short-circuit protection (useful for the inverter legs).
+- **Mechanics fork for phase 3:** TO-247-4 through the card (screw / clamp bar as today; drain–source lead gap at
+  the body about 1.3 mm, below 2.5 mm at 450 V, needs lead forming, a slot or a high-creepage variant), or a
+  top-side-cooled SMD on the heatsink face of the card (pad is at drain or source potential: insulating TIM and a
+  spring / clamp fixture; flatter card, shortest loops).
+- Shortlist for phase 3: **C4MS065120K** (drop-in on today's rails), **IMZA75R050M2H** (best switching, +18 V),
+  **E4M0045075U2 / IMLT65R040M2H** (top-side cooled SiC), **TP65H030G4PRS** (GaN, reuses the drive),
+  **LMG3522R030** (GaN with protection).
+
+## 6. Plan
 
 - Phase 1 – requirements and reference (this file, sections 1–2): done for what the repo shows; the questions above
   fill the gaps.
-- Phase 2 – device survey: candidates in each technology with price and stock (JLC / Mouser / DigiKey), losses at
+- Phase 2 – device survey (first pass done 2026-11-21, section 5): candidates in each technology with price and stock (JLC / Mouser / DigiKey), losses at
   the DAB operating point, package and mounting.
 - Phase 3 – card concept: mechanics drawing, connector, gate drive, capacitors, sense; two or three variants with
   a recommendation.
