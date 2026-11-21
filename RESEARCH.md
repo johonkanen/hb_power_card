@@ -139,12 +139,65 @@ items marked unverified need a datasheet check before any decision).
   **E4M0045075U2 / IMLT65R040M2H** (top-side cooled SiC), **TP65H030G4PRS** (GaN, reuses the drive),
   **LMG3522R030** (GaN with protection).
 
+## 5a. Decision: top-side-cooled TOLT, IMLT65R040M2H (user 2026-11-21)
+
+User: "use the tolt package like this one" (Infineon IMLT65R040M2H datasheet rev 2.0, 2024-05-02, copied to
+`reference/datasheets/`). This settles the mechanics fork: SMD switches on the face of the card that faces the
+heatsink. No TO-247 leads, so the drain–source lead-gap problem is gone.
+
+Data from the datasheet:
+
+- **Package:** PG-HDSOP-16 (TOLT). Body 9.7–10.1 × 10.0–10.3 mm, 15.0 mm over the leads, 2.25–2.35 mm high,
+  gull-wing leads at 1.2 mm pitch.
+  - **Pins 1–6:** power source. **Pin 7:** driver (Kelvin) source. **Pin 8:** gate.
+  - **Pins 9–16 and the top tab:** drain. The source and driver-source pins must not be swapped.
+- **Footprint:** pads 0.8 × 2.7 mm, 16 of them, pitch 1.2 mm; the two pad rows are 13.7 mm apart (centre to
+  centre).
+  - Drain is on one row and source / gate on the other, which leaves about 11 mm between drain and source copper
+    on the PCB.
+  - Gate and Kelvin source sit at the end of the source row, away from drain.
+- **Top tab is at drain potential and has no insulation rating** (V_ISO "n.a.").
+  - High-side tab = DC+; low-side tab = switch node.
+  - Needs an insulating TIM rated for the working voltage, and a spring or clamp fixture (no screw hole).
+  - The switch-node tab couples to the earthed heatsink, roughly 20 pF for a 10 × 10 mm pad through 0.2 mm TIM
+    (estimate). That is a common-mode path: keep the tab area small and the switch-node copper minimal.
+- **Ratings:**
+  - V_DSS 650 V. Infineon recommends ≤ 80 % of ratings, i.e. 520 V, so a 450 V bus leaves about 70 V for
+    overshoot. Keep the commutation loop tight and the local decoupling right at the pins.
+  - dv/dt 200 V/ns; I_D 57 A (T_c 25 °C), 40 A (T_c 100 °C); I_DM 143 A.
+  - Avalanche only 4.9 A / 132 mJ single pulse, so do not count on avalanche.
+- **R_DS(on):** 40 typ / 49 max mΩ at 18 V and 25 °C; 52 mΩ typ at 15 V and 25 °C; 65 mΩ typ at 18 V and 175 °C.
+  R_th(j-c) 0.56 K/W max.
+- **Gate:** recommended +18 V / 0 V; static −7 / +23 V, transient −10 / +25 V; V_GS(th) 4.5 V typ (3.5–5.6).
+  Q_G 28 nC; R_G,int 3.4 Ω. The datasheet states it resists parasitic turn-on with 0 V off.
+- **Switching:** E_on / E_off 30 / 16 µJ at 400 V, 22.9 A, R_G 1.8 Ω (TO-263-7 4-pin measurement).
+  Q_oss 53 nC, E_oss 7.2 µJ at 400 V.
+
+Consequences for phase 3:
+
+1. **Losses at 12 A RMS (DAB):** I²R with 55–65 mΩ hot at +18 V gives 8–9.5 W per switch. On today's +15 V rail
+   it is about 80–85 mΩ hot (scaled from the 25 °C ratio), 11.5–12 W. That is no better than the C3M0065090D.
+   **So the card needs a +18 V gate rail** (either +18 / 0 V or +18 / −3 V).
+2. **Thermal:** R_th(j-c) 0.56 K/W plus TIM about 0.5–1 K/W (10 × 10 mm, 0.2 mm, 3 W/m·K gives 0.67 K/W) is
+   about 1.1–1.6 K/W junction to heatsink: 10–15 K above the heatsink at 9 W.
+3. **Geometry:** the card stands vertically with its switch face pressed against the heatsink wall.
+   - Everything else on that face must be lower than the switch height (2.3 mm minus TIM compression), or the
+     heatsink needs a relief.
+   - Gate drivers, decoupling caps and the connector therefore go on the other face, or on the heatsink face below
+     the heatsink edge.
+4. **Clamping:** one spring clip or bar per switch, or a bar across both switches of the leg, pressing through
+   the card (holes beside the package) or over the card's back. Check the TOLT clip application note.
+5. **Voltage margin:** stays at 650 V. If 70 V of overshoot room proves too little, look for a 750 V TOLT or
+   Q-DPAK (IMDQ75R060M2H at 750 V; stock was 0 at DigiKey and 52 at JLC on 2026-11-21).
+6. **Stock (2026-11-21, `survey/stock.md`):** IMLT65R040M2H DigiKey 3061 at $9.23 (qty 10 $6.30), JLC 52 at
+   $9.17. Same footprint and package: IMLT65R060M2H (JLC 88) and IMLT65R026M2H (JLC 10).
+
 ## 6. Plan
 
 - Phase 1 – requirements and reference (this file, sections 1–2): done for what the repo shows; the questions above
   fill the gaps.
 - Phase 2 – device survey (first pass done 2026-11-21, section 5): candidates in each technology with price and stock (JLC / Mouser / DigiKey), losses at
   the DAB operating point, package and mounting.
-- Phase 3 – card concept: mechanics drawing, connector, gate drive, capacitors, sense; two or three variants with
+- Phase 3 – card concept (device chosen: IMLT65R040M2H TOLT, section 5a): mechanics drawing, connector, gate drive, capacitors, sense; two or three variants with
   a recommendation.
 - Phase 4 – baseboard impact on the AC PSU (v5 vs a v6), then the decision.
