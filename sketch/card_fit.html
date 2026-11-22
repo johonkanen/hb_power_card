@@ -67,7 +67,10 @@ figcaption{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
 .dabonly{fill:var(--paper);stroke:var(--dcn);stroke-dasharray:.8 .5;stroke-width:.25}
 .lug{fill:var(--sw)}.rapin{fill:none;stroke:var(--dcn);stroke-width:1.0}.dcnbody{stroke:var(--dcn)}.wire{fill:none;stroke:var(--sw);stroke-width:1.6;stroke-linecap:round;opacity:.8}
 .screw{fill:var(--pe)}
-.petc{fill:var(--ctrl);fill-opacity:.12;stroke:var(--ink)}.pesc{fill:var(--tab);fill-opacity:.45;stroke:var(--ink);stroke-width:.2}
+.bbterm{stroke:var(--ink);stroke-width:.2;fill-opacity:.4}.bbterm.dcp{fill:var(--dcp)}.bbterm.dcn{fill:var(--dcn)}
+.ribbonhdr{fill:var(--ctrl);fill-opacity:.15;stroke:var(--ctrl);stroke-width:.25}
+.dcpterm{fill:var(--dcp);fill-opacity:.3;stroke:var(--dcp)}.dcnterm{fill:var(--dcn);fill-opacity:.3;stroke:var(--dcn)}
+.dcpwire{fill:none;stroke:var(--dcp);stroke-width:1.6;stroke-linecap:round;opacity:.8}.dcnwire{fill:none;stroke:var(--dcn);stroke-width:1.6;stroke-linecap:round;opacity:.8}
 .lead{stroke:var(--tab);stroke-width:.35;fill:none}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.8rem}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -83,7 +86,7 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <main>
 <header>
   <h1>Half-bridge card fit on the AC PSU heatsinks</h1>
-  <div class="meta"><span>concept draft 2 · 42 mm cards · Samtec PETC joint</span><span>2 × IMLT65R020M2H (TOLT)</span><span>all views to scale, mm</span><span>2026-11-22</span></div>
+  <div class="meta"><span>concept draft 3 · wired: screw terminals + ribbon</span><span>2 × IMLT65R020M2H (TOLT)</span><span>all views to scale, mm</span><span>2026-11-22</span></div>
   <p>Six vertical half-bridge cards, three per heatsink wall, replace the twelve TO-247s and six gate cards. Positions come from the v5 board file; card heights come from the 70 mm lid measurement. Rough sketch for review, not a layout.</p>
 </header>
 
@@ -98,92 +101,92 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
  <span><i class="sw-dot" style="background:var(--pe)"></i>PE (heatsink, lid, screws)</span>
  <span><i class="sw-dot" style="background:#8a5ac8"></i>insulating sheet</span>
 </div>
-  <div class="sheet-frame"><svg viewBox="-16 -80 141 172" class="dwg" role="img" aria-label="Top view of the baseboard power area with both heatsink walls and six cards">
-<rect x="-16.0" y="-71.7" width="141.0" height="154.7" class="board"/>
-<text x="-14" y="8.299999999999997" class="lbl muted">baseboard outline (ac_psu.kicad_pcb, v5), x ≥ −16 shown</text>
-<text x="-14" y="13.299999999999997" class="lbl muted">← board edge continues to x −128</text>
-<rect x="-13.7" y="85" width="133" height="6.0" class="hs"/>
-<rect x="-12.7" y="91" width="1.2" height="3" class="hs"/>
-<rect x="-9.3" y="91" width="1.2" height="3" class="hs"/>
-<rect x="-5.9" y="91" width="1.2" height="3" class="hs"/>
-<rect x="-2.5" y="91" width="1.2" height="3" class="hs"/>
-<rect x="0.9" y="91" width="1.2" height="3" class="hs"/>
-<rect x="4.3" y="91" width="1.2" height="3" class="hs"/>
-<rect x="7.7" y="91" width="1.2" height="3" class="hs"/>
-<rect x="11.1" y="91" width="1.2" height="3" class="hs"/>
-<rect x="14.5" y="91" width="1.2" height="3" class="hs"/>
-<rect x="17.9" y="91" width="1.2" height="3" class="hs"/>
-<rect x="21.3" y="91" width="1.2" height="3" class="hs"/>
-<rect x="24.7" y="91" width="1.2" height="3" class="hs"/>
-<rect x="28.1" y="91" width="1.2" height="3" class="hs"/>
-<rect x="31.5" y="91" width="1.2" height="3" class="hs"/>
-<rect x="34.9" y="91" width="1.2" height="3" class="hs"/>
-<rect x="38.3" y="91" width="1.2" height="3" class="hs"/>
-<rect x="41.7" y="91" width="1.2" height="3" class="hs"/>
-<rect x="45.1" y="91" width="1.2" height="3" class="hs"/>
-<rect x="48.5" y="91" width="1.2" height="3" class="hs"/>
-<rect x="51.9" y="91" width="1.2" height="3" class="hs"/>
-<rect x="55.3" y="91" width="1.2" height="3" class="hs"/>
-<rect x="58.7" y="91" width="1.2" height="3" class="hs"/>
-<rect x="62.1" y="91" width="1.2" height="3" class="hs"/>
-<rect x="65.5" y="91" width="1.2" height="3" class="hs"/>
-<rect x="68.9" y="91" width="1.2" height="3" class="hs"/>
-<rect x="72.3" y="91" width="1.2" height="3" class="hs"/>
-<rect x="75.7" y="91" width="1.2" height="3" class="hs"/>
-<rect x="79.1" y="91" width="1.2" height="3" class="hs"/>
-<rect x="82.5" y="91" width="1.2" height="3" class="hs"/>
-<rect x="85.9" y="91" width="1.2" height="3" class="hs"/>
-<rect x="89.3" y="91" width="1.2" height="3" class="hs"/>
-<rect x="92.7" y="91" width="1.2" height="3" class="hs"/>
-<rect x="96.1" y="91" width="1.2" height="3" class="hs"/>
-<rect x="99.5" y="91" width="1.2" height="3" class="hs"/>
-<rect x="102.9" y="91" width="1.2" height="3" class="hs"/>
-<rect x="106.3" y="91" width="1.2" height="3" class="hs"/>
-<rect x="109.7" y="91" width="1.2" height="3" class="hs"/>
-<rect x="113.1" y="91" width="1.2" height="3" class="hs"/>
-<rect x="116.5" y="91" width="1.2" height="3" class="hs"/>
-<text x="-13.7" y="98" class="lbl">primary heatsink (PE) — P domain</text>
-<rect x="-13.7" y="-79.7" width="133" height="6.0" class="hs"/>
-<rect x="-12.7" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="-9.3" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="-5.9" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="-2.5" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="0.9" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="4.3" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="7.7" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="11.1" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="14.5" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="17.9" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="21.3" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="24.7" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="28.1" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="31.5" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="34.9" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="38.3" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="41.7" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="45.1" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="48.5" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="51.9" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="55.3" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="58.7" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="62.1" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="65.5" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="68.9" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="72.3" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="75.7" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="79.1" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="82.5" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="85.9" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="89.3" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="92.7" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="96.1" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="99.5" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="102.9" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="106.3" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="109.7" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="113.1" y="-82.7" width="1.2" height="3" class="hs"/>
-<rect x="116.5" y="-82.7" width="1.2" height="3" class="hs"/>
-<text x="-13.7" y="-84.7" class="lbl">ISO heatsink (PE) — I domain</text>
+  <div class="sheet-frame"><svg viewBox="0 -80 125 172" class="dwg" role="img" aria-label="Top view of the baseboard power area with both heatsink walls and six cards">
+<rect x="0.0" y="-71.7" width="125.0" height="154.7" class="board"/>
+<text x="2" y="8.299999999999997" class="lbl muted">baseboard outline (ac_psu.kicad_pcb, v5), x ≥ 0 shown</text>
+<text x="2" y="13.299999999999997" class="lbl muted">← board edge continues to x −128</text>
+<rect x="13.2" y="85" width="106.1" height="6.0" class="hs"/>
+<rect x="14.2" y="91" width="1.2" height="3" class="hs"/>
+<rect x="17.6" y="91" width="1.2" height="3" class="hs"/>
+<rect x="21" y="91" width="1.2" height="3" class="hs"/>
+<rect x="24.4" y="91" width="1.2" height="3" class="hs"/>
+<rect x="27.8" y="91" width="1.2" height="3" class="hs"/>
+<rect x="31.2" y="91" width="1.2" height="3" class="hs"/>
+<rect x="34.6" y="91" width="1.2" height="3" class="hs"/>
+<rect x="38" y="91" width="1.2" height="3" class="hs"/>
+<rect x="41.4" y="91" width="1.2" height="3" class="hs"/>
+<rect x="44.8" y="91" width="1.2" height="3" class="hs"/>
+<rect x="48.2" y="91" width="1.2" height="3" class="hs"/>
+<rect x="51.6" y="91" width="1.2" height="3" class="hs"/>
+<rect x="55" y="91" width="1.2" height="3" class="hs"/>
+<rect x="58.4" y="91" width="1.2" height="3" class="hs"/>
+<rect x="61.8" y="91" width="1.2" height="3" class="hs"/>
+<rect x="65.2" y="91" width="1.2" height="3" class="hs"/>
+<rect x="68.6" y="91" width="1.2" height="3" class="hs"/>
+<rect x="72" y="91" width="1.2" height="3" class="hs"/>
+<rect x="75.4" y="91" width="1.2" height="3" class="hs"/>
+<rect x="78.8" y="91" width="1.2" height="3" class="hs"/>
+<rect x="82.2" y="91" width="1.2" height="3" class="hs"/>
+<rect x="85.6" y="91" width="1.2" height="3" class="hs"/>
+<rect x="89" y="91" width="1.2" height="3" class="hs"/>
+<rect x="92.4" y="91" width="1.2" height="3" class="hs"/>
+<rect x="95.8" y="91" width="1.2" height="3" class="hs"/>
+<rect x="99.2" y="91" width="1.2" height="3" class="hs"/>
+<rect x="102.6" y="91" width="1.2" height="3" class="hs"/>
+<rect x="106" y="91" width="1.2" height="3" class="hs"/>
+<rect x="109.4" y="91" width="1.2" height="3" class="hs"/>
+<rect x="112.8" y="91" width="1.2" height="3" class="hs"/>
+<rect x="116.2" y="91" width="1.2" height="3" class="hs"/>
+<rect x="119.6" y="91" width="1.2" height="3" class="hs"/>
+<rect x="123" y="91" width="1.2" height="3" class="hs"/>
+<rect x="126.4" y="91" width="1.2" height="3" class="hs"/>
+<rect x="129.8" y="91" width="1.2" height="3" class="hs"/>
+<rect x="133.2" y="91" width="1.2" height="3" class="hs"/>
+<rect x="136.6" y="91" width="1.2" height="3" class="hs"/>
+<rect x="140" y="91" width="1.2" height="3" class="hs"/>
+<rect x="143.4" y="91" width="1.2" height="3" class="hs"/>
+<text x="13.2" y="98" class="lbl">primary heatsink (PE) — P domain</text>
+<rect x="13.2" y="-79.7" width="106.1" height="6.0" class="hs"/>
+<rect x="14.2" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="17.6" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="21" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="24.4" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="27.8" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="31.2" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="34.6" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="38" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="41.4" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="44.8" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="48.2" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="51.6" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="55" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="58.4" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="61.8" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="65.2" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="68.6" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="72" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="75.4" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="78.8" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="82.2" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="85.6" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="89" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="92.4" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="95.8" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="99.2" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="102.6" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="106" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="109.4" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="112.8" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="116.2" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="119.6" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="123" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="126.4" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="129.8" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="133.2" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="136.6" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="140" y="-82.7" width="1.2" height="3" class="hs"/>
+<rect x="143.4" y="-82.7" width="1.2" height="3" class="hs"/>
+<text x="13.2" y="-84.7" class="lbl">ISO heatsink (PE) — I domain</text>
 <rect x="15.24" y="76.99" width="16.12" height="5.25" class="ghost"/>
 <text x="23.3" y="75.8" class="tiny ghosttxt" text-anchor="middle">Q2</text>
 <rect x="32.24" y="76.99" width="16.12" height="5.25" class="ghost"/>
@@ -208,409 +211,247 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <text x="92.24" y="-62.5" class="tiny ghosttxt" text-anchor="middle">Q11</text>
 <rect x="101.18" y="-70.54" width="16.12" height="5.25" class="ghost"/>
 <text x="109.24" y="-62.5" class="tiny ghosttxt" text-anchor="middle">Q12</text>
-<rect x="-11.2" y="60.85" width="42.0" height="20.0" class="env"/>
-<rect x="-11.2" y="80.85" width="42.0" height="1.6" class="card"/>
-<rect x="-9.89" y="68.6" width="39.37" height="12.0" class="pesc"/>
-<circle cx="-7.7" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="-7.7" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="-5.16" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="-5.16" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="-2.62" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="-2.62" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="-0.08" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="-0.08" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="3.45" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="3.45" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="5.99" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="5.99" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="8.53" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="8.53" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="11.07" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="11.07" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="13.61" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="13.61" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="16.15" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="16.15" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="19.68" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="19.68" cy="75.87" r="0.55" class="pin dcn"/>
-<circle cx="22.21" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="22.21" cy="75.87" r="0.55" class="pin dcn"/>
-<circle cx="24.75" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="24.75" cy="75.87" r="0.55" class="pin dcn"/>
-<circle cx="27.29" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="27.29" cy="75.87" r="0.55" class="pin dcn"/>
-<text x="9.8" y="68.85" class="lbl" text-anchor="middle">AFE leg 1 · Q1/Q2</text>
-<text x="9.8" y="73.05" class="tiny muted" text-anchor="middle">42 × 46.4 mm card</text>
-<rect x="31.8" y="60.85" width="42.0" height="20.0" class="env"/>
-<rect x="31.8" y="80.85" width="42.0" height="1.6" class="card"/>
-<rect x="33.11" y="68.6" width="39.37" height="12.0" class="pesc"/>
-<circle cx="35.3" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="35.3" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="37.84" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="37.84" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="40.38" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="40.38" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="42.92" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="42.92" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="46.45" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="46.45" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="48.99" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="48.99" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="51.53" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="51.53" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="54.07" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="54.07" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="56.61" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="56.61" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="59.15" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="59.15" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="62.67" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="62.67" cy="75.87" r="0.55" class="pin dcn"/>
-<circle cx="65.22" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="65.22" cy="75.87" r="0.55" class="pin dcn"/>
-<circle cx="67.75" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="67.75" cy="75.87" r="0.55" class="pin dcn"/>
-<circle cx="70.3" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="70.3" cy="75.87" r="0.55" class="pin dcn"/>
-<text x="52.8" y="68.85" class="lbl" text-anchor="middle">AFE leg 2 · Q3/Q4</text>
-<text x="52.8" y="73.05" class="tiny muted" text-anchor="middle">42 × 46.4 mm card</text>
-<rect x="74.8" y="60.85" width="42.0" height="20.0" class="env"/>
-<rect x="74.8" y="80.85" width="42.0" height="1.6" class="card"/>
-<rect x="76.11" y="68.6" width="39.37" height="12.0" class="pesc"/>
-<circle cx="78.3" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="78.3" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="80.84" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="80.84" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="83.38" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="83.38" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="85.92" cy="73.33" r="0.55" class="pin dcp"/>
-<circle cx="85.92" cy="75.87" r="0.55" class="pin dcp"/>
-<circle cx="89.45" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="89.45" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="91.99" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="91.99" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="94.53" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="94.53" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="97.07" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="97.07" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="99.61" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="99.61" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="102.15" cy="73.33" r="0.55" class="pin ctrl"/>
-<circle cx="102.15" cy="75.87" r="0.55" class="pin ctrl"/>
-<circle cx="105.67" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="105.67" cy="75.87" r="0.55" class="pin dcn"/>
-<circle cx="108.22" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="108.22" cy="75.87" r="0.55" class="pin dcn"/>
-<circle cx="110.75" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="110.75" cy="75.87" r="0.55" class="pin dcn"/>
-<circle cx="113.3" cy="73.33" r="0.55" class="pin dcn"/>
-<circle cx="113.3" cy="75.87" r="0.55" class="pin dcn"/>
-<text x="95.8" y="68.85" class="lbl" text-anchor="middle">DAB primary · Q9/Q10</text>
-<text x="95.8" y="73.05" class="tiny muted" text-anchor="middle">42 × 46.4 mm card</text>
-<rect x="-11.2" y="-69.55" width="42.0" height="20.0" class="env"/>
-<rect x="-11.2" y="-71.15" width="42.0" height="1.6" class="card"/>
-<rect x="-9.89" y="-69.3" width="39.37" height="12.0" class="pesc"/>
-<circle cx="-7.7" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="-7.7" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="-5.16" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="-5.16" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="-2.62" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="-2.62" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="-0.08" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="-0.08" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="3.45" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="3.45" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="5.99" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="5.99" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="8.53" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="8.53" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="11.07" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="11.07" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="13.61" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="13.61" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="16.15" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="16.15" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="19.68" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="19.68" cy="-62.03" r="0.55" class="pin dcn"/>
-<circle cx="22.21" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="22.21" cy="-62.03" r="0.55" class="pin dcn"/>
-<circle cx="24.75" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="24.75" cy="-62.03" r="0.55" class="pin dcn"/>
-<circle cx="27.29" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="27.29" cy="-62.03" r="0.55" class="pin dcn"/>
-<text x="9.8" y="-56.55" class="lbl" text-anchor="middle">Inverter B · Q7/Q8</text>
-<text x="9.8" y="-52.35" class="tiny muted" text-anchor="middle">42 × 46.4 mm card</text>
-<rect x="31.8" y="-69.55" width="42.0" height="20.0" class="env"/>
-<rect x="31.8" y="-71.15" width="42.0" height="1.6" class="card"/>
-<rect x="33.11" y="-69.3" width="39.37" height="12.0" class="pesc"/>
-<circle cx="35.3" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="35.3" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="37.84" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="37.84" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="40.38" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="40.38" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="42.92" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="42.92" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="46.45" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="46.45" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="48.99" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="48.99" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="51.53" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="51.53" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="54.07" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="54.07" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="56.61" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="56.61" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="59.15" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="59.15" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="62.67" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="62.67" cy="-62.03" r="0.55" class="pin dcn"/>
-<circle cx="65.22" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="65.22" cy="-62.03" r="0.55" class="pin dcn"/>
-<circle cx="67.75" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="67.75" cy="-62.03" r="0.55" class="pin dcn"/>
-<circle cx="70.3" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="70.3" cy="-62.03" r="0.55" class="pin dcn"/>
-<text x="52.8" y="-56.55" class="lbl" text-anchor="middle">Inverter A · Q5/Q6</text>
-<text x="52.8" y="-52.35" class="tiny muted" text-anchor="middle">42 × 46.4 mm card</text>
-<rect x="74.8" y="-69.55" width="42.0" height="20.0" class="env"/>
-<rect x="74.8" y="-71.15" width="42.0" height="1.6" class="card"/>
-<rect x="76.11" y="-69.3" width="39.37" height="12.0" class="pesc"/>
-<circle cx="78.3" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="78.3" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="80.84" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="80.84" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="83.38" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="83.38" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="85.92" cy="-64.57" r="0.55" class="pin dcp"/>
-<circle cx="85.92" cy="-62.03" r="0.55" class="pin dcp"/>
-<circle cx="89.45" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="89.45" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="91.99" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="91.99" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="94.53" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="94.53" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="97.07" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="97.07" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="99.61" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="99.61" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="102.15" cy="-64.57" r="0.55" class="pin ctrl"/>
-<circle cx="102.15" cy="-62.03" r="0.55" class="pin ctrl"/>
-<circle cx="105.67" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="105.67" cy="-62.03" r="0.55" class="pin dcn"/>
-<circle cx="108.22" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="108.22" cy="-62.03" r="0.55" class="pin dcn"/>
-<circle cx="110.75" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="110.75" cy="-62.03" r="0.55" class="pin dcn"/>
-<circle cx="113.3" cy="-64.57" r="0.55" class="pin dcn"/>
-<circle cx="113.3" cy="-62.03" r="0.55" class="pin dcn"/>
-<text x="95.8" y="-56.55" class="lbl" text-anchor="middle">DAB secondary · Q11/Q12</text>
-<text x="95.8" y="-52.35" class="tiny muted" text-anchor="middle">42 × 46.4 mm card</text>
-<line x1="-11.7" y1="28" x2="-11.7" y2="32" class="dim"/>
-<line x1="31.3" y1="28" x2="31.3" y2="32" class="dim"/>
-<line x1="74.3" y1="28" x2="74.3" y2="32" class="dim"/>
-<line x1="117.3" y1="28" x2="117.3" y2="32" class="dim"/>
-<line x1="-11.700000000000003" y1="30" x2="117.3" y2="30" class="dim"/>
-<text x="9.8" y="28.5" class="tiny" text-anchor="middle">43</text>
-<text x="52.8" y="28.5" class="tiny" text-anchor="middle">43</text>
-<text x="95.8" y="28.5" class="tiny" text-anchor="middle">43</text>
-<text x="52.8" y="35" class="tiny muted" text-anchor="middle">3 cards × 43 mm = 129 mm (x -11.7…117.3); today's TO-247 rows use x 15.2…117.3</text>
+<rect x="15.7" y="60.85" width="33.0" height="20.0" class="env"/>
+<rect x="15.7" y="80.85" width="33.0" height="1.6" class="card"/>
+<rect x="16.7" y="51" width="8" height="8" class="bbterm dcp"/>
+<circle cx="20.7" cy="55" r="1.6" class="swhole"/>
+<rect x="26.7" y="51" width="8" height="8" class="bbterm dcn"/>
+<circle cx="30.7" cy="55" r="1.6" class="swhole"/>
+<rect x="35.2" y="52.1" width="12.7" height="5.8" class="ribbonhdr"/>
+<text x="32.2" y="68.85" class="lbl" text-anchor="middle">AFE leg 1 · Q1/Q2</text>
+<text x="32.2" y="73.05" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
+<rect x="49.7" y="60.85" width="33.0" height="20.0" class="env"/>
+<rect x="49.7" y="80.85" width="33.0" height="1.6" class="card"/>
+<rect x="50.7" y="51" width="8" height="8" class="bbterm dcp"/>
+<circle cx="54.7" cy="55" r="1.6" class="swhole"/>
+<rect x="60.7" y="51" width="8" height="8" class="bbterm dcn"/>
+<circle cx="64.7" cy="55" r="1.6" class="swhole"/>
+<rect x="69.2" y="52.1" width="12.7" height="5.8" class="ribbonhdr"/>
+<text x="66.2" y="68.85" class="lbl" text-anchor="middle">AFE leg 2 · Q3/Q4</text>
+<text x="66.2" y="73.05" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
+<rect x="83.7" y="60.85" width="33.0" height="20.0" class="env"/>
+<rect x="83.7" y="80.85" width="33.0" height="1.6" class="card"/>
+<rect x="84.7" y="51" width="8" height="8" class="bbterm dcp"/>
+<circle cx="88.7" cy="55" r="1.6" class="swhole"/>
+<rect x="94.7" y="51" width="8" height="8" class="bbterm dcn"/>
+<circle cx="98.7" cy="55" r="1.6" class="swhole"/>
+<rect x="103.2" y="52.1" width="12.7" height="5.8" class="ribbonhdr"/>
+<text x="100.2" y="68.85" class="lbl" text-anchor="middle">DAB primary · Q9/Q10</text>
+<text x="100.2" y="73.05" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
+<rect x="15.7" y="-69.55" width="33.0" height="20.0" class="env"/>
+<rect x="15.7" y="-71.15" width="33.0" height="1.6" class="card"/>
+<rect x="16.7" y="-47.7" width="8" height="8" class="bbterm dcp"/>
+<circle cx="20.7" cy="-43.7" r="1.6" class="swhole"/>
+<rect x="26.7" y="-47.7" width="8" height="8" class="bbterm dcn"/>
+<circle cx="30.7" cy="-43.7" r="1.6" class="swhole"/>
+<rect x="35.2" y="-46.6" width="12.7" height="5.8" class="ribbonhdr"/>
+<text x="32.2" y="-56.55" class="lbl" text-anchor="middle">Inverter B · Q7/Q8</text>
+<text x="32.2" y="-52.35" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
+<rect x="49.7" y="-69.55" width="33.0" height="20.0" class="env"/>
+<rect x="49.7" y="-71.15" width="33.0" height="1.6" class="card"/>
+<rect x="50.7" y="-47.7" width="8" height="8" class="bbterm dcp"/>
+<circle cx="54.7" cy="-43.7" r="1.6" class="swhole"/>
+<rect x="60.7" y="-47.7" width="8" height="8" class="bbterm dcn"/>
+<circle cx="64.7" cy="-43.7" r="1.6" class="swhole"/>
+<rect x="69.2" y="-46.6" width="12.7" height="5.8" class="ribbonhdr"/>
+<text x="66.2" y="-56.55" class="lbl" text-anchor="middle">Inverter A · Q5/Q6</text>
+<text x="66.2" y="-52.35" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
+<rect x="83.7" y="-69.55" width="33.0" height="20.0" class="env"/>
+<rect x="83.7" y="-71.15" width="33.0" height="1.6" class="card"/>
+<rect x="84.7" y="-47.7" width="8" height="8" class="bbterm dcp"/>
+<circle cx="88.7" cy="-43.7" r="1.6" class="swhole"/>
+<rect x="94.7" y="-47.7" width="8" height="8" class="bbterm dcn"/>
+<circle cx="98.7" cy="-43.7" r="1.6" class="swhole"/>
+<rect x="103.2" y="-46.6" width="12.7" height="5.8" class="ribbonhdr"/>
+<text x="100.2" y="-56.55" class="lbl" text-anchor="middle">DAB secondary · Q11/Q12</text>
+<text x="100.2" y="-52.35" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
+<line x1="15.2" y1="28" x2="15.2" y2="32" class="dim"/>
+<line x1="49.2" y1="28" x2="49.2" y2="32" class="dim"/>
+<line x1="83.2" y1="28" x2="83.2" y2="32" class="dim"/>
+<line x1="117.2" y1="28" x2="117.2" y2="32" class="dim"/>
+<line x1="15.2" y1="30" x2="117.2" y2="30" class="dim"/>
+<text x="32.2" y="28.5" class="tiny" text-anchor="middle">34</text>
+<text x="66.2" y="28.5" class="tiny" text-anchor="middle">34</text>
+<text x="100.2" y="28.5" class="tiny" text-anchor="middle">34</text>
+<text x="66.2" y="35" class="tiny muted" text-anchor="middle">3 cards × 34 mm = today's 6 × 17 mm TO-247 slots (x 15.2…117.3)</text>
 <rect x="40" y="-14" width="5" height="3" class="card"/>
 <text x="47" y="-11.4" class="tiny">card PCB</text>
 <rect x="40" y="-9" width="5" height="3" class="env"/>
 <text x="47" y="-6.4" class="tiny">back-side parts, ≤ 20 mm</text>
 <rect x="40" y="-4" width="5" height="3" class="ghost"/>
 <text x="47" y="-1.4" class="tiny">today's TO-247 (v5 position)</text>
-<rect x="40" y="1" width="5" height="3" class="pesc"/><text x="47" y="3.6" class="tiny">PESC-01-12-01 socket on the baseboard: DC+ blade · 12 CTRL pins · DC− blade</text>
+<rect x="40" y="1" width="3" height="3" class="bbterm dcp"/><rect x="43.2" y="1" width="3" height="3" class="bbterm dcn"/><rect x="46.4" y="1.6" width="3" height="1.8" class="ribbonhdr"/><text x="51" y="3.6" class="tiny">baseboard: DC+ / DC− M3 terminals + 2×5 ribbon header (position free)</text>
 </svg></div>
-  <p>Three 42 mm cards per wall at a 43 mm pitch need 129 mm of wall. The row is drawn right-aligned to the right end of today's TO-247 rows (x 117.3), so it starts at x −11.7, 27 mm further left than today. The heatsink walls must run that far. Card PCB sits 2.55 mm from the heatsink face (0.25 mm sheet + 2.3 mm TOLT). The dashed box is the 20 mm back-side height, which is about the depth today's TO-247 + gate card use. One Samtec PETC-01-12-01 per card carries everything the baseboard supplies: the DC+ blade at one end, the DC− blade at the other, and 12 CTRL pins between them. The switch node leaves each card on a wire. The PESC socket sits about 4–16 mm from the wall (estimate), inside the 2 mm board-edge gap.</p>
+  <p>Each card takes two of today's 17 mm slots (33 mm card, 34 mm pitch). Card PCB sits 2.55 mm from the heatsink face (0.25 mm sheet + 2.3 mm TOLT). The dashed box is the 20 mm back-side height, which is about the depth today's TO-247 + gate card use. The card has no board-to-board joint: it hangs on its heatsink clamp screws. DC+ and DC− go to the baseboard on a short twisted wire pair between M3 screw terminals; CTRL goes on a keyed 2×5 ribbon. The switch node (and MID on the DAB cards) leaves on its own wire. Baseboard terminal and header positions (drawn 30 mm from the wall) are free; the 2 mm board-edge gap no longer matters.</p>
 </section>
 
 <section>
   <h2>One card: both faces and a section</h2>
   <div class="views">
-    <figure><div class="sheet-frame"><svg viewBox="-9 -2 81 78" class="dwg" role="img" aria-label="Card side A elevation">
-<line x1="-9.0" y1="2" x2="72.0" y2="2" class="pe"/>
+    <figure><div class="sheet-frame"><svg viewBox="-9 -2 72 78" class="dwg" role="img" aria-label="Card side A elevation">
+<line x1="-9.0" y1="2" x2="63.0" y2="2" class="pe"/>
 <text x="-8.5" y="1" class="tiny">lid (PE) 70</text>
-<rect x="-9.0" y="72" width="81.0" height="1.6" class="board"/>
+<rect x="-9.0" y="72" width="72.0" height="1.6" class="board"/>
 <text x="-8.5" y="76.5" class="tiny muted">baseboard 0</text>
-<rect x="0" y="10" width="42.0" height="46.4" class="cardface"/>
-<rect x="0.6" y="10.6" width="40.8" height="40.4" class="sheet"/>
-<rect x="15" y="13.95" width="12" height="4.4" class="cu dcp"/>
-<rect x="15" y="27.65" width="12" height="7.7" class="cu sw"/>
-<rect x="15" y="44.65" width="12" height="4.4" class="cu dcn"/>
-<rect x="15.95" y="17.85" width="10.1" height="10.3" class="pkg"/>
-<rect x="17.8" y="19.4" width="6.4" height="7.2" class="tab"/>
-<rect x="16.4" y="14.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="17.6" y="14.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="18.8" y="14.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="20" y="14.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="21.2" y="14.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="22.4" y="14.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="23.6" y="14.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="24.8" y="14.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="16.4" y="28.5" width="0.8" height="2.7" class="gatepad"/>
-<rect x="17.6" y="28.5" width="0.8" height="2.7" class="gatepad"/>
-<rect x="18.8" y="28.5" width="0.8" height="2.7" class="srcpad"/>
-<rect x="20" y="28.5" width="0.8" height="2.7" class="srcpad"/>
-<rect x="21.2" y="28.5" width="0.8" height="2.7" class="srcpad"/>
-<rect x="22.4" y="28.5" width="0.8" height="2.7" class="srcpad"/>
-<rect x="23.6" y="28.5" width="0.8" height="2.7" class="srcpad"/>
-<rect x="24.8" y="28.5" width="0.8" height="2.7" class="srcpad"/>
-<text x="21" y="24" class="lbl" text-anchor="middle">HS</text>
-<rect x="15.95" y="34.85" width="10.1" height="10.3" class="pkg"/>
-<rect x="17.8" y="36.4" width="6.4" height="7.2" class="tab"/>
-<rect x="16.4" y="31.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="17.6" y="31.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="18.8" y="31.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="20" y="31.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="21.2" y="31.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="22.4" y="31.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="23.6" y="31.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="24.8" y="31.8" width="0.8" height="2.7" class="drainpad"/>
-<rect x="16.4" y="45.5" width="0.8" height="2.7" class="gatepad"/>
-<rect x="17.6" y="45.5" width="0.8" height="2.7" class="gatepad"/>
-<rect x="18.8" y="45.5" width="0.8" height="2.7" class="srcpad"/>
-<rect x="20" y="45.5" width="0.8" height="2.7" class="srcpad"/>
-<rect x="21.2" y="45.5" width="0.8" height="2.7" class="srcpad"/>
-<rect x="22.4" y="45.5" width="0.8" height="2.7" class="srcpad"/>
-<rect x="23.6" y="45.5" width="0.8" height="2.7" class="srcpad"/>
-<rect x="24.8" y="45.5" width="0.8" height="2.7" class="srcpad"/>
-<text x="21" y="41" class="lbl" text-anchor="middle">LS</text>
-<circle cx="8.5" cy="23" r="2.5" class="washer"/>
-<circle cx="8.5" cy="23" r="1.35" class="hole"/>
-<circle cx="33.5" cy="23" r="2.5" class="washer"/>
-<circle cx="33.5" cy="23" r="1.35" class="hole"/>
-<circle cx="8.5" cy="40" r="2.5" class="washer"/>
-<circle cx="8.5" cy="40" r="1.35" class="hole"/>
-<circle cx="33.5" cy="40" r="2.5" class="washer"/>
-<circle cx="33.5" cy="40" r="1.35" class="hole"/>
-<rect x="1.32" y="59.36" width="39.37" height="12.64" class="pesc"/>
-<rect x="32.19" y="54.9" width="5.0" height="7.46" class="pinbar dcp"/>
-<rect x="26.95" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="24.41" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="21.87" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="19.33" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="16.79" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="14.25" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="4.81" y="54.9" width="5.0" height="7.46" class="pinbar dcn"/>
-<text x="34.69" y="66.38" class="tiny" text-anchor="middle">DC+</text>
-<text x="21" y="66.38" class="tiny" text-anchor="middle">CTRL 2×6</text>
-<text x="7.31" y="66.38" class="tiny" text-anchor="middle">DC−</text>
-<text x="21" y="69.8" class="tiny muted" text-anchor="middle">PESC-01-12-01-VT on the baseboard</text>
-<line x1="43" y1="56.4" x2="47" y2="56.4" class="dim"/>
-<line x1="43" y1="40" x2="47" y2="40" class="dim"/>
-<line x1="43" y1="23" x2="47" y2="23" class="dim"/>
-<line x1="43" y1="10" x2="47" y2="10" class="dim"/>
-<line x1="43" y1="2" x2="47" y2="2" class="dim"/>
-<line x1="45" y1="72" x2="45" y2="2" class="dim"/>
-<text x="48" y="57.4" class="tiny">card bottom 15.6</text>
-<text x="48" y="41" class="tiny">LS centre 32</text>
-<text x="48" y="24" class="tiny">HS centre 49</text>
-<text x="48" y="11" class="tiny">card top 62</text>
-<line x1="0" y1="5" x2="42.0" y2="5" class="dim"/>
-<text x="21" y="4.2" class="tiny" text-anchor="middle">42</text>
-<text x="21" y="13.6" class="tiny" text-anchor="middle">insulating sheet over the whole face</text>
-<text x="21" y="12.55" class="tiny" text-anchor="middle">drain row = DC+</text>
-<text x="21" y="51.65" class="tiny" text-anchor="middle">source row = DC−</text>
-<text x="58" y="32.5" class="tiny">SW rows</text>
-<line x1="27" y1="31.5" x2="57.5" y2="31.5" class="leader"/>
+<rect x="0" y="10" width="33.0" height="58" class="cardface"/>
+<rect x="0.6" y="10.6" width="31.8" height="52" class="sheet"/>
+<rect x="10.5" y="18.75" width="12" height="4.4" class="cu dcp"/>
+<rect x="10.5" y="32.45" width="12" height="7.7" class="cu sw"/>
+<rect x="10.5" y="49.45" width="12" height="4.4" class="cu dcn"/>
+<rect x="11.45" y="22.65" width="10.1" height="10.3" class="pkg"/>
+<rect x="13.3" y="24.2" width="6.4" height="7.2" class="tab"/>
+<rect x="11.9" y="19.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="13.1" y="19.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="14.3" y="19.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="15.5" y="19.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="16.7" y="19.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="17.9" y="19.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="19.1" y="19.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="20.3" y="19.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="11.9" y="33.3" width="0.8" height="2.7" class="gatepad"/>
+<rect x="13.1" y="33.3" width="0.8" height="2.7" class="gatepad"/>
+<rect x="14.3" y="33.3" width="0.8" height="2.7" class="srcpad"/>
+<rect x="15.5" y="33.3" width="0.8" height="2.7" class="srcpad"/>
+<rect x="16.7" y="33.3" width="0.8" height="2.7" class="srcpad"/>
+<rect x="17.9" y="33.3" width="0.8" height="2.7" class="srcpad"/>
+<rect x="19.1" y="33.3" width="0.8" height="2.7" class="srcpad"/>
+<rect x="20.3" y="33.3" width="0.8" height="2.7" class="srcpad"/>
+<text x="16.5" y="28.8" class="lbl" text-anchor="middle">HS</text>
+<rect x="11.45" y="39.65" width="10.1" height="10.3" class="pkg"/>
+<rect x="13.3" y="41.2" width="6.4" height="7.2" class="tab"/>
+<rect x="11.9" y="36.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="13.1" y="36.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="14.3" y="36.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="15.5" y="36.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="16.7" y="36.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="17.9" y="36.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="19.1" y="36.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="20.3" y="36.6" width="0.8" height="2.7" class="drainpad"/>
+<rect x="11.9" y="50.3" width="0.8" height="2.7" class="gatepad"/>
+<rect x="13.1" y="50.3" width="0.8" height="2.7" class="gatepad"/>
+<rect x="14.3" y="50.3" width="0.8" height="2.7" class="srcpad"/>
+<rect x="15.5" y="50.3" width="0.8" height="2.7" class="srcpad"/>
+<rect x="16.7" y="50.3" width="0.8" height="2.7" class="srcpad"/>
+<rect x="17.9" y="50.3" width="0.8" height="2.7" class="srcpad"/>
+<rect x="19.1" y="50.3" width="0.8" height="2.7" class="srcpad"/>
+<rect x="20.3" y="50.3" width="0.8" height="2.7" class="srcpad"/>
+<text x="16.5" y="45.8" class="lbl" text-anchor="middle">LS</text>
+<circle cx="4" cy="27.8" r="2.5" class="washer"/>
+<circle cx="4" cy="27.8" r="1.35" class="hole"/>
+<circle cx="29" cy="27.8" r="2.5" class="washer"/>
+<circle cx="29" cy="27.8" r="1.35" class="hole"/>
+<circle cx="4" cy="44.8" r="2.5" class="washer"/>
+<circle cx="4" cy="44.8" r="1.35" class="hole"/>
+<circle cx="29" cy="44.8" r="2.5" class="washer"/>
+<circle cx="29" cy="44.8" r="1.35" class="hole"/>
+<line x1="34" y1="68" x2="38" y2="68" class="dim"/>
+<line x1="34" y1="44.8" x2="38" y2="44.8" class="dim"/>
+<line x1="34" y1="27.8" x2="38" y2="27.8" class="dim"/>
+<line x1="34" y1="10" x2="38" y2="10" class="dim"/>
+<line x1="34" y1="2" x2="38" y2="2" class="dim"/>
+<line x1="36" y1="72" x2="36" y2="2" class="dim"/>
+<text x="39" y="69" class="tiny">card bottom 4</text>
+<text x="39" y="45.8" class="tiny">LS centre 27.2</text>
+<text x="39" y="28.8" class="tiny">HS centre 44.2</text>
+<text x="39" y="11" class="tiny">card top 62</text>
+<line x1="0" y1="5" x2="33.0" y2="5" class="dim"/>
+<text x="16.5" y="4.2" class="tiny" text-anchor="middle">33</text>
+<text x="16.5" y="13.6" class="tiny" text-anchor="middle">insulating sheet over the whole face</text>
+<text x="16.5" y="17.35" class="tiny" text-anchor="middle">drain row = DC+</text>
+<text x="16.5" y="56.45" class="tiny" text-anchor="middle">source row = DC−</text>
+<text x="49" y="37.3" class="tiny">SW rows</text>
+<line x1="22.5" y1="36.3" x2="48.5" y2="36.3" class="leader"/>
 </svg></div><figcaption>Side A, seen from the heatsink. Two stacked TOLTs; pads DC+ / SW / SW / DC− top to bottom; gate + Kelvin pins (teal) at the end of each source row.</figcaption></figure>
-    <figure><div class="sheet-frame"><svg viewBox="-9 -2 81 78" class="dwg" role="img" aria-label="Card side B elevation">
-<line x1="-9.0" y1="2" x2="72.0" y2="2" class="pe"/>
+    <figure><div class="sheet-frame"><svg viewBox="-9 -2 72 78" class="dwg" role="img" aria-label="Card side B elevation">
+<line x1="-9.0" y1="2" x2="63.0" y2="2" class="pe"/>
 <text x="-8.5" y="1" class="tiny">lid (PE) 70</text>
-<rect x="-9.0" y="72" width="81.0" height="1.6" class="board"/>
+<rect x="-9.0" y="72" width="72.0" height="1.6" class="board"/>
 <text x="-8.5" y="76.5" class="tiny muted">baseboard 0</text>
-<rect x="0" y="10" width="42.0" height="46.4" class="cardface"/>
-<rect x="0.8" y="10.8" width="40.4" height="15.6" class="swzone"/>
-<text x="40.5" y="25.6" class="tiny" text-anchor="end">SW domain ↑ (HS driver, gate supply)</text>
-<rect x="1.2" y="10.5" width="9" height="9" class="part xf"/>
-<text x="5.7" y="15.8" class="tiny" text-anchor="middle">gate xfmr</text>
-<rect x="11.2" y="11" width="4.4" height="8" class="part ctrlpart"/>
-<text x="13.4" y="15.8" class="tiny" text-anchor="middle">IXDD</text>
-<rect x="16.6" y="11.5" width="13" height="6" class="part drv"/>
-<text x="23.1" y="15.3" class="tiny" text-anchor="middle">HS drv</text>
-<rect x="30.8" y="12.9" width="2.2" height="3.2" class="part mlcc"/>
-<text x="31.9" y="15.3" class="tiny" text-anchor="middle"></text>
-<rect x="4.8" y="38.4" width="2.2" height="3.2" class="part mlcc"/>
-<text x="5.9" y="40.8" class="tiny" text-anchor="middle"></text>
-<rect x="33.5" y="12.9" width="2.2" height="3.2" class="part mlcc"/>
-<text x="34.6" y="15.3" class="tiny" text-anchor="middle"></text>
-<rect x="7.5" y="38.4" width="2.2" height="3.2" class="part mlcc"/>
-<text x="8.6" y="40.8" class="tiny" text-anchor="middle"></text>
-<rect x="36.2" y="12.9" width="2.2" height="3.2" class="part mlcc"/>
-<text x="37.3" y="15.3" class="tiny" text-anchor="middle"></text>
-<rect x="10.2" y="38.4" width="2.2" height="3.2" class="part mlcc"/>
-<text x="11.3" y="40.8" class="tiny" text-anchor="middle"></text>
-<rect x="38.9" y="12.9" width="2.2" height="3.2" class="part mlcc"/>
-<text x="40" y="15.3" class="tiny" text-anchor="middle"></text>
-<rect x="12.9" y="38.4" width="2.2" height="3.2" class="part mlcc"/>
-<text x="14" y="40.8" class="tiny" text-anchor="middle"></text>
-<text x="35.3" y="11.4" class="tiny" text-anchor="middle">630 V MLCC ×8</text>
-<rect x="36.8" y="32.25" width="4.4" height="10.5" class="part drv"/>
-<text x="39" y="38.3" class="tiny" text-anchor="middle"></text>
-<text x="39" y="38.3" class="tiny" text-anchor="middle">LS</text>
-<rect x="0.8" y="27.5" width="8" height="8" class="part swterm"/>
-<circle cx="4.8" cy="31.5" r="1.6" class="swhole"/>
-<text x="4.8" y="37.1" class="tiny" text-anchor="middle">SW M3</text>
-<rect x="9.6" y="27.5" width="8" height="8" class="part dabonly"/>
-<circle cx="13.6" cy="31.5" r="1.6" class="swhole"/>
-<text x="13.6" y="26.9" class="tiny" text-anchor="middle">MID / shunt</text>
-<text x="13.6" y="37.1" class="tiny" text-anchor="middle">+ ADuM7701</text>
-<rect x="18.6" y="31.7" width="5.7" height="5.0" class="part dabonly"/>
-<text x="21.45" y="35" class="tiny" text-anchor="middle"></text>
-<rect x="18.6" y="26.3" width="5.7" height="5.0" class="part dabonly"/>
-<text x="21.45" y="29.6" class="tiny" text-anchor="middle"></text>
-<rect x="24.6" y="31.7" width="5.7" height="5.0" class="part dabonly"/>
-<text x="27.45" y="35" class="tiny" text-anchor="middle"></text>
-<rect x="24.6" y="26.3" width="5.7" height="5.0" class="part dabonly"/>
-<text x="27.45" y="29.6" class="tiny" text-anchor="middle"></text>
-<rect x="30.6" y="31.7" width="5.7" height="5.0" class="part dabonly"/>
-<text x="33.45" y="35" class="tiny" text-anchor="middle"></text>
-<rect x="30.6" y="26.3" width="5.7" height="5.0" class="part dabonly"/>
-<text x="33.45" y="29.6" class="tiny" text-anchor="middle"></text>
-<text x="21" y="26.9" class="tiny">6×2220 (DAB)</text>
-<rect x="1.32" y="43.4" width="39.37" height="13.0" class="part petc"/>
-<text x="21" y="45.8" class="tiny" text-anchor="middle">PETC-01-12-01-RA</text>
-<rect x="6" y="20" width="30" height="6" class="bar"/>
-<rect x="18" y="20.5" width="6" height="5" class="foot"/>
-<rect x="6" y="37" width="30" height="6" class="bar"/>
-<rect x="18" y="37.5" width="6" height="5" class="foot"/>
-<text x="21" y="35.8" class="tiny" text-anchor="middle">press bar, foot behind package</text>
-<circle cx="8.5" cy="23" r="2.5" class="washer"/>
-<circle cx="8.5" cy="23" r="1.35" class="hole"/>
-<circle cx="33.5" cy="23" r="2.5" class="washer"/>
-<circle cx="33.5" cy="23" r="1.35" class="hole"/>
-<circle cx="8.5" cy="40" r="2.5" class="washer"/>
-<circle cx="8.5" cy="40" r="1.35" class="hole"/>
-<circle cx="33.5" cy="40" r="2.5" class="washer"/>
-<circle cx="33.5" cy="40" r="1.35" class="hole"/>
-<rect x="1.32" y="59.36" width="39.37" height="12.64" class="pesc"/>
-<rect x="4.82" y="54.9" width="5.0" height="7.46" class="pinbar dcp"/>
-<rect x="14.25" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="16.79" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="19.33" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="21.87" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="24.41" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="26.95" y="54.9" width="0.8" height="7.46" class="pinbar ctrl"/>
-<rect x="32.19" y="54.9" width="5.0" height="7.46" class="pinbar dcn"/>
-<text x="7.32" y="66.38" class="tiny" text-anchor="middle">DC+</text>
-<text x="21" y="66.38" class="tiny" text-anchor="middle">CTRL 2×6</text>
-<text x="34.69" y="66.38" class="tiny" text-anchor="middle">DC−</text>
-<text x="21" y="69.8" class="tiny muted" text-anchor="middle">PESC-01-12-01-VT on the baseboard</text>
-<line x1="43" y1="56.4" x2="47" y2="56.4" class="dim"/>
-<line x1="43" y1="40" x2="47" y2="40" class="dim"/>
-<line x1="43" y1="23" x2="47" y2="23" class="dim"/>
-<line x1="43" y1="10" x2="47" y2="10" class="dim"/>
-<line x1="43" y1="2" x2="47" y2="2" class="dim"/>
-<line x1="45" y1="72" x2="45" y2="2" class="dim"/>
-<text x="48" y="57.4" class="tiny">card bottom 15.6</text>
-<text x="48" y="41" class="tiny">LS centre 32</text>
-<text x="48" y="24" class="tiny">HS centre 49</text>
-<text x="48" y="11" class="tiny">card top 62</text>
-<line x1="0" y1="5" x2="42.0" y2="5" class="dim"/>
-<text x="21" y="4.2" class="tiny" text-anchor="middle">42</text>
-</svg></div><figcaption>Side B, seen from inside the box. No CTRL barrier on the card: the baseboard isolators (U16, U20) already put PWM, 5 V and 15 V in the power domain. Upper area (dashed orange) is the switch-node domain; 2.5 mm functional spacing to the DC− domain. The MID terminal position holds the current shunt + ADuM7701 on AFE and inverter cards (today's R48/U5 and R91/U4 move onto the card). The PETC takes the bottom 13 mm of side B. The switch-node M3 terminal, the MID / shunt position and the DAB split caps share the band between the press bars, at the SW rows. Dashed blue: fitted on DAB cards only (midpoint terminal and the 6 × 2.2 µF 450 V 2220 split capacitors, 3 per half), so the transformer's two fly leads land side by side on the card. Press bars (G10, not metal) over the MLCCs, feet behind the package centres. Positions are a rough fit, not a placement.</figcaption></figure>
+<rect x="0" y="10" width="33.0" height="58" class="cardface"/>
+<rect x="0.8" y="10.8" width="31.4" height="20.4" class="swzone"/>
+<text x="31.5" y="11.7" class="tiny" text-anchor="end">SW domain</text>
+<rect x="1" y="13" width="9" height="9" class="part xf"/>
+<text x="5.5" y="18.3" class="tiny" text-anchor="middle">gate xfmr</text>
+<rect x="11" y="14" width="13" height="6" class="part drv"/>
+<text x="17.5" y="17.8" class="tiny" text-anchor="middle">HS drv</text>
+<rect x="25" y="15.4" width="1.6" height="3.2" class="part mlcc"/>
+<text x="25.8" y="17.8" class="tiny" text-anchor="middle"></text>
+<rect x="5" y="43.2" width="2.2" height="3.2" class="part mlcc"/>
+<text x="6.1" y="45.6" class="tiny" text-anchor="middle"></text>
+<rect x="27" y="15.4" width="1.6" height="3.2" class="part mlcc"/>
+<text x="27.8" y="17.8" class="tiny" text-anchor="middle"></text>
+<rect x="7.7" y="43.2" width="2.2" height="3.2" class="part mlcc"/>
+<text x="8.8" y="45.6" class="tiny" text-anchor="middle"></text>
+<rect x="29" y="15.4" width="1.6" height="3.2" class="part mlcc"/>
+<text x="29.8" y="17.8" class="tiny" text-anchor="middle"></text>
+<rect x="10.4" y="43.2" width="2.2" height="3.2" class="part mlcc"/>
+<text x="11.5" y="45.6" class="tiny" text-anchor="middle"></text>
+<rect x="31" y="15.4" width="1.6" height="3.2" class="part mlcc"/>
+<text x="31.8" y="17.8" class="tiny" text-anchor="middle"></text>
+<rect x="13.1" y="43.2" width="2.2" height="3.2" class="part mlcc"/>
+<text x="14.2" y="45.6" class="tiny" text-anchor="middle"></text>
+<text x="28.6" y="13.8" class="tiny" text-anchor="middle">MLCC</text>
+<rect x="1" y="32.3" width="8.0" height="8.0" class="part swterm"/>
+<circle cx="5" cy="36.3" r="1.6" class="swhole"/>
+<text x="5" y="31.7" class="tiny" text-anchor="middle">SW</text>
+<rect x="11.6" y="36.5" width="5.7" height="5.0" class="part dabonly"/>
+<text x="14.45" y="39.8" class="tiny" text-anchor="middle"></text>
+<rect x="11.6" y="31.1" width="5.7" height="5.0" class="part dabonly"/>
+<text x="14.45" y="34.4" class="tiny" text-anchor="middle"></text>
+<rect x="17.6" y="36.5" width="5.7" height="5.0" class="part dabonly"/>
+<text x="20.45" y="39.8" class="tiny" text-anchor="middle"></text>
+<rect x="17.6" y="31.1" width="5.7" height="5.0" class="part dabonly"/>
+<text x="20.45" y="34.4" class="tiny" text-anchor="middle"></text>
+<rect x="23.6" y="36.5" width="5.7" height="5.0" class="part dabonly"/>
+<text x="26.45" y="39.8" class="tiny" text-anchor="middle"></text>
+<rect x="23.6" y="31.1" width="5.7" height="5.0" class="part dabonly"/>
+<text x="26.45" y="34.4" class="tiny" text-anchor="middle"></text>
+<text x="20.6" y="30.5" class="tiny" text-anchor="middle">split / bus caps</text>
+<rect x="1" y="51" width="8.0" height="8.0" class="part dcpterm"/>
+<circle cx="5" cy="55" r="1.6" class="swhole"/>
+<text x="5" y="50.4" class="tiny" text-anchor="middle">DC+</text>
+<rect x="11" y="51" width="8.0" height="8.0" class="part dcnterm"/>
+<circle cx="15" cy="55" r="1.6" class="swhole"/>
+<text x="15" y="50.4" class="tiny" text-anchor="middle">DC−</text>
+<rect x="21" y="51" width="8.0" height="8.0" class="part dabonly"/>
+<circle cx="25" cy="55" r="1.6" class="swhole"/>
+<text x="25" y="50.4" class="tiny" text-anchor="middle">MID</text>
+<text x="25" y="61.2" class="tiny" text-anchor="middle">or shunt</text>
+<rect x="1" y="61.5" width="12.7" height="5.8" class="part ribbonhdr"/>
+<text x="7.35" y="65.2" class="tiny" text-anchor="middle">2×5 ribbon</text>
+<rect x="15" y="61.5" width="11.6" height="5.8" class="part drv"/>
+<text x="20.8" y="65.2" class="tiny" text-anchor="middle">LS drv</text>
+<rect x="28.2" y="61.4" width="4.4" height="6" class="part ctrlpart"/>
+<text x="30.4" y="65.2" class="tiny" text-anchor="middle">IX</text>
+<rect x="1.5" y="24.8" width="30" height="6" class="bar"/>
+<rect x="13.5" y="25.3" width="6" height="5" class="foot"/>
+<rect x="1.5" y="41.8" width="30" height="6" class="bar"/>
+<rect x="13.5" y="42.3" width="6" height="5" class="foot"/>
+<text x="16.5" y="40.6" class="tiny" text-anchor="middle">press bar, foot behind package</text>
+<circle cx="4" cy="27.8" r="2.5" class="washer"/>
+<circle cx="4" cy="27.8" r="1.35" class="hole"/>
+<circle cx="29" cy="27.8" r="2.5" class="washer"/>
+<circle cx="29" cy="27.8" r="1.35" class="hole"/>
+<circle cx="4" cy="44.8" r="2.5" class="washer"/>
+<circle cx="4" cy="44.8" r="1.35" class="hole"/>
+<circle cx="29" cy="44.8" r="2.5" class="washer"/>
+<circle cx="29" cy="44.8" r="1.35" class="hole"/>
+<path d="M5 57 L5 73" class="dcpwire"/>
+<path d="M15 57 L15 73" class="dcnwire"/>
+<text x="16.5" y="76.5" class="tiny" text-anchor="middle">twisted DC pair + ribbon to the baseboard</text>
+<line x1="34" y1="68" x2="38" y2="68" class="dim"/>
+<line x1="34" y1="44.8" x2="38" y2="44.8" class="dim"/>
+<line x1="34" y1="27.8" x2="38" y2="27.8" class="dim"/>
+<line x1="34" y1="10" x2="38" y2="10" class="dim"/>
+<line x1="34" y1="2" x2="38" y2="2" class="dim"/>
+<line x1="36" y1="72" x2="36" y2="2" class="dim"/>
+<text x="39" y="69" class="tiny">card bottom 4</text>
+<text x="39" y="45.8" class="tiny">LS centre 27.2</text>
+<text x="39" y="28.8" class="tiny">HS centre 44.2</text>
+<text x="39" y="11" class="tiny">card top 62</text>
+<line x1="0" y1="5" x2="33.0" y2="5" class="dim"/>
+<text x="16.5" y="4.2" class="tiny" text-anchor="middle">33</text>
+</svg></div><figcaption>Side B, seen from inside the box. No CTRL barrier on the card: the baseboard isolators (U16, U20) already put PWM, 5 V and 15 V in the power domain. Upper area (dashed orange) is the switch-node domain; 2.5 mm functional spacing to the DC− domain. The MID terminal position holds the current shunt + ADuM7701 on AFE and inverter cards (today's R48/U5 and R91/U4 move onto the card). DC+ and DC− terminals sit side by side at the bottom, so the wire pair stays together from the card to the baseboard; the DC+ copper runs up to the HS drain row on an inner layer. The switch-node terminal and the split caps share the band between the press bars. The ribbon header, LS driver and IXDD609 sit along the bottom edge. Dashed blue: fitted on DAB cards only (midpoint terminal and the 6 × 2.2 µF 450 V 2220 split capacitors, 3 per half), so the transformer's two fly leads land side by side on the card. Press bars (G10, not metal) over the MLCCs, feet behind the package centres. Positions are a rough fit, not a placement.</figcaption></figure>
     <figure><div class="sheet-frame"><svg viewBox="-14 -3 62 80" class="dwg" role="img" aria-label="Section through card and heatsink wall">
 <rect x="-6" y="2" width="6" height="70.0" class="hs"/>
 <rect x="-13" y="65.8" width="7" height="2.2" class="hs"/>
@@ -632,37 +473,37 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <rect x="24" y="32" width="1.6" height="34" class="ghost"/>
 <text x="26.3" y="34" class="tiny ghosttxt">today's gate card</text>
 <text x="26.3" y="37" class="tiny ghosttxt">≈ 22–25 mm</text>
-<rect x="0" y="10.6" width="0.25" height="40.4" class="sheet solid"/>
-<rect x="0.25" y="17.85" width="2.3" height="10.3" class="pkg"/>
-<line x1="1.4" y1="28.15" x2="2.55" y2="29.85" class="lead"/>
-<line x1="1.4" y1="17.85" x2="2.55" y2="16.15" class="lead"/>
-<rect x="0.25" y="34.85" width="2.3" height="10.3" class="pkg"/>
-<line x1="1.4" y1="45.15" x2="2.55" y2="46.85" class="lead"/>
-<line x1="1.4" y1="34.85" x2="2.55" y2="33.15" class="lead"/>
-<rect x="2.55" y="10" width="1.6" height="46.4" class="card"/>
-<rect x="4.15" y="11" width="19.0" height="44.4" class="env"/>
+<rect x="0" y="10.6" width="0.25" height="52" class="sheet solid"/>
+<rect x="0.25" y="22.65" width="2.3" height="10.3" class="pkg"/>
+<line x1="1.4" y1="32.95" x2="2.55" y2="34.65" class="lead"/>
+<line x1="1.4" y1="22.65" x2="2.55" y2="20.95" class="lead"/>
+<rect x="0.25" y="39.65" width="2.3" height="10.3" class="pkg"/>
+<line x1="1.4" y1="49.95" x2="2.55" y2="51.65" class="lead"/>
+<line x1="1.4" y1="39.65" x2="2.55" y2="37.95" class="lead"/>
+<rect x="2.55" y="10" width="1.6" height="58" class="card"/>
+<rect x="4.15" y="11" width="19.0" height="56" class="env"/>
 <rect x="4.15" y="14.5" width="10" height="9" class="part xf"/>
 <text x="9.15" y="19" class="tiny" text-anchor="middle">xfmr</text>
-<rect x="4.15" y="27.5" width="5" height="8" class="part swterm"/>
-<rect x="9.15" y="28" width="0.8" height="7" class="lug"/>
-<rect x="9.95" y="29" width="2" height="5" class="screw"/>
-<path d="M9.55 35 L9.55 40.5 Q9.55 43.5 13.15 43.5 L26.15 43.5" class="wire"/>
-<text x="14.15" y="41" class="tiny">SW wire to DAB xfmr / inverter choke</text>
-<rect x="4.15" y="20" width="5" height="6" class="bar"/>
-<rect x="-4.5" y="22.4" width="14.65" height="1.2" class="screw"/>
-<rect x="9.15" y="20.8" width="1.4" height="4.4" class="screw"/>
-<rect x="4.15" y="37" width="5" height="6" class="bar"/>
-<rect x="-4.5" y="39.4" width="14.65" height="1.2" class="screw"/>
-<rect x="9.15" y="37.8" width="1.4" height="4.4" class="screw"/>
-<text x="12.15" y="24" class="tiny">M2.5 + spring washer</text>
-<text x="12.15" y="41" class="tiny">press bar</text>
-<rect x="4.15" y="43.4" width="12.5" height="13.0" class="part petc"/>
-<rect x="4.4" y="59.36" width="12.0" height="12.64" class="pesc"/>
-<path d="M10.4 52.4 L10.4 68" class="rapin"/>
-<text x="17.65" y="48.4" class="tiny">PETC-RA</text>
-<text x="17.4" y="65" class="tiny">PESC-VT; contacts</text>
-<text x="17.4" y="67.4" class="tiny">≈ 10.4 from wall (est.)</text>
-<text x="17.65" y="57.1" class="tiny">card edge 15.6 (mated)</text>
+<rect x="4.15" y="32.3" width="5" height="8" class="part swterm"/>
+<rect x="9.15" y="32.8" width="0.8" height="7" class="lug"/>
+<rect x="9.95" y="33.8" width="2" height="5" class="screw"/>
+<path d="M9.55 39.8 L9.55 45.3 Q9.55 48.3 13.15 48.3 L26.15 48.3" class="wire"/>
+<text x="14.15" y="45.8" class="tiny">SW wire to DAB xfmr / inverter choke</text>
+<rect x="4.15" y="24.8" width="5" height="6" class="bar"/>
+<rect x="-4.5" y="27.2" width="14.65" height="1.2" class="screw"/>
+<rect x="9.15" y="25.6" width="1.4" height="4.4" class="screw"/>
+<rect x="4.15" y="41.8" width="5" height="6" class="bar"/>
+<rect x="-4.5" y="44.2" width="14.65" height="1.2" class="screw"/>
+<rect x="9.15" y="42.6" width="1.4" height="4.4" class="screw"/>
+<text x="12.15" y="28.8" class="tiny">M2.5 + spring washer</text>
+<text x="12.15" y="45.8" class="tiny">press bar</text>
+<rect x="4.15" y="51" width="5" height="8" class="part dcnterm"/>
+<rect x="9.15" y="51.5" width="0.8" height="7" class="lug"/>
+<rect x="9.95" y="52.5" width="2" height="5" class="screw"/>
+<path d="M9.55 58.5 L9.55 63 Q9.55 64.5 12.15 64.5 L27 64.5 Q30 64.5 30 67" class="dcnwire"/>
+<rect x="26" y="68" width="8" height="4" class="part dcnterm"/>
+<text x="12.65" y="56" class="tiny">DC+ / DC− M3 terminals</text>
+<text x="26" y="67" class="tiny">baseboard terminal</text>
 <line x1="0" y1="4.5" x2="0" y2="7.5" class="dim"/>
 <line x1="2.55" y1="4.5" x2="2.55" y2="7.5" class="dim"/>
 <line x1="4.15" y1="4.5" x2="4.15" y2="7.5" class="dim"/>
@@ -670,7 +511,7 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <line x1="0" y1="6" x2="23.15" y2="6" class="dim"/>
 <text x="2.08" y="9.6" class="tiny" text-anchor="middle">4.15</text>
 <text x="13.65" y="9.6" class="tiny" text-anchor="middle">≤ 19 parts</text>
-<text x="1.3" y="16.65" class="tiny">TOLT</text>
+<text x="1.3" y="21.45" class="tiny">TOLT</text>
 </svg></div><figcaption>Section through the card centre. Heatsink left, baseboard below, lid above. Dashed outlines: today's TO-247 and gate card.</figcaption></figure>
   </div>
 </section>
@@ -679,12 +520,12 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
   <h2>Key numbers</h2>
   <div class="tablewrap"><table>
    <tr><th>Item</th><th>Value</th><th>Source</th></tr>
-   <tr><td>Card size</td><td>42 × 46.4 mm (15.6 → 62 mm above the baseboard), 43 mm pitch, 129 mm per wall</td><td>user 2026-11-22, PETC length, 70 mm lid</td></tr>
+   <tr><td>Card size</td><td>33 × 58 mm (4 → 62 mm above the baseboard), 34 mm pitch</td><td>17 mm TO-247 pitch, 70 mm lid</td></tr>
    <tr><td>Heatsink face → card side B</td><td>4.15 mm</td><td>sheet 0.25 + TOLT 2.3 + PCB 1.6</td></tr>
    <tr><td>Back-side part height</td><td>≤ 19–20 mm</td><td>photo: heatsink → gate card ≈ 22–25 mm</td></tr>
-   <tr><td>Package centres</td><td>LS 32.0 mm, HS 49.0 mm</td><td>TOLT footprint 16.4 mm over pads; LS bar clears the PETC (top at 28.6)</td></tr>
+   <tr><td>Package centres</td><td>LS 27.2 mm, HS 44.2 mm</td><td>TOLT footprint 16.4 mm over pads</td></tr>
    <tr><td>Clamp</td><td>2 bars, 4 × M2.5 at ±12.5 mm, 20–100 N per package</td><td>Infineon TOLT / Q-DPAK notes</td></tr>
-   <tr><td>Baseboard joint</td><td>Samtec PETC-01-12-01-RA on side B (39.37 mm) into PESC-01-12-01-VT on the baseboard: 1 power blade per net, 31 A per blade (catalogue, 1 pin powered), 920 VDC; 12 signal pins at 2.54 mm, 5.7 A, 636 VDC; creepage 3.66 mm. Mated, the card edge is 15.6 mm above the baseboard</td><td>BASEBOARD.md §7c, Samtec catalogue</td></tr>
+   <tr><td>Baseboard connection</td><td>wires: DC+ / DC− M3 screw terminals on the card and on the baseboard, 4 mm² twisted pair, different stud or terminal styles against reversal; CTRL on a keyed 2×5 1.27 mm ribbon (box headers both ends)</td><td>user 2026-11-22, BASEBOARD.md §7d</td></tr>
    <tr><td>Currents</td><td>inverter 20 kHz, 16 A min / 25 A RMS target, ≈ 50 A recurring peak; DAB 15–20 A RMS → IMLT65R020M2H on every card (datasheet: 20 mΩ typ, 33 mΩ at 175 °C, R<sub>th(j-c)</sub> 0.33 K/W): ≈ 10.3 + 0.6 W per inverter switch at 25 A, ≈ 6.6 W per DAB switch at 20 A</td><td>user 2026-11-22</td></tr>
    <tr><td>Switch node</td><td>on the card: M3 terminal (REDCUBE-type) on side B, ring lug, wire leaves parallel to the card</td><td>user 2026-11-22</td></tr>
    <tr><td>DAB split caps</td><td>on the DAB cards: 6 × C5750X6S2W225K250KA 2.2 µF 450 V 2220, 3 per half (today 2 per half: C1/C35/C45/C46, C47–C50) + MID terminal next to SW; same PCB, not fitted on AFE / inverter cards</td><td>user 2026-11-22, v5 board</td></tr>
@@ -695,10 +536,10 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <section>
   <h2>What to check</h2>
   <ol class="review">
-    <li>Do the heatsink walls run along the board edges at y = 83 and y = −71.7 over x ≈ −13…119 (129 mm of cards), and can they take tapped M2.5 holes at a 43 mm card pitch?<span class="tag">mechanics</span></li>
-    <li>PETC right-angle print (blade positions, PESC contact line from the wall, whether -RA needs the -SD screw-down or -LC clip option): the print download was refused (403), so blade centres and the 10.4 mm contact line are estimates.<span class="tag">joint</span></li>
-    <li>PETC power blade 31 A (1 pin powered) against 25 A RMS on the inverter cards: about 80 % of rating, roughly 20 K contact rise if the rating is the usual 30 K. Fine for the DAB (20 A). Acceptable for the inverter, or ask Samtec for a derating curve?<span class="tag">joint</span></li>
-    <li>Screws at ±12.5 mm sit 8.5 mm from the card edge; neighbouring cards' screws are 18 mm apart.<span class="tag">clamp</span></li>
+    <li>Do the heatsink walls run along the board edges at y = 83 and y = −71.7 over x ≈ 13…120, and can they take tapped M2.5 holes at a 34 mm card pitch?<span class="tag">mechanics</span></li>
+    <li>Polarity: a swapped DC+ / DC− lug shorts the bulk caps through both body diodes. Use different stud sizes (e.g. M4 for DC+) or a polarised terminal.<span class="tag">wiring</span></li>
+    <li>Card bus capacitance: the wire pair adds about 50–100 nH. The card needs enough local capacitance that the wire L–C resonance (≈ 350 kHz at 100 nH / 2 µF) stays well above 20 kHz and the DAB frequency. What is the DAB switching frequency?<span class="tag">wiring</span></li>
+    <li>Screws at ±12.5 mm sit 4 mm from the card edge, and neighbouring cards' screws are 9 mm apart. With no joint to the baseboard, the clamp alone carries the card and the wire forces.<span class="tag">clamp</span></li>
     <li>Overcurrent: the FPGA runs a short sinc filter on the ADuM7701 bit stream (≈ 0.5–1.5 µs) and blanks the PWMs (accepted). Every leg has a series inductor: AFE choke, inverter output choke, and on the DAB the transformer's own leakage, which the user says is wound high enough to need no external inductor. The DAB primary card keeps its shunt footprint unfitted.<span class="tag">protection</span></li>
         <li>Switch-node terminal: an M3 screw terminal with a ring lug (about 10 mm from side B, inside the 19 mm envelope) or a 6.3 mm Faston tab with a flag receptacle? The card is screwed to the heatsink, so the wire force goes into the clamp and not into the connector. Where do the inverter and AFE choke wires run from each card? On the DAB cards both transformer fly leads land on the card (SW and MID, 10 mm apart), so the HF current loop never touches the baseboard.<span class="tag">wiring</span></li>
     <li>Order of the legs along each wall (AFE / AFE / DAB on the primary wall; inverter / inverter / DAB on the ISO wall) is a guess that keeps the DAB cards where Q9–Q12 are today.<span class="tag">phase 4</span></li>

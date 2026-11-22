@@ -560,3 +560,15 @@ Supersedes the 33 × 58 mm card and the tab / header joint in §9 and §11–12.
 - **DAB:** the transformer's leakage is the series inductance (no external inductor, user); no primary-side current
   sensor is planned, and the DAB primary card keeps the shunt footprint unfitted.
 - Sketch v10: https://claude.ai/artifact/CKkDGaqKjnTjHmvh7nfJTC
+
+## 17. Wired connection: screw terminals and ribbon (user 2026-11-22)
+
+Supersedes §16 (Samtec parts are hard to buy). Details in BASEBOARD.md §7d.
+
+- **Card back to 33 × 58 mm** (4 → 62 mm above the baseboard), LS centre 27.2, HS centre 44.2, 34 mm pitch.
+- **DC+ / DC−:** M3 screw terminals side by side at the bottom of side B, twisted 4 mm² pair to a baseboard terminal
+  pair. Different stud sizes against reversal.
+- **CTRL:** keyed 2×5 1.27 mm box header, ribbon to the baseboard. Same 10 functions as §12.
+- **Card bus caps:** enough local capacitance that the 50–100 nH wire inductance resonates well above the
+  switching frequency (about 3–5 µF effective on the inverter cards). DAB switching frequency needed.
+- Sketch v11: https://claude.ai/artifact/CKkDGaqKjnTjHmvh7nfJTC

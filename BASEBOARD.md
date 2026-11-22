@@ -12,7 +12,8 @@ What the power cards (CONCEPT.md §9–14) change on the AC PSU baseboard. Sourc
   - **The six cards drop into the vacated strips without displacing anything else.**
 - **The baseboard keeps:** bulk caps, Y caps, DC bus links, the isolators U13 / U16 / U19 / U20 / U21, the DAB
   secondary shunt R64 with U6, the GND–PGND / ISOGND–ISOPGND ties R96 / R97, and the 5 V / 15 V domain supplies.
-- **Per card it gets:** one Samtec PESC-01-12-01-VT socket (DC+ blade, 12 CTRL pins, DC− blade), see §7c.
+- **Per card it gets:** two screw terminals (DC+, DC−) for a twisted wire pair and one keyed 2×5 box header for a
+  CTRL ribbon, see §7d. No board-to-board joint.
 - **The power wiring leaves the baseboard.** No switch-node nets remain on it, so no switch-node islands. Those
   islands included Q5_S / Q7_S near the routing passage.
 - **v6, not v5.** This departs from the Proteus netlist, so the parity checks need a deviation list (as for the
@@ -33,11 +34,10 @@ them.
 
 ## 3. Card positions and leg order
 
-**Updated 2026-11-22 (user): 42 mm cards at a 43 mm pitch, 129 mm per wall.** The row is right-aligned to the right
-end of today's TO-247 rows (x 117.3), so it runs x −11.7…117.3, 27 mm further left than today. Centres are x ≈ 9.8,
-52.8 and 95.8. (Superseded: 33 mm cards at a 34 mm pitch, centres 32.2 / 66.2 / 100.2.)
+Three 33 mm cards per wall at a 34 mm pitch, over today's TO-247 span (x 15.2…117.3). Centres are x ≈ 32.2, 66.2
+and 100.2. (Back from the 42 mm / PETC variant, which lasted one step; §7d.)
 
-| Wall | x 9.8 | x 52.8 | x 95.8 |
+| Wall | x 32.2 | x 66.2 | x 100.2 |
 |---|---|---|---|
 | Primary (y 83, P) | AFE leg 1 (Q1 / Q2) | AFE leg 2 (Q3 / Q4) | DAB primary (Q9 / Q10) |
 | ISO (y −71.7, I) | inverter leg B (Q7 / Q8) | inverter leg A (Q5 / Q6) | DAB secondary (Q11 / Q12) |
@@ -46,22 +46,15 @@ end of today's TO-247 rows (x 117.3), so it runs x −11.7…117.3, 27 mm furthe
 - AFE leg 1 and inverter leg B go on the left, the side where their sense parts (R48 / U5, R91 / U4) and the
   output terminals J5 / J7 are today. This keeps the MDAT / clock routing short. The order is otherwise free:
   the switch-node wires now leave from the cards.
-- **Joint position:** the PESC socket contact line is about 10.4 mm from the wall face (estimate, §7c): primary
-  row y ≈ 74.6, ISO row y ≈ −63.3. The socket body spans about 4.4…16.4 mm from the wall, i.e. 2.4 mm inside the
-  board edge.
-- The heatsink walls must be at least about 132 mm long (x −13…119) and need the M2.5 clamp holes at the new
-  pitch. On the next baseboard nothing else may sit in the x −12…15 stretch of either wall strip.
+- **Baseboard terminals and headers:** position free. They must sit outside the card's back-side envelope (about
+  4…24 mm from the wall above 4 mm height), e.g. about 30 mm from the wall: primary row y ≈ 55, ISO row y ≈ −43.7.
+  Keep the DC+ / DC− terminal pair close to the bulk caps, so the wire pair is short (5–10 cm).
 
 ## 4. Card joint pinout and net map
 
-Joint: one Samtec PETC-01-12-01-RA on the card, mated into a PESC-01-12-01-VT on the baseboard (§7c). Left to
-right seen from inside the box (side B):
-- DC+ power blade;
-- 12 signal pins, 2 × 6 at 2.54 mm (CTRL, DC− domain): 10 used, 2 spare. Put the two n.c. pins in the column next
-  to the DC+ blade;
-- DC− power blade.
-
-Pin numbers below are functional; the physical PETC numbering is set when the print is read.
+Connection (§7d): DC+ and DC− on M3 screw terminals with a twisted wire pair; CTRL on a keyed 2×5 1.27 mm box
+header with a ribbon to the same header on the baseboard (DC− domain). Pin numbers below are functional; the
+physical order should interleave GND between the fast signals (PWM, MCLK / MDAT).
 
 | CTRL pin | Function | AFE 1 | AFE 2 | DAB pri | INV B | INV A | DAB sec |
 |---|---|---|---|---|---|---|---|
@@ -75,9 +68,8 @@ Pin numbers below are functional; the physical PETC numbering is set when the pr
 | 8 | MCLK | ADCLK | n.c. | n.c. | INU_ADCLK | n.c. | n.c. |
 | 9 | OC (option) | n.c. | n.c. | n.c. | n.c. | n.c. | n.c. |
 | 10 | spare | n.c. | n.c. | n.c. | n.c. | n.c. | n.c. (U6 now fed from a 15V_ISO regulator) |
-| 11, 12 | n.c. (next to DC+) | n.c. | n.c. | n.c. | n.c. | n.c. | n.c. |
 
-| Blade | AFE 1 / AFE 2 / DAB pri | INV B / INV A | DAB sec |
+| Terminal | AFE 1 / AFE 2 / DAB pri | INV B / INV A | DAB sec |
 |---|---|---|---|
 | DC+ | DC+ | ISODC+ | ISODC+ |
 | DC− | PGND | ISOPGND | DAB_GROUND (→ R64 → ISOPGND, as today) |
@@ -93,18 +85,12 @@ Pin numbers below are functional; the physical PETC numbering is set when the pr
 
 - **DC+ / PGND:** pours from the bulk caps (C11, C12, C79) and Y cap C7 to the three primary-row DC+ / DC− slots.
   ISODC+ / ISOPGND from the ISO bulk caps (C8, C61, C72) through the BUSP / BUSN wire links to the ISO-row slots.
-  - The local HF decoupling is on the cards, so these pours carry the DC-link current: up to about 50 A peak and
-    20 A RMS on the inverter cards. Use 2 oz or wide pours on both outer layers plus the inner layers.
-- **Blade to blade:** DC+ and DC− sit at opposite ends of the PESC, with the signal block between them. On the
-  baseboard, keep ≥ 2.5 mm (functional, 450 V) between the DC+ tail pads and the nearest CTRL pad; the connector's
-  own creepage is 3.66 mm.
-- **PE:** the heatsink wall sits at the board edge. Power copper to the board edge and the wall needs ≥ 2.5 mm
-  creepage (basic). The slots are about 3.35 mm from the wall face, minus the slot half-width and ring, which is
-  tight.
-  - Check the real distance between the board edge and the heatsink face, which is 0.76 mm (primary) and 1.16 mm
-    (ISO) beyond today's TO-247 bodies.
-  - Options: an insulating strip on the wall's bottom edge (the TIM sheet can run down past the card), or a
-    slightly larger card offset.
+  - The local HF decoupling is on the cards, so the pours and wires carry the DC-link current: up to about 50 A
+    peak and 20 A RMS on the inverter cards. Pours now end at the terminal pairs instead of at the wall.
+- **Terminal to terminal:** keep ≥ 2.5 mm (functional, 450 V) between the DC+ and DC− terminal pads and lugs on
+  the baseboard, and keep the CTRL header away from DC+. Use insulated ring lugs.
+- **PE:** the heatsink wall sits 2 mm beyond the board edge. With wired cards there is no power copper near the
+  edge: keep ≥ 2.5 mm creepage (basic) from any DC copper to the board edge.
 - **Freed area:** the 12 TO-247 footprints, 6 × 48-pin headers, switch-node pours, DAB split caps, 2 REDCUBE M4
   terminals, 2 Ø4 terminals and 4 Fastons. Routing in both strips loses all gate / source nets. The CTRL nets need
   only 8–10 pins per card.
@@ -209,3 +195,27 @@ baseboard **PESC-01-12-01-01-L-VT**. Plating and tail options still to confirm.
 2. **Power blade rating** at 25 A RMS: ask Samtec for the current derating curve if the inverter target stays
    at 25 A.
 3. The heatsink walls must take 129 mm of cards (x −11.7…117.3 in the sketch).
+
+### 7d. Decision: wires and screw terminals (user 2026-11-22)
+
+Supersedes §7c (42 mm / PETC; Samtec parts are hard to buy) and the joint options in §7–7b. The card has no
+board-to-board joint; it hangs on its four heatsink clamp screws.
+
+- **DC+ / DC−:** M3 screw terminals (REDCUBE-type, same family as the SW terminal) side by side at the bottom of
+  side B, at about 17 mm height. The DC+ copper runs up to the HS drain row on an inner layer. A twisted pair of
+  4 mm² wires, 5–10 cm, with insulated ring lugs, goes to a matching terminal pair on the baseboard.
+  - **Reverse polarity:** a swapped pair shorts the bulk caps through both body diodes. Use different stud sizes
+    (e.g. M4 for DC+, M3 for DC−) or a polarised terminal. Part choice open.
+  - **Wire inductance:** about 50–100 nH. The commutation loop stays on the card (630 V MLCCs under the press
+    bars), so the wires carry only the low-frequency DC-link current. Local bus capacitance on the card must keep
+    the wire L–C resonance well above the switching frequency: 100 nH with 2 µF ≈ 350 kHz. On AFE / inverter cards
+    the 6 × 2220 pattern can hold bus caps; aim for about 3–5 µF effective at 400 V. **Need the DAB switching
+    frequency** to check the DAB cards.
+- **CTRL:** keyed 2×5 1.27 mm box header on the card (bottom edge, side B), ribbon cable to the same header on the
+  baseboard. Interleave GND between PWM and the MDAT / MCLK pins.
+- **Card:** back to 33 × 58 mm (4 → 62 mm), LS centre 27.2, HS centre 44.2, 34 mm pitch over today's span.
+  - Side B rough fit: top band gate transformer, HS driver, MLCCs; between the bars the SW terminal and the 6 × 2220
+    split / bus caps; bottom band DC+, DC−, MID (DAB) or shunt + ADuM7701 (AFE, inverter), the ribbon header, LS
+    driver and IXDD609. The bottom band is tight; the ADuM7701 (SOIC-16W) may have to move to the top band.
+- **Baseboard:** terminal pairs and headers about 30 mm from the wall (position free), close to the bulk caps.
+- **Clamp:** the clamp alone carries the card and the wire forces; route the wires so they do not pull on the card.
