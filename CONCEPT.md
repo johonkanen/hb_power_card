@@ -299,3 +299,40 @@ the 10–12 A RMS assumed so far.
     TO-247 today.
 - Pluggable alternative: one high-current pin/socket per net (Radsok-type or a power-blade connector, ≥ 30 A).
   Ratings and footprints need research.
+
+### Update 2026-11-22: soldering accepted, inverter at 20 kHz, 16 A minimum / 25 A target
+
+User:
+- Soldering the cards in is fine.
+- The inverter runs at 20 kHz.
+- The PSU is fed from a 16 A / 230 V socket, so 16 A is the minimum output rating; target about 25 A.
+  - Read here as inverter output RMS current.
+  - 25 A × 230 V = 5.75 kW, more than the 3.7 kW input. So 25 A applies at lower output voltage, to reactive or
+    crest-factor loads, or for short periods. The inverter cards carry it; the DAB stays at 15–20 A RMS.
+
+Inverter switch losses (full bridge, synchronous; each leg carries I_rms the whole time, so I²R/2 per switch):
+
+| Part (same TOLT footprint) | R_DS(on) hot, est. | 16 A RMS | 25 A RMS | DigiKey 2026-11-22 |
+|---|---|---|---|---|
+| IMLT65R040M2H | 65 mΩ (datasheet, 175 °C) | 8.3 W | 20.3 W | 3061, $6.30 @10 |
+| IMLT65R026M2H | ≈ 42 mΩ (scaled ×1.6) | 5.4 W | 13.2 W | 1244, $9.69 @10 |
+| IMLT65R020M2H | ≈ 33 mΩ (scaled ×1.6) | 4.2 W | 10.2 W | 1381, $10.57 @10 |
+
+- **Switching at 20 kHz:** E_tot is 46 µJ at 400 V / 23 A. The average |i| over a sine at 25 A RMS is 22.5 A, so
+  the leg loses about 1 W at R_G 1.8 Ω, and about 3 W per leg if R_G is raised for EMI. That is 0.5–1.5 W per
+  switch. **Conduction dominates.**
+- **Junction to heatsink (2–3 K/W, TIM-limited):** with the 040 at 25 A, 40–60 K above the heatsink; with the
+  020, 20–30 K.
+- **50 A peaks:** 020 ≈ 80 W, 026 ≈ 105 W, 040 ≈ 160 W, each only for the length of the pulse.
+- **Recommendation:** fit **IMLT65R020M2H on the inverter and DAB cards.** The DAB at 20 A RMS then gives about
+  6.6 W per switch.
+  - Keep the 040 for the AFE (16 A input, about 8 W) if the AFE switches fast: less Q_oss. Otherwise use the 020
+    everywhere, for a single BOM line.
+  - DigiKey shows 52-week lead times on both, so buy the 12–18 pieces early.
+- **Heat into the walls at 25 A (estimate):**
+  - ISO wall: 4 inverter switches × about 11.5 W + 2 DAB switches × about 7 W ≈ 60 W.
+  - Primary wall: AFE 4 × about 8 W + DAB 2 × about 7 W ≈ 45 W, plus switching loss.
+- **To verify:** read R_DS(on)(T) and R_th(j-c) from the 020 and 026 datasheets (the hot figures above are
+  scaled from the 040); the AFE switching frequency.
+- **Wiring at 25 A RMS:** the M3 terminal is fine; use 4 mm² wire on the switch node. The 7 mm DC tabs and the
+  planes are fine (about 0.6 W of copper loss).
