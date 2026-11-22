@@ -104,12 +104,12 @@ def top_view():
 
 def conn_pins():
     """Connector pin x positions along the card bottom edge (card-local, mm)."""
-    m, p, d, g, R = 2.15, 2.54, 2.0, 2.5, 5.5
+    m, p, d, g, R = 3.12, 2.54, 2.0, 2.5, 5.5
     pins = []
     x = m
-    for cls in ('dcp', 'sw', 'dcn'):
-        pins += [(x + d / 2, cls), (x + d / 2 + p, cls)]
-        x += d + p + g
+    for cls in ('dcp', 'dcn'):
+        pins += [(x + d / 2 + k * p, cls) for k in range(3)]
+        x += d + 2 * p + g
     x = x - g + R
     for i in range(4):
         pins.append((x + 0.4 + i * 1.27, 'ctrl'))
@@ -180,9 +180,13 @@ def elevation(side):
         part(2.0, 53.0, 9, 9, 'gate supply xfmr', 'part xf')
         for i in range(4):
             part(9.5 + i * 3.1, 49.5, 2.4, 3.2, '', 'part mlcc')
-            part(9.5 + i * 3.1, 33.0, 2.4, 3.2, '', 'part mlcc')
-        s.append(f'<text x="{f(15.4)}" y="{f(Y(47))}" class="tiny" text-anchor="middle">630 V MLCC ×8</text>')
-        part(2.0, 23.0, 8.5, 12, 'film 1–2 µF', 'part film')
+            part(10.5 + i * 2.7, 35.7, 2.2, 3.2, '', 'part mlcc')
+        s.append(f'<text x="{f(15.4)}" y="{f(Y(47.2))}" class="tiny" text-anchor="middle">630 V MLCC ×8</text>')
+        part(2.0, 15.0, 8.5, 9, 'film 1–2 µF', 'part film')
+        # switch-node wire terminal between the press bars
+        s.append(f'<rect x="1.4" y="{f(Y(35.7+4))}" width="8" height="8" class="part swterm"/>')
+        s.append(f'<circle cx="5.4" cy="{f(Y(35.7))}" r="1.6" class="swhole"/>')
+        s.append(f'<text x="5.4" y="{f(Y(35.7+4.6))}" class="tiny" text-anchor="middle">SW out M3</text>')
         part(28.0, 30.0, 4.4, 8, 'IXDD609', 'part ctrlpart')
         s.append(f'<text x="{f(bx+3)}" y="{f(Y(60))}" class="tiny" text-anchor="middle">CTRL</text>')
         s.append(f'<text x="{f(bx-2.75)}" y="{f(Y(61.2))}" class="tiny" text-anchor="middle">5.5</text>')
@@ -203,7 +207,7 @@ def elevation(side):
         w = 2.0 if cls != 'ctrl' else 0.8
         s.append(f'<rect x="{f(x-w/2)}" y="{f(Y(CARD_BOT+3))}" width="{w}" height="{f(3+CARD_BOT)}" class="pinbar {cls}"/>')
     # connector labels
-    labels = [(4.4, 'DC+'), (11.5, 'SW'), (18.5, 'DC−'), (28.6, 'CTRL 2×4')]
+    labels = [(6.66, 'DC+'), (16.24, 'DC−'), (27.6, 'CTRL 2×4')]
     for px, t in labels:
         s.append(f'<text x="{f(X(px))}" y="{f(Y(CARD_BOT+4.2))}" class="tiny" text-anchor="middle">{t}</text>')
     # dimensions right side
@@ -268,8 +272,15 @@ def section():
     # parts on back
     s.append(f'<rect x="{f(B_FACE)}" y="{f(Y(57.5))}" width="10" height="9" class="part xf"/>')
     s.append(f'<text x="{f(B_FACE+5)}" y="{f(Y(53))}" class="tiny" text-anchor="middle">xfmr</text>')
-    s.append(f'<rect x="{f(B_FACE)}" y="{f(Y(29))}" width="9" height="12" class="part film"/>')
-    s.append(f'<text x="{f(B_FACE+4.5)}" y="{f(Y(23))}" class="tiny" text-anchor="middle">film</text>')
+    s.append(f'<rect x="{f(B_FACE)}" y="{f(Y(19.5))}" width="9" height="9" class="part film"/>')
+    s.append(f'<text x="{f(B_FACE+4.5)}" y="{f(Y(15))}" class="tiny" text-anchor="middle">film</text>')
+    # switch-node terminal (REDCUBE-type M3) with ring lug and wire
+    sw = 35.7
+    s.append(f'<rect x="{f(B_FACE)}" y="{f(Y(sw+4))}" width="5" height="8" class="part swterm"/>')
+    s.append(f'<rect x="{f(B_FACE+5)}" y="{f(Y(sw+3.5))}" width="0.8" height="7" class="lug"/>')
+    s.append(f'<rect x="{f(B_FACE+5.8)}" y="{f(Y(sw+2.5))}" width="2" height="5" class="screw"/>')
+    s.append(f'<path d="M{f(B_FACE+5.4)} {f(Y(sw-3.5))} L{f(B_FACE+5.4)} {f(Y(sw-9))} Q{f(B_FACE+5.4)} {f(Y(sw-12))} {f(B_FACE+9)} {f(Y(sw-12))} L{f(B_FACE+22)} {f(Y(sw-12))}" class="wire"/>')
+    s.append(f'<text x="{f(B_FACE+10)}" y="{f(Y(sw-9.5))}" class="tiny">SW wire to DAB xfmr / inverter choke</text>')
     # press bars + screws
     for hc in (HS_C, LS_C):
         s.append(f'<rect x="{f(B_FACE)}" y="{f(Y(hc+3))}" width="5" height="6" class="bar"/>')
@@ -355,6 +366,8 @@ figcaption{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
 .part{fill:var(--paper);stroke:var(--ink);stroke-width:.2}
 .drv{stroke:var(--ctrl)}.xf{stroke:var(--sw)}.mlcc{fill:var(--tab)}.film{stroke:var(--dcn)}.ctrlpart{stroke:var(--ctrl)}
 .bar{fill:var(--bar);opacity:.55}.foot{fill:var(--bar)}
+.swterm{fill:var(--sw);fill-opacity:.35;stroke:var(--sw)}.swhole{fill:var(--paper);stroke:var(--sw);stroke-width:.3}
+.lug{fill:var(--sw)}.wire{fill:none;stroke:var(--sw);stroke-width:1.6;stroke-linecap:round;opacity:.8}
 .screw{fill:var(--pe)}
 .lead{stroke:var(--tab);stroke-width:.35;fill:none}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.8rem}
@@ -395,14 +408,14 @@ html = f"""<title>Half-Bridge Card Fit</title>
   <h2>Top view: both heatsink walls</h2>
   {legend}
   <div class="sheet-frame">{top_view()}</div>
-  <p>Each card takes two of today's 17 mm slots. AFE Q1/Q2 and inverter Q7/Q8 are not side by side on the v5 board, so the rows get reordered into legs (phase 4). Card PCB sits 2.55 mm from the heatsink face (0.25 mm sheet + 2.3 mm TOLT). The dashed box is the 20 mm back-side height, which is about the depth today's TO-247 + gate card use.</p>
+  <p>Each card takes two of today's 17 mm slots. AFE Q1/Q2 and inverter Q7/Q8 are not side by side on the v5 board, so the rows get reordered into legs (phase 4). Card PCB sits 2.55 mm from the heatsink face (0.25 mm sheet + 2.3 mm TOLT). The dashed box is the 20 mm back-side height, which is about the depth today's TO-247 + gate card use. The baseboard connector carries only DC+, DC− and CTRL; the switch node leaves each card on a wire.</p>
 </section>
 
 <section>
   <h2>One card: both faces and a section</h2>
   <div class="views">
     <figure><div class="sheet-frame">{elevation('A')}</div><figcaption>Side A, seen from the heatsink. Two stacked TOLTs; pads DC+ / SW / SW / DC− top to bottom; gate + Kelvin pins (teal) at the end of each source row.</figcaption></figure>
-    <figure><div class="sheet-frame">{elevation('B')}</div><figcaption>Side B, seen from inside the box. CTRL strip on the right behind a 5.5 mm barrier; drivers span it; press bars over the MLCCs, feet behind the package centres.</figcaption></figure>
+    <figure><div class="sheet-frame">{elevation('B')}</div><figcaption>Side B, seen from inside the box. CTRL strip on the right behind a 5.5 mm barrier; drivers span it. Switch-node M3 terminal between the press bars, at the SW rows. Press bars (G10, not metal) over the MLCCs, feet behind the package centres.</figcaption></figure>
     <figure><div class="sheet-frame">{section()}</div><figcaption>Section through the card centre. Heatsink left, baseboard below, lid above. Dashed outlines: today's TO-247 and gate card.</figcaption></figure>
   </div>
 </section>
@@ -416,7 +429,8 @@ html = f"""<title>Half-Bridge Card Fit</title>
    <tr><td>Back-side part height</td><td>≤ 19–20 mm</td><td>photo: heatsink → gate card ≈ 22–25 mm</td></tr>
    <tr><td>Package centres</td><td>LS 27.2 mm, HS 44.2 mm</td><td>TOLT footprint 16.4 mm over pads</td></tr>
    <tr><td>Clamp</td><td>2 bars, 4 × M2.5 at ±12.5 mm, 20–100 N per package</td><td>Infineon TOLT / Q-DPAK notes</td></tr>
-   <tr><td>Connector</td><td>2 pins per power net, 2.5 mm between nets, 5.5 mm to a 2×4 CTRL header (~29 mm total)</td><td>CONCEPT.md §6, variant A</td></tr>
+   <tr><td>Connector</td><td>DC+ and DC− only, 3 pins each; 2.5 mm between them, 5.5 mm to a 2×4 CTRL header (~27 mm total)</td><td>CONCEPT.md §6, variant A</td></tr>
+   <tr><td>Switch node</td><td>on the card: M3 terminal (REDCUBE-type) on side B, ring lug, wire leaves parallel to the card</td><td>user 2026-11-22</td></tr>
    <tr><td>Top edge to lid</td><td>8 mm</td><td>≥ 5 mm kept from power copper</td></tr>
   </table></div>
 </section>
@@ -429,6 +443,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
     <li>Screws at ±12.5 mm sit 4 mm from the card edge, and neighbouring cards' screws are 9 mm apart. Is that acceptable, or should the bars clamp two cards each?<span class="tag">clamp</span></li>
     <li>Gate drivers: a narrow SOIC-8 Si8271 has only about 4 mm creepage, which is below the 5.5 mm barrier. This needs a wide-body isolated driver (≥ 8 mm), or the barrier has to move into the transformer and isolator only.<span class="tag">open</span></li>
     <li>The CTRL strip on the right is about 6 mm wide. Does PWM_TRANS + IXDD609 fit there, or does it move to the bottom corner next to the CTRL pins?<span class="tag">layout</span></li>
+    <li>Switch-node terminal: an M3 screw terminal with a ring lug (about 10 mm from side B, inside the 19 mm envelope) or a 6.3 mm Faston tab with a flag receptacle? The card is screwed to the heatsink, so the wire force goes into the clamp and not into the connector. Where do the DAB and inverter wires run from each card?<span class="tag">wiring</span></li>
     <li>Order of the legs along each wall (AFE / AFE / DAB on the primary wall; inverter / inverter / DAB on the ISO wall) is a guess that keeps the DAB cards where Q9–Q12 are today.<span class="tag">phase 4</span></li>
   </ol>
 </section>

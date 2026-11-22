@@ -213,3 +213,17 @@ Variant B (CTRL→P reinforced barrier moved to the baseboard; the card receives
   - Clamp: 2 press bars and 4 × M2.5 at ±12.5 mm.
 - New open item: a narrow-body SOIC-8 Si8271 has about 4 mm creepage, which is below the 5.5 mm reinforced
   barrier. Use a wide-body isolated driver, or move the barrier.
+- **Switch node on the card** (user 2026-11-22): the baseboard carries only DC+ and DC− (plus CTRL). On the
+  baseboard the switch node is already an island that has to be wired to the DAB transformer or inverter choke,
+  so the wire now starts at the card.
+  - Terminal: an M3 screw terminal (REDCUBE-type THR or a press-fit nut) on side B, between the two press bars,
+    at the switch-node pad rows. Ring lug, wire leaving parallel to the card. Protrudes about 10 mm, inside the
+    19 mm envelope.
+  - Alternative: a 6.3 mm Faston PCB tab with a flag receptacle.
+  - The card is screwed to the heatsink, so the force from the wire and from push-on goes into the clamp, not
+    into the connector.
+  - Connector: DC+ ×3 pins, DC− ×3 pins, 2.5 mm between them, 5.5 mm to the CTRL 2×4: about 27 mm wide.
+  - Press bars must be insulating (G10) because the switch-node lug sits next to them; metal bars would be PE
+    through the screws.
+  - Baseboard gain: the switch-node copper islands go, e.g. Q5_S / Q7_S near the routing passage. The shunts
+    (R48, R64, R91) stay in the DC− path on the baseboard.
