@@ -500,3 +500,49 @@ Hi-pot the assembled card at 2.5–3 kV DC. 0.254 mm TSP 3500 covers only about 
 - **Check on today's unit:** v5 has only 2 × 2.2 µF 2220 per half (C1 / C35 / C45 / C46, C47–C50), about
   1.4 µF per half at bias. At 15–20 A RMS that is about 4–5 A RMS per part. What part is fitted, and how hot does
   it run?
+
+## 15. IMLT65R020M2H datasheet and DAB split caps, 6 pieces (user 2026-11-22)
+
+### IMLT65R020M2H (datasheet rev in `reference/datasheets/`)
+
+| Parameter | Value | vs my estimate |
+|---|---|---|
+| R_DS(on) at 18 V, 25 °C | 20 typ / 24 max mΩ (26 mΩ at 15 V) | — |
+| R_DS(on) at 18 V, 175 °C | **33 mΩ** typ | estimate ≈ 33 ✓ |
+| R_th(j-c) | **0.33 K/W** max | assumed 0.56, better |
+| Q_G | 57 nC | estimate 55–60 ✓ |
+| Q_oss / E_oss at 400 V | 108 nC / 14.7 µJ | — |
+| E_on / E_off / E_tot at 400 V, 46.9 A, R_G 1.8 Ω | 59 / 64 / 123 µJ | — |
+| I_D at T_c 25 / 100 °C, I_DM | 107 / 75 A, 293 A | 50 A peaks well inside |
+| V_GS static / transient | −7 / +23 V, −10 / +25 V | +18 / −3 OK |
+| Avalanche | 10.2 A, 272 mJ single pulse | do not rely on it |
+
+**Inverter at 25 A RMS, 20 kHz:**
+- Conduction: 625 × 0.033 / 2 = 10.3 W per switch. That uses the 175 °C value; at about 110 °C it is lower.
+- Switching: E_tot scaled to 22.5 A average is about 59 µJ, × 20 kHz ≈ 1.2 W per leg, 0.6 W per switch.
+- About 11 W per switch. With 0.33 K/W plus the TIM's 1.5–2.4 K/W: **about 20–30 K above the heatsink.**
+
+**DAB at 20 A RMS:** 14.1² × 0.033 = 6.6 W per switch, about 12–18 K above the heatsink.
+
+**Gate power:** 57 nC × 21 V × 66 kHz = 79 mW per switch.
+
+### DAB split caps: 6 × 2.2 µF, 3 per half
+
+- User: today's fitted part is a 2.2 µF MLCC; use 6, 3 per half.
+- Part in the TDK mid-voltage catalog: **C5750X6S2W225K250KA**, 2.2 µF, 450 V, X6S, 2220, 2.5 mm thick.
+  - The same catalog lists a 250 V X7T 2.2 µF (C5750X7T2E225K250KA). That part is too low for the DC+ to
+    midpoint position at 225 V plus ripple.
+- The catalog has no DC-bias or ripple curves. They come from TDK's online characterisation, and the figures below
+  are from the survey agent's reading of it (unverified).
+- **Effective capacitance:** about 0.70 µF each at 225 V, so 2.1 µF per half. Both halves are in parallel for AC:
+  about 4.2 µF in series with the transformer.
+- **Midpoint ripple at 20 A RMS** (fundamental about 28 A peak at 66 kHz): 28 / (2π · 66 kHz · 4.2 µF) ≈ 16 V peak.
+- **Series reactance:** about 0.57 Ω. Small against the leakage inductance (e.g. 20 µH is 8.3 Ω), but the DAB
+  model should include it.
+- **Current per part:** 10 A / 3 = 3.3 A RMS at 20 A, 2.5 A at 15 A.
+  - TDK's curve gives about 3 K at 1.5 A for a single part. Scaled with I²: about 8 K at 2.5 A and about 15 K at
+    3.3 A, plus mutual heating in a cluster.
+  - **OK at 15 A; close to TDK's usual 20 K self-heating limit at 20 A.**
+- **Layout:** footprints for 4 per half (8), fit 3 per half as the user wants. Measure the cap temperature at
+  20 A, and fit the 4th if needed. Area for 6: about 220 mm². That is the old film / shunt position on side B.
+- Keep them away from the clamp screws to avoid flex cracking.

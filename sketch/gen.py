@@ -177,18 +177,18 @@ def elevation(side):
             s.append(f'<rect x="{f(x)}" y="{f(Y(h+hh/2))}" width="{w}" height="{hh}" class="{cls}"/>')
             s.append(f'<text x="{f(x+w/2)}" y="{f(Y(h)+0.8)}" class="tiny" text-anchor="middle">{t}</text>')
         part(15.5, 55.5, 13, 6, 'HS driver Si8271', 'part drv')
-        part(15.5, 13.5, 13, 6, 'LS driver Si8271', 'part drv')
+        part(20.0, 13.5, 11.6, 6, 'LS driver Si8271', 'part drv')
         part(2.0, 53.0, 9, 9, 'gate supply xfmr', 'part xf')
         for i in range(4):
             part(9.5 + i * 3.1, 49.5, 2.4, 3.2, '', 'part mlcc')
             part(2.2 + i * 2.7, 27.2, 2.2, 3.2, '', 'part mlcc')
         s.append(f'<text x="{f(15.4)}" y="{f(Y(47.2))}" class="tiny" text-anchor="middle">630 V MLCC ×8 (4 under the LS bar)</text>')
         # DAB cards: split capacitors (4 x 2220) in place of the film cap, plus the midpoint terminal
-        for i in range(2):
+        for i in range(3):
             for j in range(2):
-                part(1.6 + i * 6.2, 12.6 + j * 5.6, 5.7, 5.0, '', 'part dabonly')
-        s.append(f'<text x="7.6" y="{f(Y(21.2))}" class="tiny" text-anchor="middle">DAB: split caps 4×2220</text>')
-        s.append(f'<text x="7.6" y="{f(Y(23.4))}" class="tiny muted" text-anchor="middle">others: film 1–2 µF</text>')
+                part(1.4 + i * 6.0, 12.6 + j * 5.4, 5.7, 5.0, '', 'part dabonly')
+        s.append(f'<text x="10.2" y="{f(Y(21.4))}" class="tiny" text-anchor="middle">DAB: split caps 6×2220 (3 per half)</text>')
+        s.append(f'<text x="10.2" y="{f(Y(23.4))}" class="tiny muted" text-anchor="middle">others: film 1–2 µF</text>')
         s.append(f'<rect x="11.4" y="{f(Y(35.7+4))}" width="8" height="8" class="part dabonly"/>')
         s.append(f'<circle cx="15.4" cy="{f(Y(35.7))}" r="1.6" class="swhole"/>')
         s.append(f'<text x="15.4" y="{f(Y(35.7+4.6))}" class="tiny" text-anchor="middle">MID (DAB) or</text>')
@@ -423,7 +423,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
   <h2>One card: both faces and a section</h2>
   <div class="views">
     <figure><div class="sheet-frame">{elevation('A')}</div><figcaption>Side A, seen from the heatsink. Two stacked TOLTs; pads DC+ / SW / SW / DC− top to bottom; gate + Kelvin pins (teal) at the end of each source row.</figcaption></figure>
-    <figure><div class="sheet-frame">{elevation('B')}</div><figcaption>Side B, seen from inside the box. No CTRL barrier on the card: the baseboard isolators (U16, U20) already put PWM, 5 V and 15 V in the power domain. Upper area (dashed orange) is the switch-node domain; 2.5 mm functional spacing to the DC− domain. The MID terminal position holds the current shunt + ADuM7701 on AFE and inverter cards (today's R48/U5 and R91/U4 move onto the card). Switch-node M3 terminal between the press bars, at the SW rows. Dashed blue: fitted on DAB cards only (midpoint terminal and the 4 × 2.2 µF 2220 split capacitors), so the transformer's two fly leads land side by side on the card. Press bars (G10, not metal) over the MLCCs, feet behind the package centres.</figcaption></figure>
+    <figure><div class="sheet-frame">{elevation('B')}</div><figcaption>Side B, seen from inside the box. No CTRL barrier on the card: the baseboard isolators (U16, U20) already put PWM, 5 V and 15 V in the power domain. Upper area (dashed orange) is the switch-node domain; 2.5 mm functional spacing to the DC− domain. The MID terminal position holds the current shunt + ADuM7701 on AFE and inverter cards (today's R48/U5 and R91/U4 move onto the card). Switch-node M3 terminal between the press bars, at the SW rows. Dashed blue: fitted on DAB cards only (midpoint terminal and the 6 × 2.2 µF 450 V 2220 split capacitors, 3 per half), so the transformer's two fly leads land side by side on the card. Press bars (G10, not metal) over the MLCCs, feet behind the package centres.</figcaption></figure>
     <figure><div class="sheet-frame">{section()}</div><figcaption>Section through the card centre. Heatsink left, baseboard below, lid above. Dashed outlines: today's TO-247 and gate card.</figcaption></figure>
   </div>
 </section>
@@ -438,9 +438,9 @@ html = f"""<title>Half-Bridge Card Fit</title>
    <tr><td>Package centres</td><td>LS 27.2 mm, HS 44.2 mm</td><td>TOLT footprint 16.4 mm over pads</td></tr>
    <tr><td>Clamp</td><td>2 bars, 4 × M2.5 at ±12.5 mm, 20–100 N per package</td><td>Infineon TOLT / Q-DPAK notes</td></tr>
    <tr><td>Baseboard joint</td><td>DC+ and DC− as 7 mm plated tabs soldered into slots (≈ 50 A peak, 20 A RMS), 3 mm apart, soldered 2×5 CTRL header right next to DC− (≈ 27 mm total)</td><td>CONCEPT.md §10</td></tr>
-   <tr><td>Currents</td><td>inverter 20 kHz, 16 A min / 25 A RMS target, ≈ 50 A recurring peak; DAB 15–20 A RMS → IMLT65R020M2H on every card: ≈ 10 W per inverter switch at 25 A, ≈ 6.6 W per DAB switch at 20 A (hot R scaled from the 040)</td><td>user 2026-11-22</td></tr>
+   <tr><td>Currents</td><td>inverter 20 kHz, 16 A min / 25 A RMS target, ≈ 50 A recurring peak; DAB 15–20 A RMS → IMLT65R020M2H on every card (datasheet: 20 mΩ typ, 33 mΩ at 175 °C, R<sub>th(j-c)</sub> 0.33 K/W): ≈ 10.3 + 0.6 W per inverter switch at 25 A, ≈ 6.6 W per DAB switch at 20 A</td><td>user 2026-11-22</td></tr>
    <tr><td>Switch node</td><td>on the card: M3 terminal (REDCUBE-type) on side B, ring lug, wire leaves parallel to the card</td><td>user 2026-11-22</td></tr>
-   <tr><td>DAB split caps</td><td>on the DAB cards: 4 × 2.2 µF 2220 (C1/C35/C45/C46 primary, C47–C50 secondary today) + MID terminal next to SW; same PCB, not fitted on AFE / inverter cards</td><td>user 2026-11-22, v5 board</td></tr>
+   <tr><td>DAB split caps</td><td>on the DAB cards: 6 × C5750X6S2W225K250KA 2.2 µF 450 V 2220, 3 per half (today 2 per half: C1/C35/C45/C46, C47–C50) + MID terminal next to SW; same PCB, not fitted on AFE / inverter cards</td><td>user 2026-11-22, v5 board</td></tr>
    <tr><td>Top edge to lid</td><td>8 mm</td><td>≥ 5 mm kept from power copper</td></tr>
   </table></div>
 </section>
