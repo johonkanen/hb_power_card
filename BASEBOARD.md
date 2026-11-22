@@ -70,7 +70,7 @@ Joint along the card's bottom edge, left to right seen from inside the box:
 | 7 | MDAT | → R55 → MDATA | n.c. | n.c. | → R50 → MDATA_INU | n.c. | n.c. |
 | 8 | MCLK | ADCLK | n.c. | n.c. | INU_ADCLK | n.c. | n.c. |
 | 9 | OC (option) | n.c. | n.c. | n.c. | n.c. | n.c. | n.c. |
-| 10 | VSDM (LS supply out) | n.c. | n.c. | n.c. | n.c. | n.c. | → R75 → U6 VDD1 |
+| 10 | spare | n.c. | n.c. | n.c. | n.c. | n.c. | n.c. (U6 now fed from a 15V_ISO regulator) |
 
 | Tab | AFE 1 / AFE 2 / DAB pri | INV B / INV A | DAB sec |
 |---|---|---|---|
@@ -108,10 +108,17 @@ Joint along the card's bottom edge, left to right seen from inside the box:
 1. ~~v5 vs v6~~ **Decided 2026-11-22: abandon the TO-247 layout (v5 most likely would not route); the next
    baseboard carries the power cards.**
 2. ~~Wall position~~ **Measured by the user: about 2 mm from the board edge to the heatsink face.** See §7.
-3. **U6 supply** (DAB secondary shunt, R64): from the card's VSDM pin as today (J4.25), or a local regulator from
-   15V_ISO? U6 side 1 sits at DAB_GROUND / ISOPGND potential.
-4. **Wire routing:** each card's SW wire (and the DAB MID wire) to its choke or transformer. Today these came off
-   AFE_OUT1 / J5 / INU_OUT2 / J7 / the Fastons at fixed board positions.
+3. ~~U6 supply~~ **Decided 2026-11-22: a small regulator from 15V_ISO on the baseboard** (U6 side 1 sits at
+   DAB_GROUND / ISOPGND potential). The card's VSDM pin (CTRL 10) is dropped; R75's input moves to the new regulator.
+4. **Wire routing, DAB (user 2026-11-22):** the DAB card SW and MID leads go **directly to the transformer**. The
+   DAB has no separate AC inductor; only the transformer's leakage inductance limits current. The transformer is
+   the off-board toroid standing against the heatsink wall, so the leads are short.
+   - Overcurrent consequence: on a DAB fault the current rises at V / L_leak, e.g. 400 V / 20 µH = 20 A/µs. With
+     the about 1 µs FPGA short-sinc latency (§12), that is roughly 20–30 A of overshoot past the trip level.
+   - Only the secondary has a sensor (R64 / U6, DC− path); the primary card has none, as today.
+   - **Need the leakage inductance value** to check this. If it is ≤ 10 µH, consider a primary-side sensor (the
+     card's shunt + ADuM7701 footprint already exists).
+   - Wire routing for the AFE and inverter cards (to the boost chokes / output filter) is still open.
 
 ## 7. Joint geometry with a 2 mm edge-to-wall gap (2026-11-22)
 
