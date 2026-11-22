@@ -209,8 +209,8 @@ board-to-board joint; it hangs on its four heatsink clamp screws.
   - **Wire inductance:** about 50–100 nH. The commutation loop stays on the card (630 V MLCCs under the press
     bars), so the wires carry only the low-frequency DC-link current. Local bus capacitance on the card must keep
     the wire L–C resonance well above the switching frequency: 100 nH with 2 µF ≈ 350 kHz. On AFE / inverter cards
-    the 6 × 2220 pattern can hold bus caps; aim for about 3–5 µF effective at 400 V. **Need the DAB switching
-    frequency** to check the DAB cards.
+    the 6 × 2220 pattern can hold bus caps; aim for about 3–5 µF effective at 400 V. DAB cards: 60–120 kHz (user), see
+    CONCEPT.md §18: resonance about 0.5–0.7 MHz, keep the pair ≤ 5 cm and fit an RC damper footprint.
 - **CTRL:** keyed 2×5 1.27 mm box header on the card (bottom edge, side B), ribbon cable to the same header on the
   baseboard. Interleave GND between PWM and the MDAT / MCLK pins.
 - **Card:** back to 33 × 58 mm (4 → 62 mm), LS centre 27.2, HS centre 44.2, 34 mm pitch over today's span.

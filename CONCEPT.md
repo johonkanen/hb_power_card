@@ -572,3 +572,27 @@ Supersedes §16 (Samtec parts are hard to buy). Details in BASEBOARD.md §7d.
 - **Card bus caps:** enough local capacitance that the 50–100 nH wire inductance resonates well above the
   switching frequency (about 3–5 µF effective on the inverter cards). DAB switching frequency needed.
 - Sketch v11: https://claude.ai/artifact/CKkDGaqKjnTjHmvh7nfJTC
+
+## 18. DAB at 60–120 kHz (user 2026-11-22: depends on the transformer)
+
+Earlier figures assumed 66 kHz.
+
+- **Switch loss:** conduction 6.6 W per switch at 20 A RMS (§15) does not depend on frequency. Turn-on is ZVS.
+  Turn-off from the datasheet scaled to about 25 A: 64 µJ × 25 / 46.9 ≈ 34 µJ, an upper bound because the
+  datasheet number is hard-switched. That is ≤ 2 W at 60 kHz and ≤ 4 W at 120 kHz, so **8.6–10.6 W per DAB
+  switch**, still below an inverter switch (about 11 W at 25 A).
+- **Gate drive:** 57 nC × 21 V × 120 kHz ≈ 0.14 W per switch; the gate supply is fine.
+- **Split caps:** the RMS current is set by the transformer current (about 3.3 A per 2220 at 20 A), not by the
+  frequency. The midpoint ripple voltage is smaller at higher frequency.
+- **Wire pair and card capacitance (§17):**
+  - Card bus capacitance on a DAB card: the two split halves in series, about 3 × 0.7 / 2 ≈ 1.05 µF at 225 V per
+    half (unverified bias derating), plus the 630 V MLCCs.
+  - With 50–100 nH of wire, the L–C resonance is about 0.5–0.7 MHz, 4–6 × the switching frequency. The
+    half-bridge bus current has harmonics there (the 5th of 120 kHz is 600 kHz), and the loop is barely damped
+    (Z0 = √(L/C) ≈ 0.3 Ω against a few mΩ of wire and MLCC ESR).
+  - **Actions:** keep the pair ≤ 5 cm and tightly twisted; give the card an RC damper footprint (R ≈ 0.3 Ω 2512
+    in series with 2–3 µF effective, 630 V MLCCs); measure the bus ringing on the prototype and fit the damper only
+    if it is needed.
+  - Below resonance most of the switching-frequency ripple goes through the wires to the baseboard bulk caps, as it
+    does through the pours today: about 12 A RMS AC at 20 A transformer current and about 3 kW. Check the bulk
+    caps' ripple rating at 60–120 kHz on the next baseboard.
