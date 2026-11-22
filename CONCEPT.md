@@ -567,7 +567,7 @@ Supersedes §16 (Samtec parts are hard to buy). Details in BASEBOARD.md §7d.
 
 - **Card back to 33 × 58 mm** (4 → 62 mm above the baseboard), LS centre 27.2, HS centre 44.2, 34 mm pitch.
 - **DC+ / DC−:** M3 screw terminals side by side at the bottom of side B, twisted 4 mm² pair to a baseboard terminal
-  pair. Different stud sizes against reversal.
+  pair. Same M3 terminals for both (user); mark polarity, different stud sizes can come later.
 - **CTRL:** keyed 2×5 1.27 mm box header, ribbon to the baseboard. Same 10 functions as §12.
 - **Card bus caps:** enough local capacitance that the 50–100 nH wire inductance resonates well above the
   switching frequency (about 3–5 µF effective on the inverter cards). DAB switching frequency needed.

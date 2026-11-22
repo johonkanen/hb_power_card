@@ -204,8 +204,8 @@ board-to-board joint; it hangs on its four heatsink clamp screws.
 - **DC+ / DC−:** M3 screw terminals (REDCUBE-type, same family as the SW terminal) side by side at the bottom of
   side B, at about 17 mm height. The DC+ copper runs up to the HS drain row on an inner layer. A twisted pair of
   4 mm² wires, 5–10 cm, with insulated ring lugs, goes to a matching terminal pair on the baseboard.
-  - **Reverse polarity:** a swapped pair shorts the bulk caps through both body diodes. Use different stud sizes
-    (e.g. M4 for DC+, M3 for DC−) or a polarised terminal. Part choice open.
+  - **Reverse polarity:** a swapped pair shorts the bulk caps through both body diodes. **User 2026-11-22: same
+    M3 terminals for both for now** (marking / wire colours only); different stud sizes can be added later.
   - **Wire inductance:** about 50–100 nH. The commutation loop stays on the card (630 V MLCCs under the press
     bars), so the wires carry only the low-frequency DC-link current. Local bus capacitance on the card must keep
     the wire L–C resonance well above the switching frequency: 100 nH with 2 µF ≈ 350 kHz. On AFE / inverter cards

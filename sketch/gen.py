@@ -438,7 +438,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
    <tr><td>Back-side part height</td><td>≤ 19–20 mm</td><td>photo: heatsink → gate card ≈ 22–25 mm</td></tr>
    <tr><td>Package centres</td><td>LS 27.2 mm, HS 44.2 mm</td><td>TOLT footprint 16.4 mm over pads</td></tr>
    <tr><td>Clamp</td><td>2 bars, 4 × M2.5 at ±12.5 mm, 20–100 N per package</td><td>Infineon TOLT / Q-DPAK notes</td></tr>
-   <tr><td>Baseboard connection</td><td>wires: DC+ / DC− M3 screw terminals on the card and on the baseboard, 4 mm² twisted pair, different stud or terminal styles against reversal; CTRL on a keyed 2×5 1.27 mm ribbon (box headers both ends)</td><td>user 2026-11-22, BASEBOARD.md §7d</td></tr>
+   <tr><td>Baseboard connection</td><td>wires: DC+ / DC− M3 screw terminals on the card and on the baseboard, 4 mm² twisted pair, same M3 terminals for both (marked polarity); CTRL on a keyed 2×5 1.27 mm ribbon (box headers both ends)</td><td>user 2026-11-22, BASEBOARD.md §7d</td></tr>
    <tr><td>Currents</td><td>inverter 20 kHz, 16 A min / 25 A RMS target, ≈ 50 A recurring peak; DAB 15–20 A RMS → IMLT65R020M2H on every card (datasheet: 20 mΩ typ, 33 mΩ at 175 °C, R<sub>th(j-c)</sub> 0.33 K/W): ≈ 10.3 + 0.6 W per inverter switch at 25 A, ≈ 6.6 W per DAB switch at 20 A</td><td>user 2026-11-22</td></tr>
    <tr><td>Switch node</td><td>on the card: M3 terminal (REDCUBE-type) on side B, ring lug, wire leaves parallel to the card</td><td>user 2026-11-22</td></tr>
    <tr><td>DAB split caps</td><td>on the DAB cards: 6 × C5750X6S2W225K250KA 2.2 µF 450 V 2220, 3 per half (today 2 per half: C1/C35/C45/C46, C47–C50) + MID terminal next to SW; same PCB, not fitted on AFE / inverter cards</td><td>user 2026-11-22, v5 board</td></tr>
@@ -450,7 +450,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
   <h2>What to check</h2>
   <ol class="review">
     <li>Do the heatsink walls run along the board edges at y = 83 and y = −71.7 over x ≈ 13…120, and can they take tapped M2.5 holes at a 34 mm card pitch?<span class="tag">mechanics</span></li>
-    <li>Polarity: a swapped DC+ / DC− lug shorts the bulk caps through both body diodes. Use different stud sizes (e.g. M4 for DC+) or a polarised terminal.<span class="tag">wiring</span></li>
+    <li>Polarity: same M3 terminals for DC+ and DC− for now (user); a swapped lug shorts the bulk caps through both body diodes, so mark the polarity and use red / black wire.<span class="tag">wiring</span></li>
     <li>Card bus capacitance: the wire pair adds about 50–100 nH. The card needs enough local capacitance that the wire L–C resonance (≈ 350 kHz at 100 nH / 2 µF) stays well above 20 kHz and the DAB frequency. What is the DAB switching frequency?<span class="tag">wiring</span></li>
     <li>Screws at ±12.5 mm sit 4 mm from the card edge, and neighbouring cards' screws are 9 mm apart. With no joint to the baseboard, the clamp alone carries the card and the wire forces.<span class="tag">clamp</span></li>
     <li>Overcurrent: the FPGA runs a short sinc filter on the ADuM7701 bit stream (≈ 0.5–1.5 µs) and blanks the PWMs (accepted). Every leg has a series inductor: AFE choke, inverter output choke, and on the DAB the transformer's own leakage, which the user says is wound high enough to need no external inductor. The DAB primary card keeps its shunt footprint unfitted.<span class="tag">protection</span></li>
