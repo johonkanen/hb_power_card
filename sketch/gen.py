@@ -19,7 +19,8 @@ SCREW_DX = 12.5                  # screw offset from card centre
 CARD_PITCH = 34.0
 ROW_X0 = 15.2                    # left end of today's TO-247 rows
 BOARD = (-128.2, 118.6, -71.7, 83.0)
-HS_PRI_Y, HS_ISO_Y = 83.0, -71.7
+HS_PRI_Y, HS_ISO_Y = 85.0, -73.7      # heatsink face: 2 mm beyond the board edges (83.0 / -71.7)
+JOINT = 7.0                       # right-angle joint: pins enter the baseboard 7 mm from the wall
 
 def f(v):
     return f"{v:.2f}".rstrip('0').rstrip('.')
@@ -82,8 +83,9 @@ def top_view():
                 if cls == 'ctrl':
                     s.append(f'<circle cx="{f(xl+px)}" cy="{f(conn_y)}" r="0.45" class="pin {cls}"/>')
                 else:  # slot for the soldered tab, in the card plane
-                    sy = plate_y + PCB / 2 - 1.1
-                    s.append(f'<rect x="{f(xl+px-3.6)}" y="{f(sy)}" width="7.2" height="2.2" class="pin {cls}"/>')
+                    jy = HS_PRI_Y - JOINT if row == 'pri' else HS_ISO_Y + JOINT
+                    for k in range(3):
+                        s.append(f'<circle cx="{f(xl+px-2.5+k*2.5)}" cy="{f(jy)}" r="0.9" class="pin {cls}"/>')
             s.append(f'<text x="{f(cx)}" y="{f(txt_y)}" class="lbl" text-anchor="middle">{name}</text>')
             s.append(f'<text x="{f(cx)}" y="{f(txt_y+4.2)}" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>')
     # dimension: pitch
@@ -257,7 +259,8 @@ def section():
     # lid and baseboard
     s.append(f'<line x1="-6" y1="{f(Y(LID))}" x2="{x1}" y2="{f(Y(LID))}" class="pe"/>')
     s.append(f'<text x="22" y="{f(Y(LID)-1)}" class="tiny">lid (PE)</text>')
-    s.append(f'<rect x="0" y="{f(Y(0))}" width="{x1}" height="1.6" class="board"/>')
+    s.append(f'<rect x="2" y="{f(Y(0))}" width="{f(x1-2)}" height="1.6" class="board"/>')
+    s.append(f'<text x="0.2" y="{f(Y(0)+4.6)}" class="tiny">2 mm</text>')
     s.append(f'<text x="22" y="{f(Y(0)+4.6)}" class="tiny muted">baseboard</text>')
     # today's ghost: TO-247 + gate card
     s.append(f'<rect x="0.3" y="{f(Y(25))}" width="5" height="20" class="ghost"/>')
@@ -297,9 +300,10 @@ def section():
     s.append(f'<text x="{f(B_FACE+8)}" y="{f(Y(HS_C)+1)}" class="tiny">M2.5 + spring washer</text>')
     s.append(f'<text x="{f(B_FACE+8)}" y="{f(Y(LS_C)+1)}" class="tiny">press bar</text>')
     # soldered power tab: part of the card, through a slot in the baseboard
-    s.append(f'<rect x="{f(A_FACE)}" y="{f(Y(CARD_BOT))}" width="{PCB}" height="{f(CARD_BOT+1.6+1)}" class="pinbar dcn"/>')
-    s.append(f'<rect x="{f(A_FACE-0.6)}" y="{f(Y(0)+1.6)}" width="{f(PCB+1.2)}" height="0.8" class="pinbar dcn"/>')
-    s.append(f'<text x="{f(B_FACE+1.5)}" y="{f(Y(2.2))}" class="tiny">DC+/DC− tabs soldered in baseboard slots</text>')
+    # right-angle power contact on side B, pins into the baseboard JOINT mm from the wall
+    s.append(f'<path d="M{f(B_FACE)} {f(Y(CARD_BOT+3.5))} L{f(JOINT)} {f(Y(CARD_BOT+3.5))} L{f(JOINT)} {f(Y(-2.4))}" class="rapin"/>')
+    s.append(f'<rect x="{f(B_FACE)}" y="{f(Y(CARD_BOT+5.5))}" width="{f(JOINT-B_FACE+1.2)}" height="4" class="part dcnbody"/>')
+    s.append(f'<text x="{f(JOINT+2)}" y="{f(Y(2.2))}" class="tiny">right-angle power contacts, into the baseboard {f(JOINT)} mm from the wall</text>')
     # dimensions at top
     yd = Y(LID) + 4
     for x in (0, A_FACE, B_FACE, B_FACE + ENVELOPE - 1):
@@ -375,7 +379,7 @@ figcaption{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
 .bar{fill:var(--bar);opacity:.55}.foot{fill:var(--bar)}
 .swterm{fill:var(--sw);fill-opacity:.35;stroke:var(--sw)}.swhole{fill:var(--paper);stroke:var(--sw);stroke-width:.3}
 .dabonly{fill:var(--paper);stroke:var(--dcn);stroke-dasharray:.8 .5;stroke-width:.25}
-.lug{fill:var(--sw)}.wire{fill:none;stroke:var(--sw);stroke-width:1.6;stroke-linecap:round;opacity:.8}
+.lug{fill:var(--sw)}.rapin{fill:none;stroke:var(--dcn);stroke-width:1.0}.dcnbody{stroke:var(--dcn)}.wire{fill:none;stroke:var(--sw);stroke-width:1.6;stroke-linecap:round;opacity:.8}
 .screw{fill:var(--pe)}
 .lead{stroke:var(--tab);stroke-width:.35;fill:none}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.8rem}
@@ -416,7 +420,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
   <h2>Top view: both heatsink walls</h2>
   {legend}
   <div class="sheet-frame">{top_view()}</div>
-  <p>Each card takes two of today's 17 mm slots. AFE Q1/Q2 and inverter Q7/Q8 are not side by side on the v5 board, so the rows get reordered into legs (phase 4). Card PCB sits 2.55 mm from the heatsink face (0.25 mm sheet + 2.3 mm TOLT). The dashed box is the 20 mm back-side height, which is about the depth today's TO-247 + gate card use. The baseboard carries only DC+, DC− (soldered 7 mm tabs, 50 A peak) and CTRL; the switch node leaves each card on a wire.</p>
+  <p>Each card takes two of today's 17 mm slots. AFE Q1/Q2 and inverter Q7/Q8 are not side by side on the v5 board, so the rows get reordered into legs (phase 4). Card PCB sits 2.55 mm from the heatsink face (0.25 mm sheet + 2.3 mm TOLT). The dashed box is the 20 mm back-side height, which is about the depth today's TO-247 + gate card use. The baseboard carries only DC+, DC− (right-angle power contacts on the card's back face, ≥ 25 A RMS per net) and CTRL; the switch node leaves each card on a wire. The board edge is 2 mm from the heatsink face (measured), so in-plane tabs would reach the edge; the joint enters the baseboard about 7 mm from the wall.</p>
 </section>
 
 <section>
@@ -437,7 +441,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
    <tr><td>Back-side part height</td><td>≤ 19–20 mm</td><td>photo: heatsink → gate card ≈ 22–25 mm</td></tr>
    <tr><td>Package centres</td><td>LS 27.2 mm, HS 44.2 mm</td><td>TOLT footprint 16.4 mm over pads</td></tr>
    <tr><td>Clamp</td><td>2 bars, 4 × M2.5 at ±12.5 mm, 20–100 N per package</td><td>Infineon TOLT / Q-DPAK notes</td></tr>
-   <tr><td>Baseboard joint</td><td>DC+ and DC− as 7 mm plated tabs soldered into slots (≈ 50 A peak, 20 A RMS), 3 mm apart, soldered 2×5 CTRL header right next to DC− (≈ 27 mm total)</td><td>CONCEPT.md §10</td></tr>
+   <tr><td>Baseboard joint</td><td>right-angle power contacts (DC+, DC−, ≥ 25 A RMS / 50 A peak each) and a right-angle 2×5 CTRL header on side B, soldered into the baseboard ≈ 7 mm from the wall (board edge 2 mm from the wall)</td><td>BASEBOARD.md §7</td></tr>
    <tr><td>Currents</td><td>inverter 20 kHz, 16 A min / 25 A RMS target, ≈ 50 A recurring peak; DAB 15–20 A RMS → IMLT65R020M2H on every card (datasheet: 20 mΩ typ, 33 mΩ at 175 °C, R<sub>th(j-c)</sub> 0.33 K/W): ≈ 10.3 + 0.6 W per inverter switch at 25 A, ≈ 6.6 W per DAB switch at 20 A</td><td>user 2026-11-22</td></tr>
    <tr><td>Switch node</td><td>on the card: M3 terminal (REDCUBE-type) on side B, ring lug, wire leaves parallel to the card</td><td>user 2026-11-22</td></tr>
    <tr><td>DAB split caps</td><td>on the DAB cards: 6 × C5750X6S2W225K250KA 2.2 µF 450 V 2220, 3 per half (today 2 per half: C1/C35/C45/C46, C47–C50) + MID terminal next to SW; same PCB, not fitted on AFE / inverter cards</td><td>user 2026-11-22, v5 board</td></tr>
@@ -449,7 +453,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
   <h2>What to check</h2>
   <ol class="review">
     <li>Do the heatsink walls really run along the board edges at y = 83 and y = −71.7 over x ≈ 9…123, and can they take tapped M2.5 holes at a 34 mm card pitch?<span class="tag">mechanics</span></li>
-    <li>Soldering the cards in (like today's TO-247s) instead of plugging them: acceptable? A pluggable joint needs a ≥ 30 A pin/socket per net. Is anything on the baseboard taller in the 25 mm strip next to each wall?<span class="tag">mechanics</span></li>
+    <li>Right-angle power contact part: survey/joint_parts.md (in progress). Is anything on the baseboard taller in the 25 mm strip next to each wall?<span class="tag">mechanics</span></li>
     <li>Screws at ±12.5 mm sit 4 mm from the card edge, and neighbouring cards' screws are 9 mm apart. Is that acceptable, or should the bars clamp two cards each?<span class="tag">clamp</span></li>
     <li>Overcurrent: the FPGA runs a short sinc filter on the ADuM7701 bit stream (≈ 0.5–1.5 µs) and blanks the PWMs. Every leg has a series inductor (AFE choke, inverter output choke, DAB leakage), so a fault current rises in A/µs. Is that latency acceptable, or should the card also get an isolated analog comparator (AMC23C1x class)?<span class="tag">protection</span></li>
         <li>Switch-node terminal: an M3 screw terminal with a ring lug (about 10 mm from side B, inside the 19 mm envelope) or a 6.3 mm Faston tab with a flag receptacle? The card is screwed to the heatsink, so the wire force goes into the clamp and not into the connector. Where do the inverter and AFE choke wires run from each card? On the DAB cards both transformer fly leads land on the card (SW and MID, 10 mm apart), so the HF current loop never touches the baseboard.<span class="tag">wiring</span></li>
