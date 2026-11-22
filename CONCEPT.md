@@ -1,0 +1,180 @@
+# Half-bridge power card – concept (phase 3, draft 1, 2026-11-22)
+
+Inputs: RESEARCH.md §4 (envelope, PE heatsink), §5a (IMLT65R040M2H TOLT). Precedent: the user's GaN card v3,
+which was tested in `wbg_single_phase_inverter_v1` (see below). The eval-kit and example survey is in
+`survey/examples.md`.
+
+## 0. Precedent: wbg_single_phase_inverter_v1 + GaN card v3
+
+The inverter baseboard (schematic PDF, 5 sheets, in `reference/wbg_single_phase_inverter_v1/`) carries the bulk
+and power path. Two half-bridge cards plug in through J26 / J27 "HB POWER CONNECTOR", 2×25 at 1.27 mm. The
+baseboard pins mirror the card's J9 pin numbers, odd and even swapped by the face-to-face mating:
+
+| Baseboard pin | Net | GaN card v3 J9 pin |
+|---|---|---|
+| 1–12 | DC+ | 1–12 |
+| 15–26 | switch node (G1_SOURCE_HI / G3_SOURCE_HI) | 15–26 |
+| 29–40 | PGND (DC−) | 29–40 |
+| 43 / 44 | 5 V / PWM_HI | 44 / 43 |
+| 47 / 48 | 15 V / pwm_trans | 48 / 47 |
+| 49 / 50 | PWM_LO / GND | 50 / 49 |
+
+The other baseboard functions:
+- DC link: 2 snap-ins, 5 × 2.2 µF film, 2 × 2n2 Y to PE.
+- LEM current sensor on one leg's output, then 200 µH chokes, two CM chokes, X/Y caps.
+- 430 k divider sensing through OPA2353, and a window comparator for overcurrent trip on GPIO.
+- 50-pin MCU header; 15 V in, 5 V from an OKI-78SR.
+
+What carries over:
+- The card interface concept (power + PWM_HI / PWM_LO + PWM_TRANS + 15 V / 5 V / GND) worked and stays.
+- The card supplies its own gate power from the PWM_TRANS transformer drive (IXDD609 → transformer → Si8271
+  supply).
+
+What changes:
+- 12 pins per net at 1.27 mm is about 12 A. That is enough for the inverter test, but not for the DAB's
+  10–12 A RMS with margin.
+- 2 skipped positions (about 3.2 mm) between the power and CTRL pins are below the 5 mm reinforced distance.
+
+## 1. Envelope
+
+Card about **33 mm wide × 55–60 mm tall**, standing on the baseboard. Its switch face (side A) is pressed against
+the PE heatsink wall. The back (side B) has 18–20 mm of height for components; the top edge stays ≥ 5 mm below the
+PE lid. Three cards per row, at a 34 mm pitch.
+
+## 2. Switch placement: stacked vertically
+
+Side by side does not fit. One TOLT footprint is 16.4 mm across its pad rows (13.7 mm row pitch + 2.7 mm pads), so
+two side by side take ≥ 33.4 mm.
+
+**Stacked:** the lead rows run horizontally and the packages sit one above the other. Each footprint is about
+9.2 mm wide (pads) / 10.1 mm (body); the stack is about 33 mm tall.
+
+```
+        side A (heatsink face), viewed from the heatsink        side B (back)
+   y(mm)  ┌─────────────────────────────────┐            ┌─────────────────────────────────┐
+    58    │   lid clearance / top screw     │            │  HS gate supply (transformer)   │
+          │   ▓▓▓▓▓▓▓▓▓  HS drain row = DC+ │            │  HS driver (Si8271), Rg, clamp  │
+          │   ┌───────┐                     │            │  MLCC 630 V ×6–8 (DC+ ↔ DC−,    │
+          │   │ HS    │  top tab = DC+      │            │  through the planes, behind the │
+          │   └───────┘                     │            │  stack)                         │
+          │   ▓▓▓▓▓▓▓g  HS source row = SW  │            │  [press-bar strip, 6–8 mm wide, │
+          │   ▓▓▓▓▓▓▓▓▓  LS drain row = SW  │            │   behind the package centres]   │
+          │   ┌───────┐                     │            │  film cap 1–2.2 µF (option)     │
+          │   │ LS    │  top tab = SW       │            │  LS driver (Si8271), Rg         │
+          │   └───────┘                     │            │  LS gate supply                 │
+          │   ▓▓▓▓▓▓▓g  LS source row = DC− │            │                                 │
+    ~8    │   bottom screw / keep-out       │            │                                 │
+     0    └───┬──┬──┬───────────┬──┬──┬─────┘            └─────────────────────────────────┘
+              connector (DC+, SW, DC−, CTRL)      g = gate + Kelvin source pins (end of the source row)
+```
+
+- **Commutation loop:** DC+ (top) → HS → SW → LS → DC− (bottom) on L1, returning through a DC− plane on In1
+  directly underneath (vertical loop, about 0.2 mm L1–In1 dielectric). Estimate: about 1 nH for the plane part
+  (33 mm long, 10 mm wide, 0.2 mm high), plus 1–2 nH for the MLCCs and vias.
+  - Budget: 70 V overshoot at about 5 A/ns (t_f 4.6 ns at 23 A) allows ≤ 14 nH. Aim for ≤ 5 nH; R_G sets the
+    rest.
+- **Gate and Kelvin pins:** they sit at the end of each source row.
+  - HS gate loop: in the switch-node zone, HS driver directly behind on side B.
+  - LS gate loop: in the DC− zone near the connector, LS driver directly behind.
+  - The gate loops do not cross the power loop.
+- **Stackup:** 4 layers, 2 oz outer copper, 1 oz inner.
+  - L1: switch pads, DC+ / SW / DC− pours.
+  - In1: DC− plane (power return).
+  - In2: DC+ plane under the cap area.
+  - L4: drivers and caps.
+  - 12 A RMS at 66 kHz in ≥ 8 mm-wide 2 oz pours is not a problem.
+
+## 3. Heatsink interface and insulation (heatsink at PE)
+
+- **One insulating sheet over the whole of side A,** extending ≥ 2.5 mm past all power copper.
+  - Use a silicone gap pad or a polyimide-backed thermal pad, about 0.2–0.3 mm, rated ≥ 4 kV breakdown and
+    ≥ 3 W/m·K.
+  - It does two jobs: solid insulation from the tab to PE, and it covers the gull-wing leads, which are only
+    about 2.3 mm from the heatsink.
+- **Side-A component rule:** only the switches, plus optional low parts (≤ 1.6 mm, e.g. 1206) under the sheet.
+- **Clamp:** press through the card, since the packages face the heatsink.
+  - Baseline: one insulated press bar on side B, behind both package centres (glass-fibre or aluminium with an
+    insulating layer).
+  - Two M3 (or M2.5) screws into the heatsink, one above HS and one below LS. Each screw passes through a card
+    hole with ≥ 2.5 mm creepage from all power copper (PE to primary = basic) plus margin.
+  - The card stiffens the bar, and spring washers set the force.
+  - The clip force and pressure come from the Infineon TOLT mounting app note (survey/examples.md).
+- **Alternative:** separate spring clips per package (as in Infineon eval boards), if the survey shows a suitable
+  part.
+
+## 4. Gate drive (+18 / −3 V)
+
+- **Why +18 V:** at +15 V the hot R_DS(on) is about 80–85 mΩ, which cancels the gain over today's part (§5a).
+- **Rails:** +18 V on, −3 V off. 0 V off is allowed by the datasheet; −3 V adds margin against Miller and
+  common-source bounce at 66 kHz hard turn-off. Absolute limits −7 / +23 V.
+- **Driver:** Si8271, as in the GaN card v3 and the AC PSU gate cards.
+  - VDD up to 30 V and 4 A peak. CMTI 200 kV/µs covers the 200 V/ns device limit, but leaves no margin at the
+    fastest edges; slow with R_G.
+  - Pick the UVLO variant for the 21 V split rail (8 V or 12 V UVLO).
+  - Split outputs give separate R_G,on / R_G,off; Miller clamp is optional with −3 V.
+- **Gate supply:** keep the user's scheme. PWM_TRANS drives an IXDD609 on the card, feeding a small transformer
+  with two reinforced secondaries (HS and LS). Each secondary is rectified to about 21 V and split by a zener /
+  regulator into +18 / −3.
+  - The transformer needs reinforced insulation (CTRL ↔ P/I) and ≤ 18 mm height.
+  - A ready-made module (+18 / −3 or −4 V, reinforced, SiC-rated) is the alternative; candidates in
+    survey/examples.md.
+- **Protection:** the Si8271 has no DESAT, and the datasheet gives no short-circuit withstand time for the
+  IMLT65R040M2H.
+  - Baseline: the system overcurrent comparators on the baseboard shunts, as in the inverter v1 window comparator.
+  - Option for the inverter / AFE legs: a DESAT driver (e.g. UCC21750 class, SOIC-16W) with soft turn-off.
+    Decide after the survey.
+
+## 5. Capacitors on the card
+
+- **Decoupling (commutation loop):** 6–8 × 630 V X7R MLCC, 1210 / 1812, 100–220 nF each, about 1 µF in total.
+  They sit on side B directly behind the stack and connect to the In1 / In2 planes through via arrays.
+- **Local DC link (option):** a 1–2.2 µF / 630 V film or stacked MLCC on side B. The bulk stays on the baseboard.
+- **Y caps:** stay on the baseboard. Nothing to PE on the card except the clamp screws.
+
+## 6. Card-to-baseboard connector
+
+| Item | Requirement |
+|---|---|
+| Power nets | DC+, SW, DC−, each ≥ 15 A RMS (DAB 12 A + margin) |
+| Spacing between power nets | ≥ 2.5 mm (functional, 450 V) |
+| CTRL pins | 15 V, 5 V, GND, PWM_HI, PWM_LO, PWM_TRANS, optional FAULT and NTC |
+| CTRL to power | ≥ 5 mm reinforced (on the card, the connector and the baseboard) |
+| Width available | about 33 mm |
+
+Width budget, variant A (CTRL barrier on the card, as today):
+- 2 high-current pins per net (Ø 1.0–1.3 mm pins in Mill-Max-type receptacles, or one press-fit / Radsok-type
+  socket per net; ratings to verify): 3 × about 4.5 mm.
+- 2 net gaps of 3 mm: 6 mm.
+- Reinforced gap: 5.5 mm.
+- CTRL 2×4 at 1.27 mm: about 5 mm.
+- **About 30 mm. Fits, with about 1.5 mm margin each side.**
+- A 2.54 mm header with 3 columns per net (6 pins per net) needs about 38 mm and does not fit.
+
+Variant B (CTRL→P reinforced barrier moved to the baseboard; the card receives DC−-referenced PWM and supply):
+- The connector needs only functional spacing; the signal pins sit next to DC−.
+- 2.54 mm, 2 rows: 3 + 1 + 3 + 1 + 3 columns for power, plus a 2×3 at 1.27 mm for signals. About 32.7 mm.
+- The HS isolator and supply on the card only need functional insulation, 450 V.
+- The baseboard needs reinforced isolators and an aux rail per domain (P and I).
+
+**Recommendation: variant A.**
+- Cards stay self-contained and domain-agnostic: the same card fits the P and I rows.
+- It keeps the interface the user already runs (15 V / 5 V / PWM / PWM_TRANS).
+- The baseboard change is limited to the power stage.
+
+**Decision for the user: A or B.**
+
+## 7. Sensing and thermal
+
+- Current shunts (R48, R64, R91 and their ADuM7701s) stay on the baseboard, in the DC− path after the card.
+- Optional NTC on side B behind the LS package, read on the CTRL side. It would need an isolated channel, so it
+  is left out of draft 1.
+
+## 8. Open items
+
+1. User decision: connector variant A or B (§6).
+2. Clamp hardware and TIM part, from the survey and the Infineon TOLT mounting note.
+3. Gate supply: rewound transformer for 21 V (+18 / −3) vs a module; reinforced rating and height.
+4. DESAT or not, per leg type.
+5. Connector part selection (pins, receptacles) with current rating and baseboard footprint.
+6. Phase 4: baseboard reorder so that Q1/Q2 and Q7/Q8 sit next to each other, power pours removed, connector
+   footprints.
