@@ -409,7 +409,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
 <main>
 <header>
   <h1>Half-bridge card fit on the AC PSU heatsinks</h1>
-  <div class="meta"><span>concept draft 1 · variant A</span><span>2 × IMLT65R040M2H (TOLT)</span><span>all views to scale, mm</span><span>2026-11-22</span></div>
+  <div class="meta"><span>concept draft 1 · variant A</span><span>2 × IMLT65R020M2H (TOLT)</span><span>all views to scale, mm</span><span>2026-11-22</span></div>
   <p>Six vertical half-bridge cards, three per heatsink wall, replace the twelve TO-247s and six gate cards. Positions come from the v5 board file; card heights come from the 70 mm lid measurement. Rough sketch for review, not a layout.</p>
 </header>
 
@@ -439,7 +439,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
    <tr><td>Package centres</td><td>LS 27.2 mm, HS 44.2 mm</td><td>TOLT footprint 16.4 mm over pads</td></tr>
    <tr><td>Clamp</td><td>2 bars, 4 × M2.5 at ±12.5 mm, 20–100 N per package</td><td>Infineon TOLT / Q-DPAK notes</td></tr>
    <tr><td>Baseboard joint</td><td>DC+ and DC− as 7 mm plated tabs soldered into slots (≈ 50 A peak, 20 A RMS), 3 mm apart, 5.5 mm to a soldered 2×4 CTRL header (≈ 33 mm total)</td><td>CONCEPT.md §10</td></tr>
-   <tr><td>Currents</td><td>inverter ≈ 50 A recurring peak (rectifier load); DAB 15–20 A RMS → 7–13 W per switch with the 040, 5–8 W with the 026 (same footprint)</td><td>user 2026-11-22</td></tr>
+   <tr><td>Currents</td><td>inverter 20 kHz, 16 A min / 25 A RMS target, ≈ 50 A recurring peak; DAB 15–20 A RMS → IMLT65R020M2H on every card: ≈ 10 W per inverter switch at 25 A, ≈ 6.6 W per DAB switch at 20 A (hot R scaled from the 040)</td><td>user 2026-11-22</td></tr>
    <tr><td>Switch node</td><td>on the card: M3 terminal (REDCUBE-type) on side B, ring lug, wire leaves parallel to the card</td><td>user 2026-11-22</td></tr>
    <tr><td>DAB split caps</td><td>on the DAB cards: 4 × 2.2 µF 2220 (C1/C35/C45/C46 primary, C47–C50 secondary today) + MID terminal next to SW; same PCB, not fitted on AFE / inverter cards</td><td>user 2026-11-22, v5 board</td></tr>
    <tr><td>Top edge to lid</td><td>8 mm</td><td>≥ 5 mm kept from power copper</td></tr>
