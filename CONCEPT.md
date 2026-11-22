@@ -241,3 +241,61 @@ Variant B (CTRL→P reinforced barrier moved to the baseboard; the card receives
     1–2 µF film cap instead.
   - The secondary card's DC− is DAB_GROUND, so the R64 shunt stays between the card's DC− pins and ISOPGND on
     the baseboard, as today.
+
+## 10. Current rating update (user 2026-11-22)
+
+User: the cards must handle **about 50 A recurring peak** when the inverter feeds a diode-rectifier
+(capacitor-input) load. The DAB does not see that peak, but runs **15–20 A RMS** (transformer current), up from
+the 10–12 A RMS assumed so far.
+
+### Switch
+
+- **IMLT65R040M2H vs 50 A:**
+  - I_DM is 143 A pulsed. Continuous rating is 57 A at T_c 25 °C and 40 A at T_c 100 °C.
+  - A 50 A peak lasting a few ms per half cycle is a pulse load. Conduction at the peak: 50² × 65 mΩ (hot) ≈ 160 W.
+    With Z_th(j-c) of roughly 0.1–0.2 K/W at 2–3 ms, that is a 15–30 K junction swing on each pulse.
+  - The Z_th figure is an estimate from the usual TOLT curve shape; read datasheet Diagram 4 before relying on it.
+  - The device survives this. Hard turn-off at 50 A costs more E_off (the datasheet only gives 23 A), and each
+    peak adds thermal cycling.
+- **DAB at 15–20 A RMS transformer current:** each switch carries I/√2 = 10.6–14.1 A RMS.
+  - Conduction at 65 mΩ hot: **7.3–13 W per switch**, before switching loss (mostly ZVS).
+  - With 2–3 K/W junction to heatsink: 15–40 K above the heatsink.
+- **Option: same footprint, lower resistance.** IMLT65R026M2H, 26 mΩ typ, about 42 mΩ hot (scaled), cuts
+  conduction loss by about 35 %: 4.7–8.4 W on the DAB.
+  - Fit the 026 on the DAB and inverter cards, and the 040 on the AFE, without changing the PCB.
+  - Stock (2026-11-21): JLC 10. DigiKey not checked.
+- **Inverter switching frequency and RMS current are still unknown** (RESEARCH.md §4 question 2). They decide the
+  inverter card's switching loss at 50 A peaks.
+
+### Protection
+
+- With 50 A as a normal peak, the overcurrent trip has to sit at about 70–80 A, and the datasheet gives no
+  short-circuit withstand time. A fault then has to be caught by the driver, fast. **Inverter cards need DESAT.**
+- Proposal: one driver for every card. **UCC21750-class** isolated driver (verify):
+  - SOIC-16 wide body, about 8 mm creepage, reinforced isolation. This also fixes the narrow-body Si8271
+    creepage problem.
+  - DESAT with soft turn-off, active Miller clamp, split rails (+18 / −3 V), 10 A peak, FAULT and RDY outputs.
+  - The FAULT output goes onto the spare CTRL pin.
+
+### Card copper and terminals
+
+- DC+ / DC− planes 12 mm wide in 2 oz: about 1 mΩ over 50 mm, 0.4 W at 20 A RMS. Use both inner planes as well;
+  no problem.
+- The M3 switch-node terminal (REDCUBE class) and a 2.5 mm² wire cover 20 A RMS / 50 A peak.
+- **DAB split caps at 20 A RMS:** each half carries about 10 A RMS at 66 kHz, so about 5 A RMS per 2220 MLCC.
+  That is at or above typical 2220 ripple ratings, and X7R loses much of its capacitance at 225 V bias.
+  - Check the parts fitted today. Plan 3 per position (12 in total), or a 630 V MKP film pair.
+
+### Baseboard connector
+
+- DC+ / DC− now carry the pulsed inverter current: up to about 50 A peak, about 20 A RMS. Three 1 mm pins per net
+  (CONCEPT §6) is not enough.
+- **Proposal: solder the card in, like today's TO-247s.**
+  - DC+ and DC− as wide plated tabs on the card's bottom edge: about 7 mm wide, copper on both faces. They go
+    through slots in the baseboard and are soldered. 50 A peak / 20 A RMS is easy.
+  - The CTRL 2×4 is a soldered header.
+  - Width: 3 + 7 + 3 + 7 + 5.5 + 4.6 + 3 ≈ 33 mm.
+  - Service: remove the 4 clamp screws, desolder 2 tabs and 8 pins. That is about the same effort as replacing a
+    TO-247 today.
+- Pluggable alternative: one high-current pin/socket per net (Radsok-type or a power-blade connector, ≥ 30 A).
+  Ratings and footprints need research.

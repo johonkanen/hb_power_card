@@ -17,10 +17,10 @@ clamp bar with screws over the packages, three gate-drive cards in front).
 |---|---|---|---|---|
 | AFE leg 1 | Q1 (hi) / Q2 (lo) | DC+ / PGND ≤ 450 V | primary | ? |
 | AFE leg 2 | Q3 / Q4 | DC+ / PGND | primary | ? |
-| DAB primary | Q9 / Q10 | DC+ / PGND | primary | 66 kHz, 20–25 A peak, 10–12 A RMS |
-| DAB secondary | Q11 / Q12 | ISODC+ / ISOPGND ≤ 410 V | ISO | 66 kHz, 20–25 A peak, 10–12 A RMS |
-| Inverter leg 1 | Q5 / Q6 | ISODC+ / ISOPGND | ISO | ? (output ≤ 290 Vrms) |
-| Inverter leg 2 | Q7 / Q8 | ISODC+ / ISOPGND | ISO | ? |
+| DAB primary | Q9 / Q10 | DC+ / PGND | primary | 66 kHz; user 2026-11-22: **15–20 A RMS** (earlier estimate 10–12 A RMS, 20–25 A peak) |
+| DAB secondary | Q11 / Q12 | ISODC+ / ISOPGND ≤ 410 V | ISO | 66 kHz; user 2026-11-22: **15–20 A RMS** (earlier estimate 10–12 A RMS, 20–25 A peak) |
+| Inverter leg 1 | Q5 / Q6 | ISODC+ / ISOPGND | ISO | user 2026-11-22: **≈ 50 A recurring peak** (diode-rectifier load); output ≤ 290 Vrms |
+| Inverter leg 2 | Q7 / Q8 | ISODC+ / ISOPGND | ISO | as leg 1 |
 
 Six identical half bridges, so **one card design × 6** is the attraction.
 
