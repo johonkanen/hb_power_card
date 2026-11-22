@@ -110,6 +110,15 @@ C3M0065090D, 65 mΩ at 25 °C).
 2. AFE and inverter switching frequencies and currents.
 3. Mechanical: free height above the TO-247 tops to the heatsink top / lid, distance from the heatsink face to
    the gate cards, heatsink potential (PE?).
+   - Partial answer, 2026-11-22: two tape-measure photos of the built unit, read by eye, about ±3 mm.
+     - Top view: heatsink inner face to the gate-card PCBs is about 22–25 mm. The gate-card transformers and the
+       TO-247 bodies fill that gap, and the toroidal inductor sits about 5–10 mm further in from the gate cards.
+       So the vertical power card has a slot about 25 mm deep, parallel to the heatsink face.
+     - With the TOLT card face on the heatsink (TIM 0.2 + TOLT 2.3 + PCB 1.6 mm), the card's back face is about
+       4–5 mm from the heatsink, leaving about 18–20 mm of component height on the back side.
+     - Side view, tape vertical: the reference points could not be read reliably. The free height still needs a
+       number.
+     - Heatsink potential (PE?) still open.
 4. Is this card for the AC PSU only, or also for other projects (the GaN bridge, the tube PSU)?
 5. Should this live in its own GitHub repo, as `ac_psu_gate_drive` does? (Local repo only for now.)
 
