@@ -452,3 +452,51 @@ stays at about 27 mm of the 33 mm.
   - The inverter at 20 kHz needs less.
 - **Insulation:** functional only (switch node ↔ DC−, 450 V plus dv/dt). Keep inter-winding capacitance low
   (≤ 5–10 pF): it carries the switch-node dv/dt current into the DC− domain.
+
+## 14. Thermal pad, clamp hardware, DAB split caps (survey/parts_mech_caps.md, 2026-11-22)
+
+**Pressure:** 20–100 N on a TOLT top of about 1 cm² is about 29–145 psi. Aim for 35–70 N per package, i.e. the
+50–100 psi points in the TIM datasheets.
+
+### Thermal pad: one sheet over side A
+
+| Pad | Thickness | k | Breakdown | Note |
+|---|---|---|---|---|
+| **Kerafol Keratherm 86/60** (1st) | 0.25 mm | 4.5 W/m·K | 5 kV | soft (Shore A 45–60), conforms; no glass carrier, so handle with care |
+| Bergquist Sil-Pad TSP 3500 (2nd) | 0.38 mm | 3.5 W/m·K | about 4 kV AC typ (0.254 mm) | hard (Shore A 90); 0.25 at 100 psi; sheets at DigiKey |
+| Fujipoly Sarcon 30GAR (3rd) | 0.3 mm | 3.0 W/m·K | 11 kV | hard; thermal data only at 1.5 MPa |
+
+Hi-pot the assembled card at 2.5–3 kV DC. 0.254 mm TSP 3500 covers only about 2.5 kV, so take 0.38 mm.
+
+### Clamp
+
+- **Infineon** recommends no clip; the package was tested at 20 N and takes > 1500 N.
+- **Torque can't set the force:** at M2.5, 20–100 N is only 0.01–0.05 Nm, and a DIN 6796 washer is far too stiff
+  (about 950 N flat).
+- **So: the screw goes down to a hard stop and a spring sets the force.**
+  - A spacer between the press bar and the heatsink (through the card) sets the stop. The spacer length also sets
+    the TIM compression.
+  - One or two disc springs (e.g. Lesjöfors DSS 8 × 3.2 × 0.3: 42 / 73 / 96 N at 0.06 / 0.125 / 0.19 mm), or a
+    small coil spring, under each screw head on the bar.
+- **Bar:** G10, about 6 × 4 mm, with one foot behind each package centre.
+- **No ready-made through-PCB TOLT clip was found.**
+
+### DAB split caps
+
+- **Recommendation: 7 × TDK C5750X6S2W225K250KA (2.2 µF, 450 V, X6S, 2220) per half, 14 per DAB card.**
+  - About 0.70 µF each at 225 V bias (TDK characteristic, via a mirror), so about 4.9 µF per half.
+  - About 1.4 A RMS each at 10 A per half; estimated < 10 K rise.
+- **Area:** about 500 mm² on side B, about 25 % of the face. The DAB cards leave out the film cap and the
+  shunt / ADuM7701, which frees about 200 mm². It is tight but probably feasible; check in layout.
+  - Keep the MLCCs away from the clamp screws: the board bends there and MLCCs crack.
+  - The Murata KC355WD7LP225MV01L (metal-frame, flex-tolerant) is an option; its data is unverified.
+- **Fallback:** the fly leads let the split caps go anywhere. Put them on the baseboard (or a small cap board) and
+  run the MID lead there; the card keeps only the SW terminal.
+- **Rejected:**
+  - No 630 V 2.2 µF single chip exists.
+  - CeraLink LP 500 V: about 0.37 µF at bias, 12 per half.
+  - KC-LINK: about 0.2 µF in 2220.
+  - Film caps are 24.5 mm tall, more than the 18 mm available, or about 800 mm² per half when laid flat.
+- **Check on today's unit:** v5 has only 2 × 2.2 µF 2220 per half (C1 / C35 / C45 / C46, C47–C50), about
+  1.4 µF per half at bias. At 15–20 A RMS that is about 4–5 A RMS per part. What part is fitted, and how hot does
+  it run?

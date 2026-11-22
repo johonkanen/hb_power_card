@@ -112,7 +112,7 @@ def conn_pins():
     m, T, g, R = 3.0, 7.0, 3.0, 1.5   # CTRL is referenced to DC- (baseboard isolators), so no barrier
     pins = [(m + T / 2, 'dcp'), (m + T + g + T / 2, 'dcn')]
     x = m + 2 * T + g + R
-    for i in range(4):
+    for i in range(5):
         pins.append((x + 0.4 + i * 1.27, 'ctrl'))
     return pins
 
@@ -191,7 +191,8 @@ def elevation(side):
         s.append(f'<text x="7.6" y="{f(Y(23.4))}" class="tiny muted" text-anchor="middle">others: film 1–2 µF</text>')
         s.append(f'<rect x="11.4" y="{f(Y(35.7+4))}" width="8" height="8" class="part dabonly"/>')
         s.append(f'<circle cx="15.4" cy="{f(Y(35.7))}" r="1.6" class="swhole"/>')
-        s.append(f'<text x="15.4" y="{f(Y(35.7+4.6))}" class="tiny" text-anchor="middle">MID (DAB)</text>')
+        s.append(f'<text x="15.4" y="{f(Y(35.7+4.6))}" class="tiny" text-anchor="middle">MID (DAB) or</text>')
+        s.append(f'<text x="15.4" y="{f(Y(35.7-5.6))}" class="tiny" text-anchor="middle">shunt + ADuM7701 (AFE, inv.)</text>')
         # switch-node wire terminal between the press bars
         s.append(f'<rect x="1.4" y="{f(Y(35.7+4))}" width="8" height="8" class="part swterm"/>')
         s.append(f'<circle cx="5.4" cy="{f(Y(35.7))}" r="1.6" class="swhole"/>')
@@ -214,7 +215,7 @@ def elevation(side):
         w = 7.0 if cls != 'ctrl' else 0.8
         s.append(f'<rect x="{f(x-w/2)}" y="{f(Y(CARD_BOT+3))}" width="{w}" height="{f(3+CARD_BOT)}" class="pinbar {cls}"/>')
     # connector labels
-    labels = [(6.5, 'DC+ tab'), (16.5, 'DC− tab'), (24.4, 'CTRL')]
+    labels = [(6.5, 'DC+ tab'), (16.5, 'DC− tab'), (25.0, 'CTRL 2×5')]
     for px, t in labels:
         s.append(f'<text x="{f(X(px))}" y="{f(Y(CARD_BOT+4.2))}" class="tiny" text-anchor="middle">{t}</text>')
     # dimensions right side
@@ -422,7 +423,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
   <h2>One card: both faces and a section</h2>
   <div class="views">
     <figure><div class="sheet-frame">{elevation('A')}</div><figcaption>Side A, seen from the heatsink. Two stacked TOLTs; pads DC+ / SW / SW / DC− top to bottom; gate + Kelvin pins (teal) at the end of each source row.</figcaption></figure>
-    <figure><div class="sheet-frame">{elevation('B')}</div><figcaption>Side B, seen from inside the box. No CTRL barrier on the card: the baseboard isolators (U16, U20) already put PWM, 5 V and 15 V in the power domain. Upper area (dashed orange) is the switch-node domain; 2.5 mm functional spacing to the DC− domain. Switch-node M3 terminal between the press bars, at the SW rows. Dashed blue: fitted on DAB cards only (midpoint terminal and the 4 × 2.2 µF 2220 split capacitors), so the transformer's two fly leads land side by side on the card. Press bars (G10, not metal) over the MLCCs, feet behind the package centres.</figcaption></figure>
+    <figure><div class="sheet-frame">{elevation('B')}</div><figcaption>Side B, seen from inside the box. No CTRL barrier on the card: the baseboard isolators (U16, U20) already put PWM, 5 V and 15 V in the power domain. Upper area (dashed orange) is the switch-node domain; 2.5 mm functional spacing to the DC− domain. The MID terminal position holds the current shunt + ADuM7701 on AFE and inverter cards (today's R48/U5 and R91/U4 move onto the card). Switch-node M3 terminal between the press bars, at the SW rows. Dashed blue: fitted on DAB cards only (midpoint terminal and the 4 × 2.2 µF 2220 split capacitors), so the transformer's two fly leads land side by side on the card. Press bars (G10, not metal) over the MLCCs, feet behind the package centres.</figcaption></figure>
     <figure><div class="sheet-frame">{section()}</div><figcaption>Section through the card centre. Heatsink left, baseboard below, lid above. Dashed outlines: today's TO-247 and gate card.</figcaption></figure>
   </div>
 </section>
@@ -436,7 +437,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
    <tr><td>Back-side part height</td><td>≤ 19–20 mm</td><td>photo: heatsink → gate card ≈ 22–25 mm</td></tr>
    <tr><td>Package centres</td><td>LS 27.2 mm, HS 44.2 mm</td><td>TOLT footprint 16.4 mm over pads</td></tr>
    <tr><td>Clamp</td><td>2 bars, 4 × M2.5 at ±12.5 mm, 20–100 N per package</td><td>Infineon TOLT / Q-DPAK notes</td></tr>
-   <tr><td>Baseboard joint</td><td>DC+ and DC− as 7 mm plated tabs soldered into slots (≈ 50 A peak, 20 A RMS), 3 mm apart, soldered 2×4 CTRL header right next to DC− (≈ 26 mm total)</td><td>CONCEPT.md §10</td></tr>
+   <tr><td>Baseboard joint</td><td>DC+ and DC− as 7 mm plated tabs soldered into slots (≈ 50 A peak, 20 A RMS), 3 mm apart, soldered 2×5 CTRL header right next to DC− (≈ 27 mm total)</td><td>CONCEPT.md §10</td></tr>
    <tr><td>Currents</td><td>inverter 20 kHz, 16 A min / 25 A RMS target, ≈ 50 A recurring peak; DAB 15–20 A RMS → IMLT65R020M2H on every card: ≈ 10 W per inverter switch at 25 A, ≈ 6.6 W per DAB switch at 20 A (hot R scaled from the 040)</td><td>user 2026-11-22</td></tr>
    <tr><td>Switch node</td><td>on the card: M3 terminal (REDCUBE-type) on side B, ring lug, wire leaves parallel to the card</td><td>user 2026-11-22</td></tr>
    <tr><td>DAB split caps</td><td>on the DAB cards: 4 × 2.2 µF 2220 (C1/C35/C45/C46 primary, C47–C50 secondary today) + MID terminal next to SW; same PCB, not fitted on AFE / inverter cards</td><td>user 2026-11-22, v5 board</td></tr>
@@ -450,7 +451,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
     <li>Do the heatsink walls really run along the board edges at y = 83 and y = −71.7 over x ≈ 9…123, and can they take tapped M2.5 holes at a 34 mm card pitch?<span class="tag">mechanics</span></li>
     <li>Soldering the cards in (like today's TO-247s) instead of plugging them: acceptable? A pluggable joint needs a ≥ 30 A pin/socket per net. Is anything on the baseboard taller in the 25 mm strip next to each wall?<span class="tag">mechanics</span></li>
     <li>Screws at ±12.5 mm sit 4 mm from the card edge, and neighbouring cards' screws are 9 mm apart. Is that acceptable, or should the bars clamp two cards each?<span class="tag">clamp</span></li>
-    <li>Gate drivers need only functional isolation (HS: 450 V to DC−; LS: none needed), so the narrow-body Si8271 stays. Fast overcurrent: a comparator on the baseboard shunt (R91 / R48 / R64) driving a card ENABLE pin, or a DESAT driver on the inverter cards?<span class="tag">protection</span></li>
+    <li>Overcurrent: the FPGA runs a short sinc filter on the ADuM7701 bit stream (≈ 0.5–1.5 µs) and blanks the PWMs. Every leg has a series inductor (AFE choke, inverter output choke, DAB leakage), so a fault current rises in A/µs. Is that latency acceptable, or should the card also get an isolated analog comparator (AMC23C1x class)?<span class="tag">protection</span></li>
         <li>Switch-node terminal: an M3 screw terminal with a ring lug (about 10 mm from side B, inside the 19 mm envelope) or a 6.3 mm Faston tab with a flag receptacle? The card is screwed to the heatsink, so the wire force goes into the clamp and not into the connector. Where do the inverter and AFE choke wires run from each card? On the DAB cards both transformer fly leads land on the card (SW and MID, 10 mm apart), so the HF current loop never touches the baseboard.<span class="tag">wiring</span></li>
     <li>Order of the legs along each wall (AFE / AFE / DAB on the primary wall; inverter / inverter / DAB on the ISO wall) is a guess that keeps the DAB cards where Q9–Q12 are today.<span class="tag">phase 4</span></li>
   </ol>
