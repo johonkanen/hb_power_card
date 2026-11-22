@@ -79,7 +79,11 @@ def top_view():
             s.append(f'<rect x="{f(xl)}" y="{f(plate_y)}" width="{CARD_W}" height="{PCB}" class="card"/>')
             # connector footprint pins on the baseboard (power + ctrl)
             for px, cls in conn_pins():
-                s.append(f'<circle cx="{f(xl+px)}" cy="{f(conn_y)}" r="{0.9 if cls!="ctrl" else 0.45}" class="pin {cls}"/>')
+                if cls == 'ctrl':
+                    s.append(f'<circle cx="{f(xl+px)}" cy="{f(conn_y)}" r="0.45" class="pin {cls}"/>')
+                else:  # slot for the soldered tab, in the card plane
+                    sy = plate_y + PCB / 2 - 1.1
+                    s.append(f'<rect x="{f(xl+px-3.6)}" y="{f(sy)}" width="7.2" height="2.2" class="pin {cls}"/>')
             s.append(f'<text x="{f(cx)}" y="{f(txt_y)}" class="lbl" text-anchor="middle">{name}</text>')
             s.append(f'<text x="{f(cx)}" y="{f(txt_y+4.2)}" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>')
     # dimension: pitch
@@ -97,20 +101,17 @@ def top_view():
     for i, (cls, t) in enumerate(items):
         s.append(f'<rect x="{f(40)}" y="{f(ly+i*5)}" width="5" height="3" class="{cls}"/>')
         s.append(f'<text x="{f(47)}" y="{f(ly+i*5+2.6)}" class="tiny">{t}</text>')
-    s.append(f'<circle cx="42.5" cy="{f(ly+16.5)}" r="0.9" class="pin dcp"/><text x="47" y="{f(ly+17.6)}" class="tiny">connector pins in the baseboard</text>')
+    s.append(f'<circle cx="42.5" cy="{f(ly+16.5)}" r="0.9" class="pin dcp"/><text x="47" y="{f(ly+17.6)}" class="tiny">DC+/DC− tab slots and CTRL pins in the baseboard</text>')
     s.append('</svg>')
     return '\n'.join(s)
 
 
 def conn_pins():
     """Connector pin x positions along the card bottom edge (card-local, mm)."""
-    m, p, d, g, R = 3.12, 2.54, 2.0, 2.5, 5.5
-    pins = []
-    x = m
-    for cls in ('dcp', 'dcn'):
-        pins += [(x + d / 2 + k * p, cls) for k in range(3)]
-        x += d + 2 * p + g
-    x = x - g + R
+    # soldered power tabs (7 mm wide) for DC+ / DC-, then a 2x4 CTRL header
+    m, T, g, R = 3.0, 7.0, 3.0, 5.5
+    pins = [(m + T / 2, 'dcp'), (m + T + g + T / 2, 'dcn')]
+    x = m + 2 * T + g + R
     for i in range(4):
         pins.append((x + 0.4 + i * 1.27, 'ctrl'))
     return pins
@@ -212,10 +213,10 @@ def elevation(side):
     # connector
     for px, cls in conn_pins():
         x = X(px)
-        w = 2.0 if cls != 'ctrl' else 0.8
+        w = 7.0 if cls != 'ctrl' else 0.8
         s.append(f'<rect x="{f(x-w/2)}" y="{f(Y(CARD_BOT+3))}" width="{w}" height="{f(3+CARD_BOT)}" class="pinbar {cls}"/>')
     # connector labels
-    labels = [(6.66, 'DC+'), (16.24, 'DC−'), (27.6, 'CTRL 2×4')]
+    labels = [(6.5, 'DC+ tab'), (16.5, 'DC− tab'), (28.0, 'CTRL 2×4')]
     for px, t in labels:
         s.append(f'<text x="{f(X(px))}" y="{f(Y(CARD_BOT+4.2))}" class="tiny" text-anchor="middle">{t}</text>')
     # dimensions right side
@@ -296,11 +297,10 @@ def section():
         s.append(f'<rect x="{f(B_FACE+5)}" y="{f(Y(hc+2.2))}" width="1.4" height="4.4" class="screw"/>')
     s.append(f'<text x="{f(B_FACE+8)}" y="{f(Y(HS_C)+1)}" class="tiny">M2.5 + spring washer</text>')
     s.append(f'<text x="{f(B_FACE+8)}" y="{f(Y(LS_C)+1)}" class="tiny">press bar</text>')
-    # connector: right-angle on side B, receptacle in baseboard
-    s.append(f'<rect x="{f(B_FACE)}" y="{f(Y(CARD_BOT+4.5))}" width="3" height="4.5" class="part ctrlpart"/>')
-    s.append(f'<line x1="{f(B_FACE+1.5)}" y1="{f(Y(CARD_BOT+2))}" x2="{f(B_FACE+1.5)}" y2="{f(Y(-1.6))}" class="lead"/>')
-    s.append(f'<rect x="{f(B_FACE+0.2)}" y="{f(Y(3))}" width="2.6" height="3" class="part"/>')
-    s.append(f'<text x="{f(B_FACE+4.5)}" y="{f(Y(4.5))}" class="tiny">connector, pins ≈ 5.7 mm from heatsink</text>')
+    # soldered power tab: part of the card, through a slot in the baseboard
+    s.append(f'<rect x="{f(A_FACE)}" y="{f(Y(CARD_BOT))}" width="{PCB}" height="{f(CARD_BOT+1.6+1)}" class="pinbar dcn"/>')
+    s.append(f'<rect x="{f(A_FACE-0.6)}" y="{f(Y(0)+1.6)}" width="{f(PCB+1.2)}" height="0.8" class="pinbar dcn"/>')
+    s.append(f'<text x="{f(B_FACE+1.5)}" y="{f(Y(2.2))}" class="tiny">DC+/DC− tabs soldered in baseboard slots</text>')
     # dimensions at top
     yd = Y(LID) + 4
     for x in (0, A_FACE, B_FACE, B_FACE + ENVELOPE - 1):
@@ -417,7 +417,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
   <h2>Top view: both heatsink walls</h2>
   {legend}
   <div class="sheet-frame">{top_view()}</div>
-  <p>Each card takes two of today's 17 mm slots. AFE Q1/Q2 and inverter Q7/Q8 are not side by side on the v5 board, so the rows get reordered into legs (phase 4). Card PCB sits 2.55 mm from the heatsink face (0.25 mm sheet + 2.3 mm TOLT). The dashed box is the 20 mm back-side height, which is about the depth today's TO-247 + gate card use. The baseboard connector carries only DC+, DC− and CTRL; the switch node leaves each card on a wire.</p>
+  <p>Each card takes two of today's 17 mm slots. AFE Q1/Q2 and inverter Q7/Q8 are not side by side on the v5 board, so the rows get reordered into legs (phase 4). Card PCB sits 2.55 mm from the heatsink face (0.25 mm sheet + 2.3 mm TOLT). The dashed box is the 20 mm back-side height, which is about the depth today's TO-247 + gate card use. The baseboard carries only DC+, DC− (soldered 7 mm tabs, 50 A peak) and CTRL; the switch node leaves each card on a wire.</p>
 </section>
 
 <section>
@@ -438,7 +438,8 @@ html = f"""<title>Half-Bridge Card Fit</title>
    <tr><td>Back-side part height</td><td>≤ 19–20 mm</td><td>photo: heatsink → gate card ≈ 22–25 mm</td></tr>
    <tr><td>Package centres</td><td>LS 27.2 mm, HS 44.2 mm</td><td>TOLT footprint 16.4 mm over pads</td></tr>
    <tr><td>Clamp</td><td>2 bars, 4 × M2.5 at ±12.5 mm, 20–100 N per package</td><td>Infineon TOLT / Q-DPAK notes</td></tr>
-   <tr><td>Connector</td><td>DC+ and DC− only, 3 pins each; 2.5 mm between them, 5.5 mm to a 2×4 CTRL header (~27 mm total)</td><td>CONCEPT.md §6, variant A</td></tr>
+   <tr><td>Baseboard joint</td><td>DC+ and DC− as 7 mm plated tabs soldered into slots (≈ 50 A peak, 20 A RMS), 3 mm apart, 5.5 mm to a soldered 2×4 CTRL header (≈ 33 mm total)</td><td>CONCEPT.md §10</td></tr>
+   <tr><td>Currents</td><td>inverter ≈ 50 A recurring peak (rectifier load); DAB 15–20 A RMS → 7–13 W per switch with the 040, 5–8 W with the 026 (same footprint)</td><td>user 2026-11-22</td></tr>
    <tr><td>Switch node</td><td>on the card: M3 terminal (REDCUBE-type) on side B, ring lug, wire leaves parallel to the card</td><td>user 2026-11-22</td></tr>
    <tr><td>DAB split caps</td><td>on the DAB cards: 4 × 2.2 µF 2220 (C1/C35/C45/C46 primary, C47–C50 secondary today) + MID terminal next to SW; same PCB, not fitted on AFE / inverter cards</td><td>user 2026-11-22, v5 board</td></tr>
    <tr><td>Top edge to lid</td><td>8 mm</td><td>≥ 5 mm kept from power copper</td></tr>
@@ -449,7 +450,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
   <h2>What to check</h2>
   <ol class="review">
     <li>Do the heatsink walls really run along the board edges at y = 83 and y = −71.7 over x ≈ 9…123, and can they take tapped M2.5 holes at a 34 mm card pitch?<span class="tag">mechanics</span></li>
-    <li>Is 4 mm from the baseboard to the card bottom enough for the receptacles, and is anything on the baseboard taller in the 25 mm strip next to each wall?<span class="tag">mechanics</span></li>
+    <li>Soldering the cards in (like today's TO-247s) instead of plugging them: acceptable? A pluggable joint needs a ≥ 30 A pin/socket per net. Is anything on the baseboard taller in the 25 mm strip next to each wall?<span class="tag">mechanics</span></li>
     <li>Screws at ±12.5 mm sit 4 mm from the card edge, and neighbouring cards' screws are 9 mm apart. Is that acceptable, or should the bars clamp two cards each?<span class="tag">clamp</span></li>
     <li>Gate drivers: a narrow SOIC-8 Si8271 has only about 4 mm creepage, which is below the 5.5 mm barrier. This needs a wide-body isolated driver (≥ 8 mm), or the barrier has to move into the transformer and isolator only.<span class="tag">open</span></li>
     <li>The CTRL strip on the right is about 6 mm wide. Does PWM_TRANS + IXDD609 fit there, or does it move to the bottom corner next to the CTRL pins?<span class="tag">layout</span></li>
