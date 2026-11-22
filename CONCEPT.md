@@ -102,7 +102,32 @@ two side by side take ≥ 33.4 mm.
 - **Alternative:** separate spring clips per package (as in Infineon eval boards), if the survey shows a suitable
   part.
 
+- **Survey update (survey/examples.md, 2026-11-22):**
+  - **Clamp:** Infineon's TOLT note passed temperature cycling at 20 N; Q-DPAK uses about 100 N per package.
+    Wolfspeed uses pressure bars, plus standoffs that set the compressed TIM thickness.
+  - **So: one press point per package** (a bar with two feet, or a clip each), sized for 20–100 N, with spacers
+    to the wall so the TIM is not over-compressed and the PCB does not bend.
+  - **Thermal correction:** a TIM of 3–4 W/m·K at 300–500 µm measures 1.5–2.4 K/W in Infineon's note, and TI
+    measured 1.8–3.7 K/W across pad and gel TIMs. That is worse than my 0.67 K/W estimate.
+  - With R_th(j-c) 0.56 K/W, junction to heatsink is about 2–3 K/W: **18–27 K above the heatsink at 9 W**. Still
+    acceptable, but a thin (0.2–0.25 mm) high-conductivity pad is worth paying for.
+  - **Insulation test:** Wolfspeed hi-pots the TIM stack at 4.5 kV DC for 10 s. No source gives a breakdown
+    figure for the 450 V to PE case. Pick a TIM with a datasheet dielectric rating, and hi-pot the assembled
+    card.
+
 ## 4. Gate drive (+18 / −3 V)
+
+- **Survey update:**
+  - Infineon's closest board (EVAL_5K5W_3PH_LLC_SIC2, three TOLT half bridges on a daughter card with
+    IMLT65R050M2H) runs **+18 / 0 V** with a bootstrap high side (2EDR9259X).
+  - The IMLT65R040M2H datasheet gives −7 / +23 V static, so +18 / −3 V is within ratings.
+  - Compact isolated-supply patterns for each switch:
+    - **KIT_1EDB_AUX_SiC:** 1EDB9275F + 2EDN7533B + XT04 transformer + TL432; regulated +18 V with −1…−5 V set
+      by a resistor; 2.8 mm tall.
+    - **SN6505B + small transformer:** as in TI's LMG3522EVM-042, with 750315371.
+    - Wolfspeed uses 2 W DC/DC modules giving +15 / −3 V.
+  - Any of these can replace the IXDD609 / PWM_TRANS scheme if it saves height or improves regulation. With a
+    local SN6505B, the PWM_TRANS pin is no longer needed.
 
 - **Why +18 V:** at +15 V the hot R_DS(on) is about 80–85 mΩ, which cancels the gain over today's part (§5a).
 - **Rails:** +18 V on, −3 V off. 0 V off is allowed by the datasheet; −3 V adds margin against Miller and
