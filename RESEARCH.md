@@ -118,7 +118,20 @@ C3M0065090D, 65 mΩ at 25 °C).
        4–5 mm from the heatsink, leaving about 18–20 mm of component height on the back side.
      - Side view, tape vertical: the reference points could not be read reliably. The free height still needs a
        number.
-     - Heatsink potential (PE?) still open.
+     - Heatsink potential: **PE** (user 2026-11-22). Consequences:
+       - The TIM under each TOLT tab is the insulation from DC+ or the switch node to PE: at least basic
+         insulation at the 450 V bus.
+       - Creepage around the TIM edge, from the tab to the heatsink, must be ≥ 2.5 mm, so the TIM overhangs the
+         tab by ≥ 2.5 mm on every side.
+       - The gull-wing leads and drain pads sit only about 2.3 mm (the package height) from the PE heatsink face.
+         That is too little clearance to rely on, so plan **one insulating sheet over the whole heatsink face of
+         the card** (silicone pad or polyimide under thermal pads) rather than single pads, or keep the card's
+         copper on the heatsink side away from the heatsink outline.
+       - The clamps and springs are at PE: keep ≥ 2.5 mm from any power copper, or insulate them (plastic clip
+         or sleeve).
+       - Switch-node tab to PE is about 20 pF per low-side switch. At 50 V/ns that is a current pulse of about
+         1 A into PE, which returns through the Y caps. The TO-247 tab today is larger, so this is no worse than
+         now.
 4. Is this card for the AC PSU only, or also for other projects (the GaN bridge, the tube PSU)?
 5. Should this live in its own GitHub repo, as `ac_psu_gate_drive` does? (Local repo only for now.)
 
