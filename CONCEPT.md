@@ -546,3 +546,17 @@ Hi-pot the assembled card at 2.5–3 kV DC. 0.254 mm TSP 3500 covers only about 
 - **Layout:** footprints for 4 per half (8), fit 3 per half as the user wants. Measure the cap temperature at
   20 A, and fit the 4th if needed. Area for 6: about 220 mm². That is the old film / shunt position on side B.
 - Keep them away from the clamp screws to avoid flex cracking.
+
+## 16. Card size and joint: 42 mm, Samtec PETC (user 2026-11-22)
+
+Supersedes the 33 × 58 mm card and the tab / header joint in §9 and §11–12.
+
+- **Card 42 × 46.4 mm**, standing 15.6 → 62 mm above the baseboard. Three cards per wall at a 43 mm pitch
+  (129 mm per wall).
+- **Joint:** one Samtec PETC-01-12-01-RA per card (39.37 mm long) into a PESC-01-12-01-VT on the baseboard. DC+ blade
+  at one end, DC− blade at the other, 12 signal pins (2 × 6 at 2.54 mm) between them. It carries the 10 CTRL
+  functions of §12 plus 2 n.c. pins next to DC+. Power blades 31 A each (catalogue); see BASEBOARD.md §7c.
+- **TOLTs:** LS centre 32.0 mm, HS centre 49.0 mm. The PETC takes the bottom 13 mm of side B.
+- **DAB:** the transformer's leakage is the series inductance (no external inductor, user); no primary-side current
+  sensor is planned, and the DAB primary card keeps the shunt footprint unfitted.
+- Sketch v10: https://claude.ai/artifact/CKkDGaqKjnTjHmvh7nfJTC

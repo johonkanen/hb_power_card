@@ -12,7 +12,7 @@ What the power cards (CONCEPT.md §9–14) change on the AC PSU baseboard. Sourc
   - **The six cards drop into the vacated strips without displacing anything else.**
 - **The baseboard keeps:** bulk caps, Y caps, DC bus links, the isolators U13 / U16 / U19 / U20 / U21, the DAB
   secondary shunt R64 with U6, the GND–PGND / ISOGND–ISOPGND ties R96 / R97, and the 5 V / 15 V domain supplies.
-- **Per card it gets:** two plated slots (DC+, DC−) and one 2×5 1.27 mm header.
+- **Per card it gets:** one Samtec PESC-01-12-01-VT socket (DC+ blade, 12 CTRL pins, DC− blade), see §7c.
 - **The power wiring leaves the baseboard.** No switch-node nets remain on it, so no switch-node islands. Those
   islands included Q5_S / Q7_S near the routing passage.
 - **v6, not v5.** This departs from the Proteus netlist, so the parity checks need a deviation list (as for the
@@ -33,10 +33,11 @@ them.
 
 ## 3. Card positions and leg order
 
-Three cards per wall at a 34 mm pitch, over today's TO-247 span (x 15.2…117.3). Centres are x ≈ 32.2, 66.2 and
-100.2.
+**Updated 2026-11-22 (user): 42 mm cards at a 43 mm pitch, 129 mm per wall.** The row is right-aligned to the right
+end of today's TO-247 rows (x 117.3), so it runs x −11.7…117.3, 27 mm further left than today. Centres are x ≈ 9.8,
+52.8 and 95.8. (Superseded: 33 mm cards at a 34 mm pitch, centres 32.2 / 66.2 / 100.2.)
 
-| Wall | x 32.2 | x 66.2 | x 100.2 |
+| Wall | x 9.8 | x 52.8 | x 95.8 |
 |---|---|---|---|
 | Primary (y 83, P) | AFE leg 1 (Q1 / Q2) | AFE leg 2 (Q3 / Q4) | DAB primary (Q9 / Q10) |
 | ISO (y −71.7, I) | inverter leg B (Q7 / Q8) | inverter leg A (Q5 / Q6) | DAB secondary (Q11 / Q12) |
@@ -45,19 +46,22 @@ Three cards per wall at a 34 mm pitch, over today's TO-247 span (x 15.2…117.3)
 - AFE leg 1 and inverter leg B go on the left, the side where their sense parts (R48 / U5, R91 / U4) and the
   output terminals J5 / J7 are today. This keeps the MDAT / clock routing short. The order is otherwise free:
   the switch-node wires now leave from the cards.
-- **Joint position:** card side A is 2.55 mm from the heatsink face and the PCB is 1.6 mm, so the slot centre
-  line is about 3.35 mm from the wall. Primary row slots at y ≈ 79.65; ISO row at y ≈ −68.35.
-  - That is close to today's TO-247 pin rows (y 79.8 and −68.1). The heatsink-face position must be checked on
-    the real unit.
+- **Joint position:** the PESC socket contact line is about 10.4 mm from the wall face (estimate, §7c): primary
+  row y ≈ 74.6, ISO row y ≈ −63.3. The socket body spans about 4.4…16.4 mm from the wall, i.e. 2.4 mm inside the
+  board edge.
+- The heatsink walls must be at least about 132 mm long (x −13…119) and need the M2.5 clamp holes at the new
+  pitch. On the next baseboard nothing else may sit in the x −12…15 stretch of either wall strip.
 
 ## 4. Card joint pinout and net map
 
-Joint along the card's bottom edge, left to right seen from inside the box:
-- DC+ tab (7 mm);
-- 3 mm gap;
-- DC− tab (7 mm);
-- 1.5 mm gap;
-- CTRL 2×5 at 1.27 mm (DC− domain).
+Joint: one Samtec PETC-01-12-01-RA on the card, mated into a PESC-01-12-01-VT on the baseboard (§7c). Left to
+right seen from inside the box (side B):
+- DC+ power blade;
+- 12 signal pins, 2 × 6 at 2.54 mm (CTRL, DC− domain): 10 used, 2 spare. Put the two n.c. pins in the column next
+  to the DC+ blade;
+- DC− power blade.
+
+Pin numbers below are functional; the physical PETC numbering is set when the print is read.
 
 | CTRL pin | Function | AFE 1 | AFE 2 | DAB pri | INV B | INV A | DAB sec |
 |---|---|---|---|---|---|---|---|
@@ -71,8 +75,9 @@ Joint along the card's bottom edge, left to right seen from inside the box:
 | 8 | MCLK | ADCLK | n.c. | n.c. | INU_ADCLK | n.c. | n.c. |
 | 9 | OC (option) | n.c. | n.c. | n.c. | n.c. | n.c. | n.c. |
 | 10 | spare | n.c. | n.c. | n.c. | n.c. | n.c. | n.c. (U6 now fed from a 15V_ISO regulator) |
+| 11, 12 | n.c. (next to DC+) | n.c. | n.c. | n.c. | n.c. | n.c. | n.c. |
 
-| Tab | AFE 1 / AFE 2 / DAB pri | INV B / INV A | DAB sec |
+| Blade | AFE 1 / AFE 2 / DAB pri | INV B / INV A | DAB sec |
 |---|---|---|---|
 | DC+ | DC+ | ISODC+ | ISODC+ |
 | DC− | PGND | ISOPGND | DAB_GROUND (→ R64 → ISOPGND, as today) |
@@ -90,8 +95,9 @@ Joint along the card's bottom edge, left to right seen from inside the box:
   ISODC+ / ISOPGND from the ISO bulk caps (C8, C61, C72) through the BUSP / BUSN wire links to the ISO-row slots.
   - The local HF decoupling is on the cards, so these pours carry the DC-link current: up to about 50 A peak and
     20 A RMS on the inverter cards. Use 2 oz or wide pours on both outer layers plus the inner layers.
-- **Slot to slot:** DC+ to DC− 3 mm on the card. On the baseboard, keep ≥ 2.5 mm (functional, 450 V) between the
-  DC+ annular ring and the DC− ring, and between DC+ and the CTRL pins.
+- **Blade to blade:** DC+ and DC− sit at opposite ends of the PESC, with the signal block between them. On the
+  baseboard, keep ≥ 2.5 mm (functional, 450 V) between the DC+ tail pads and the nearest CTRL pad; the connector's
+  own creepage is 3.66 mm.
 - **PE:** the heatsink wall sits at the board edge. Power copper to the board edge and the wall needs ≥ 2.5 mm
   creepage (basic). The slots are about 3.35 mm from the wall face, minus the slot half-width and ring, which is
   tight.
@@ -116,8 +122,9 @@ Joint along the card's bottom edge, left to right seen from inside the box:
    - Overcurrent consequence: on a DAB fault the current rises at V / L_leak, e.g. 400 V / 20 µH = 20 A/µs. With
      the about 1 µs FPGA short-sinc latency (§12), that is roughly 20–30 A of overshoot past the trip level.
    - Only the secondary has a sensor (R64 / U6, DC− path); the primary card has none, as today.
-   - **Need the leakage inductance value** to check this. If it is ≤ 10 µH, consider a primary-side sensor (the
-     card's shunt + ADuM7701 footprint already exists).
+   - **User 2026-11-22: the transformer is wound with enough leakage that no external inductor is needed.** No
+     primary-side sensor is planned; the DAB primary card keeps the shunt + ADuM7701 footprint unfitted, as an
+     option.
    - Wire routing for the AFE and inverter cards (to the boost chokes / output filter) is still open.
 
 ## 7. Joint geometry with a 2 mm edge-to-wall gap (2026-11-22)
@@ -177,3 +184,28 @@ Options:
    - formed copper strips (soldered), or Würth WP-SMRA + WP-THRBU (screwed);
    - plus a right-angle 2×5 (Würth 61301021021);
    - the card bottom stays about 4 mm above the baseboard.
+
+### 7c. Decision: 42 mm cards with Samtec PETC (user 2026-11-22)
+
+Catalogue: `reference/datasheets/samtec_PETC_catalog.pdf` (F-226). Part numbers: card **PETC-01-12-01-01-L-RA**,
+baseboard **PESC-01-12-01-01-L-VT**. Plating and tail options still to confirm.
+
+| Item | Value | Note |
+|---|---|---|
+| Layout | power – 12 signal – power: one power blade at each end, 2 × 6 signal pins at 2.54 mm between them | DC+ and DC− are at opposite ends, so the signal block separates them |
+| Length | **39.37 mm** | 1.3 mm margin each side on a 42 mm card |
+| Power blade | **31 A** (1 pin powered), 650 VAC / 920 VDC | Lower than PET's 58.7 A. 25 A RMS inverter = 81 % of rating, about 20 K contact rise if the rating is the usual 30 K rise. DAB 20 A = 65 %. The 50 A recurring peak is short; RMS sets the heating |
+| Signal pins | 5.7 A (4 powered), 450 VAC / 636 VDC | 10 used, 2 spare |
+| Creepage / clearance | 3.66 / 3.31 mm | ≥ 2.5 mm functional |
+| Mated height | card edge **15.6 mm** above the baseboard, assumed the same as PET/PES (same contact system) | **Confirm on the PETC-RA / PESC-VT prints** |
+| Card | 42 × 46.4 mm (15.6 → 62), LS centre 32.0, HS centre 49.0 | PETC tail zone is the bottom 13 mm of side B (top at 28.6); LS press bar 29…35 clears it |
+| Side B layout | top band: gate transformer, IXDD609, HS driver, 4 MLCC. Between the bars: SW M3 terminal, MID / shunt + ADuM7701, 6 × 2220 split caps (DAB). LS driver beside the LS bar end | rough fit in the sketch, not a placement |
+
+**Open:**
+1. **PETC-RA and PESC-VT prints.** The print download from Samtec returned 403. Needed: blade and signal tail
+   positions, the PESC contact line from the wall (the sketch assumes 10.4 mm), the mated height, and whether
+   `-RA` needs the `-SD` screw-down or `-LC` locking-clip option. In the power-only catalogue, right-angle requires
+   `-SD`; screw ears may lengthen the part past 39.37 mm.
+2. **Power blade rating** at 25 A RMS: ask Samtec for the current derating curve if the inverter target stays
+   at 25 A.
+3. The heatsink walls must take 129 mm of cards (x −11.7…117.3 in the sketch).
