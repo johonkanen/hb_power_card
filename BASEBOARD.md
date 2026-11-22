@@ -127,3 +127,19 @@ Joint along the card's bottom edge, left to right seen from inside the box:
 - **Alternative if no part fits:** an aluminium spacer block (PE side, under the TIM) about 3 mm thick between the
   TOLTs and the wall. That moves the card 3 mm away, so the in-plane tabs fit again. It costs a part per card and
   a little thermal resistance, and shrinks the back-side height from 19 mm to 16 mm.
+
+### 7a. Joint part candidates (survey/joint_parts.md, 2026-11-22)
+
+1. **Samtec PowerStrip/40, PET-02 right-angle (card) + PES-02 vertical (baseboard):** one blade per net.
+   - 6.35 mm pitch, 58.7 A per blade, 636 VDC, 3.66 mm creepage [DS]. About 2× margin on 25 A RMS / 50 A peak.
+   - Pluggable again, which is useful while developing.
+   - The combined power + signal version (PETC) is ≥ 39.4 mm, too wide, so add a separate right-angle 2×5:
+     **Würth 61301021021** (2.54 mm THT right-angle, 3 A) [DS].
+   - Width estimate: PET-02 about 16 mm + gap + header about 12.7 mm ≈ 30 mm of 33. **Confirm against the Samtec
+     drawing**, and check that the PES holes land 6–9 mm from the wall.
+2. **Soldered, no connector:** a formed tinned copper strip (about 6 × 0.8 mm) per net, soldered to the card's back
+   and into a baseboard slot. No catalogue part was found; it is custom or DIY.
+3. **Rated catalogue parts, screwed:** Würth WP-SMRA 7466300R (SMT right-angle on the card) + WP-THRBU 74650173
+   (THR M3 thread in the baseboard), 50 A each [DS / MFR-web].
+- **Rejected:** Mill-Max 3780 (no current rating), Würth WR-PHD (3 A), Keystone (15 A), Samtec mPOWER (2.2 mm
+  creepage), PowerStrip/30 combo (353 VDC), Molex Ten60 (DC rating unclear).
