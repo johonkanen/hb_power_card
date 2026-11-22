@@ -237,4 +237,4 @@ Consequences for phase 3:
   the DAB operating point, package and mounting.
 - Phase 3 – card concept (device chosen: IMLT65R040M2H TOLT, section 5a): mechanics drawing, connector, gate drive, capacitors, sense; two or three variants with
   a recommendation.
-- Phase 4 – baseboard impact on the AC PSU (v5 vs a v6), then the decision.
+- Phase 4 – baseboard impact on the AC PSU (v5 vs a v6), then the decision. Started 2026-11-22: BASEBOARD.md.

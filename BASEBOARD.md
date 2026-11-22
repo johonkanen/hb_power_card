@@ -1,0 +1,114 @@
+# Phase 4 – AC PSU baseboard impact (started 2026-11-22)
+
+What the power cards (CONCEPT.md §9–14) change on the AC PSU baseboard. Source: `~/dev/ac_psu_kicad/kicad/ac_psu.kicad_pcb`
+(v5 layout branch, read-only here). Nothing in the AC PSU repo has been changed.
+
+## 1. Summary
+
+- **The card zones are already power-stage-only.** Today's footprints in the two strips next to the heatsink walls
+  (primary y 57…83, ISO y −72…−46, x 9…124) are:
+  - the 12 TO-247s, the 6 gate-card headers, the switch-node terminals and the DAB split caps;
+  - a few parts that feed the shunt ADuMs, which move onto the cards anyway.
+  - **The six cards drop into the vacated strips without displacing anything else.**
+- **The baseboard keeps:** bulk caps, Y caps, DC bus links, the isolators U13 / U16 / U19 / U20 / U21, the DAB
+  secondary shunt R64 with U6, the GND–PGND / ISOGND–ISOPGND ties R96 / R97, and the 5 V / 15 V domain supplies.
+- **Per card it gets:** two plated slots (DC+, DC−) and one 2×5 1.27 mm header.
+- **The power wiring leaves the baseboard.** No switch-node nets remain on it, so no switch-node islands. Those
+  islands included Q5_S / Q7_S near the routing passage.
+- **v6, not v5.** This departs from the Proteus netlist, so the parity checks need a deviation list (as for the
+  v4 fixes).
+
+## 2. Removed from the baseboard
+
+| Group | Parts | Why |
+|---|---|---|
+| Switches | Q1–Q12 (C3M0065090D, TO-247-3) | on the cards (IMLT65R020M2H) |
+| Gate-card headers | J1, J2, J3, J4, J6, J8 (2×24 1.27 mm, pins 15–48) | replaced by card joints; the 26 gate / source nets per header disappear |
+| Switch-node terminals | AFE_OUT1 (G3_SOURCE_HI), INU_OUT2 (Q5_S), J5 (AFE leg 1 via R48), J7 (inverter leg B via R91), Faston DAB_PRI_1 / DAB_SEC_1 | the SW terminal sits on each card |
+| DAB midpoint | C1, C35, C45, C46 (primary), C47–C50 (secondary), Faston DAB_PRI_2 / DAB_SEC_2 | split caps + MID terminal on the DAB cards (14 × 2220 per card) |
+| Switch-node current sense | R48 + U5 + D8 + R59 (AFE leg 1); R91 + U4 + D9 + R94 + C55 + C78 (inverter leg B); plus their input filters | the shunt sits in the SW path, which is now on the card; same parts move to the AFE / inverter cards |
+
+The R55 / R50 MDAT series resistors and the ADCLK / INU_ADCLK nets stay. The card's MDAT / MCLK pins connect to
+them.
+
+## 3. Card positions and leg order
+
+Three cards per wall at a 34 mm pitch, over today's TO-247 span (x 15.2…117.3). Centres are x ≈ 32.2, 66.2 and
+100.2.
+
+| Wall | x 32.2 | x 66.2 | x 100.2 |
+|---|---|---|---|
+| Primary (y 83, P) | AFE leg 1 (Q1 / Q2) | AFE leg 2 (Q3 / Q4) | DAB primary (Q9 / Q10) |
+| ISO (y −71.7, I) | inverter leg B (Q7 / Q8) | inverter leg A (Q5 / Q6) | DAB secondary (Q11 / Q12) |
+
+- The DAB cards stay where Q9–Q12 are today.
+- AFE leg 1 and inverter leg B go on the left, the side where their sense parts (R48 / U5, R91 / U4) and the
+  output terminals J5 / J7 are today. This keeps the MDAT / clock routing short. The order is otherwise free:
+  the switch-node wires now leave from the cards.
+- **Joint position:** card side A is 2.55 mm from the heatsink face and the PCB is 1.6 mm, so the slot centre
+  line is about 3.35 mm from the wall. Primary row slots at y ≈ 79.65; ISO row at y ≈ −68.35.
+  - That is close to today's TO-247 pin rows (y 79.8 and −68.1). The heatsink-face position must be checked on
+    the real unit.
+
+## 4. Card joint pinout and net map
+
+Joint along the card's bottom edge, left to right seen from inside the box:
+- DC+ tab (7 mm);
+- 3 mm gap;
+- DC− tab (7 mm);
+- 1.5 mm gap;
+- CTRL 2×5 at 1.27 mm (DC− domain).
+
+| CTRL pin | Function | AFE 1 | AFE 2 | DAB pri | INV B | INV A | DAB sec |
+|---|---|---|---|---|---|---|---|
+| 1 | PWM_HI | PWM_G1 | PWM_G3 | DAB_PWM_PRI_HI | PWM_Q7 | PWM_Q5 | DAB_PWM_HI_SEC |
+| 2 | PWM_LO | PWM_G2 | PWM_G4 | DAB_PWM_PRI_LO | PWM_Q8 | PWM_Q6 | DAB_PWM_LO_SEC |
+| 3 | PWM_TRANS | PWM_TRANS1 | PWM_TRANS2 | PWM_TRANS3 | PWM_TRANS6 | PWM_TRANS5 | PWM_TRANS4 |
+| 4 | 15 V | 15V | 15V | 15V | 15V_ISO | 15V_ISO | 15V_ISO |
+| 5 | 5 V | 5V | 5V | 5V | 5V_ISOL | 5V_ISOL | 5V_ISOL |
+| 6 | GND | GND | GND | GND | ISOGND | ISOGND | ISOGND |
+| 7 | MDAT | → R55 → MDATA | n.c. | n.c. | → R50 → MDATA_INU | n.c. | n.c. |
+| 8 | MCLK | ADCLK | n.c. | n.c. | INU_ADCLK | n.c. | n.c. |
+| 9 | OC (option) | n.c. | n.c. | n.c. | n.c. | n.c. | n.c. |
+| 10 | VSDM (LS supply out) | n.c. | n.c. | n.c. | n.c. | n.c. | → R75 → U6 VDD1 |
+
+| Tab | AFE 1 / AFE 2 / DAB pri | INV B / INV A | DAB sec |
+|---|---|---|---|
+| DC+ | DC+ | ISODC+ | ISODC+ |
+| DC− | PGND | ISOPGND | DAB_GROUND (→ R64 → ISOPGND, as today) |
+
+- **Isolator channels do not change.** U13 / U16 (P) and U19 / U20 (I) already carry exactly these PWM and
+  PWM_TRANS nets; only their destinations move from the old headers to the card joints.
+- PWM_TRANS1…6 keep one transformer drive per card. Today they are split by gate card: TRANS1 AFE lows, TRANS2 AFE
+  highs, TRANS5 inverter lows, TRANS6 inverter highs. Now each card owns one.
+- MDAT / MCLK on AFE 2 and INV A stay unconnected. The card footprint is there if a second leg ever gets current
+  sense, which would need a new isolator channel.
+
+## 5. Copper and clearances on the baseboard
+
+- **DC+ / PGND:** pours from the bulk caps (C11, C12, C79) and Y cap C7 to the three primary-row DC+ / DC− slots.
+  ISODC+ / ISOPGND from the ISO bulk caps (C8, C61, C72) through the BUSP / BUSN wire links to the ISO-row slots.
+  - The local HF decoupling is on the cards, so these pours carry the DC-link current: up to about 50 A peak and
+    20 A RMS on the inverter cards. Use 2 oz or wide pours on both outer layers plus the inner layers.
+- **Slot to slot:** DC+ to DC− 3 mm on the card. On the baseboard, keep ≥ 2.5 mm (functional, 450 V) between the
+  DC+ annular ring and the DC− ring, and between DC+ and the CTRL pins.
+- **PE:** the heatsink wall sits at the board edge. Power copper to the board edge and the wall needs ≥ 2.5 mm
+  creepage (basic). The slots are about 3.35 mm from the wall face, minus the slot half-width and ring, which is
+  tight.
+  - Check the real distance between the board edge and the heatsink face, which is 0.76 mm (primary) and 1.16 mm
+    (ISO) beyond today's TO-247 bodies.
+  - Options: an insulating strip on the wall's bottom edge (the TIM sheet can run down past the card), or a
+    slightly larger card offset.
+- **Freed area:** the 12 TO-247 footprints, 6 × 48-pin headers, switch-node pours, DAB split caps, 2 REDCUBE M4
+  terminals, 2 Ø4 terminals and 4 Fastons. Routing in both strips loses all gate / source nets. The CTRL nets need
+  only 8–10 pins per card.
+
+## 6. Items to decide
+
+1. **v5 vs v6:** finish v5 routing on the TO-247 layout and do the cards as v6, or stop v5 now? The card zones
+   overlap all of v5's power-stage routing.
+2. **Wall position:** measure the heatsink face against the board edge on the built unit (the PE creepage in §5).
+3. **U6 supply** (DAB secondary shunt, R64): from the card's VSDM pin as today (J4.25), or a local regulator from
+   15V_ISO? U6 side 1 sits at DAB_GROUND / ISOPGND potential.
+4. **Wire routing:** each card's SW wire (and the DAB MID wire) to its choke or transformer. Today these came off
+   AFE_OUT1 / J5 / INU_OUT2 / J7 / the Fastons at fixed board positions.
