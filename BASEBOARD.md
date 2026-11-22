@@ -150,3 +150,30 @@ Joint along the card's bottom edge, left to right seen from inside the box:
    (THR M3 thread in the baseboard), 50 A each [DS / MFR-web].
 - **Rejected:** Mill-Max 3780 (no current rating), Würth WR-PHD (3 A), Keystone (15 A), Samtec mPOWER (2.2 mm
   creepage), PowerStrip/30 combo (353 VDC), Molex Ten60 (DC rating unclear).
+
+### 7b. Samtec PowerStrip/40 drawing check (2026-11-22)
+
+Drawings in `reference/datasheets/samtec_*` (PET-RA print Rev K + footprint Rev C, PES-VT print Rev J + footprint
+Rev C, mated views Rev A, product spec Rev F).
+
+| Item | Value (2 positions) | Consequence |
+|---|---|---|
+| PET-RA length along the card edge | **29.21** (-NL, no latch ears) / 31.21 with ears | uses almost all of the 33 mm card. **No room for a 2×5 signal header beside it** (my 16 mm estimate was wrong) |
+| PET-RA height above card side B | 12.50 (mated view) | 4.15 + 12.5 = 16.7 mm from the wall: inside the 22–25 mm depth |
+| PET tails on the card | 8 × Ø1.32 PTH per blade (2 × 4 at 2.54), rows 5.08…12.70 from the card edge | the PET occupies the bottom 13 mm of side B |
+| Mated: card edge above the baseboard | **15.60** (max 19.35) | the card bottom moves from 4 to 15.6 mm. The card becomes about 46 mm tall (15.6 → 62). The two-TOLT stack still fits: LS centre about 32, HS about 49, bars clear of the PET rear at 27.9 |
+| PES-VT on the baseboard | 29.21 × 12.00, body 12.64 tall (guide posts 17.04), 8 × Ø1.32 per blade | blade-entry centre line relative to the footprint is not on the drawing. The PES must stay ≥ 2.5 mm creepage from the board edge (the wall is 2 mm beyond) |
+| Rating | 50 A per contact (spec), 450 VAC / 636 VDC (web), clearance 3.31, creepage 3.66, DWV 1350 VAC | OK for 25 A RMS / 50 A peak, 450 V DC |
+| Power + signal version (PETC) | ≥ 39.37 mm long | needs a card ≥ about 40 mm wide |
+
+**The signal header problem:** with the card edge 15.6 mm above the baseboard, a separate right-angle 2×5 would
+also have to bridge 15.6 mm (an elevated socket). There is no width for it anyway.
+
+Options:
+1. **Wider cards (about 41–42 mm, pitch about 43 mm, about 129 mm per wall instead of 102):** use PETC
+   (power + signals in one connector). This is the cleanest, if the heatsink walls are long enough.
+2. **Keep 33 mm, power-only PET-02-NL:** signals go by a short ribbon or flex from side B to a baseboard header.
+3. **Drop the Samtec:**
+   - formed copper strips (soldered), or Würth WP-SMRA + WP-THRBU (screwed);
+   - plus a right-angle 2×5 (Würth 61301021021);
+   - the card bottom stays about 4 mm above the baseboard.
