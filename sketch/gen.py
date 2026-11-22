@@ -180,9 +180,17 @@ def elevation(side):
         part(2.0, 53.0, 9, 9, 'gate supply xfmr', 'part xf')
         for i in range(4):
             part(9.5 + i * 3.1, 49.5, 2.4, 3.2, '', 'part mlcc')
-            part(10.5 + i * 2.7, 35.7, 2.2, 3.2, '', 'part mlcc')
-        s.append(f'<text x="{f(15.4)}" y="{f(Y(47.2))}" class="tiny" text-anchor="middle">630 V MLCC ×8</text>')
-        part(2.0, 15.0, 8.5, 9, 'film 1–2 µF', 'part film')
+            part(2.2 + i * 2.7, 27.2, 2.2, 3.2, '', 'part mlcc')
+        s.append(f'<text x="{f(15.4)}" y="{f(Y(47.2))}" class="tiny" text-anchor="middle">630 V MLCC ×8 (4 under the LS bar)</text>')
+        # DAB cards: split capacitors (4 x 2220) in place of the film cap, plus the midpoint terminal
+        for i in range(2):
+            for j in range(2):
+                part(1.6 + i * 6.2, 12.6 + j * 5.6, 5.7, 5.0, '', 'part dabonly')
+        s.append(f'<text x="7.6" y="{f(Y(21.2))}" class="tiny" text-anchor="middle">DAB: split caps 4×2220</text>')
+        s.append(f'<text x="7.6" y="{f(Y(23.4))}" class="tiny muted" text-anchor="middle">others: film 1–2 µF</text>')
+        s.append(f'<rect x="11.4" y="{f(Y(35.7+4))}" width="8" height="8" class="part dabonly"/>')
+        s.append(f'<circle cx="15.4" cy="{f(Y(35.7))}" r="1.6" class="swhole"/>')
+        s.append(f'<text x="15.4" y="{f(Y(35.7+4.6))}" class="tiny" text-anchor="middle">MID (DAB)</text>')
         # switch-node wire terminal between the press bars
         s.append(f'<rect x="1.4" y="{f(Y(35.7+4))}" width="8" height="8" class="part swterm"/>')
         s.append(f'<circle cx="5.4" cy="{f(Y(35.7))}" r="1.6" class="swhole"/>')
@@ -367,6 +375,7 @@ figcaption{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
 .drv{stroke:var(--ctrl)}.xf{stroke:var(--sw)}.mlcc{fill:var(--tab)}.film{stroke:var(--dcn)}.ctrlpart{stroke:var(--ctrl)}
 .bar{fill:var(--bar);opacity:.55}.foot{fill:var(--bar)}
 .swterm{fill:var(--sw);fill-opacity:.35;stroke:var(--sw)}.swhole{fill:var(--paper);stroke:var(--sw);stroke-width:.3}
+.dabonly{fill:var(--paper);stroke:var(--dcn);stroke-dasharray:.8 .5;stroke-width:.25}
 .lug{fill:var(--sw)}.wire{fill:none;stroke:var(--sw);stroke-width:1.6;stroke-linecap:round;opacity:.8}
 .screw{fill:var(--pe)}
 .lead{stroke:var(--tab);stroke-width:.35;fill:none}
@@ -415,7 +424,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
   <h2>One card: both faces and a section</h2>
   <div class="views">
     <figure><div class="sheet-frame">{elevation('A')}</div><figcaption>Side A, seen from the heatsink. Two stacked TOLTs; pads DC+ / SW / SW / DC− top to bottom; gate + Kelvin pins (teal) at the end of each source row.</figcaption></figure>
-    <figure><div class="sheet-frame">{elevation('B')}</div><figcaption>Side B, seen from inside the box. CTRL strip on the right behind a 5.5 mm barrier; drivers span it. Switch-node M3 terminal between the press bars, at the SW rows. Press bars (G10, not metal) over the MLCCs, feet behind the package centres.</figcaption></figure>
+    <figure><div class="sheet-frame">{elevation('B')}</div><figcaption>Side B, seen from inside the box. CTRL strip on the right behind a 5.5 mm barrier; drivers span it. Switch-node M3 terminal between the press bars, at the SW rows. Dashed blue: fitted on DAB cards only (midpoint terminal and the 4 × 2.2 µF 2220 split capacitors), so the transformer's two fly leads land side by side on the card. Press bars (G10, not metal) over the MLCCs, feet behind the package centres.</figcaption></figure>
     <figure><div class="sheet-frame">{section()}</div><figcaption>Section through the card centre. Heatsink left, baseboard below, lid above. Dashed outlines: today's TO-247 and gate card.</figcaption></figure>
   </div>
 </section>
@@ -431,6 +440,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
    <tr><td>Clamp</td><td>2 bars, 4 × M2.5 at ±12.5 mm, 20–100 N per package</td><td>Infineon TOLT / Q-DPAK notes</td></tr>
    <tr><td>Connector</td><td>DC+ and DC− only, 3 pins each; 2.5 mm between them, 5.5 mm to a 2×4 CTRL header (~27 mm total)</td><td>CONCEPT.md §6, variant A</td></tr>
    <tr><td>Switch node</td><td>on the card: M3 terminal (REDCUBE-type) on side B, ring lug, wire leaves parallel to the card</td><td>user 2026-11-22</td></tr>
+   <tr><td>DAB split caps</td><td>on the DAB cards: 4 × 2.2 µF 2220 (C1/C35/C45/C46 primary, C47–C50 secondary today) + MID terminal next to SW; same PCB, not fitted on AFE / inverter cards</td><td>user 2026-11-22, v5 board</td></tr>
    <tr><td>Top edge to lid</td><td>8 mm</td><td>≥ 5 mm kept from power copper</td></tr>
   </table></div>
 </section>
@@ -443,7 +453,7 @@ html = f"""<title>Half-Bridge Card Fit</title>
     <li>Screws at ±12.5 mm sit 4 mm from the card edge, and neighbouring cards' screws are 9 mm apart. Is that acceptable, or should the bars clamp two cards each?<span class="tag">clamp</span></li>
     <li>Gate drivers: a narrow SOIC-8 Si8271 has only about 4 mm creepage, which is below the 5.5 mm barrier. This needs a wide-body isolated driver (≥ 8 mm), or the barrier has to move into the transformer and isolator only.<span class="tag">open</span></li>
     <li>The CTRL strip on the right is about 6 mm wide. Does PWM_TRANS + IXDD609 fit there, or does it move to the bottom corner next to the CTRL pins?<span class="tag">layout</span></li>
-    <li>Switch-node terminal: an M3 screw terminal with a ring lug (about 10 mm from side B, inside the 19 mm envelope) or a 6.3 mm Faston tab with a flag receptacle? The card is screwed to the heatsink, so the wire force goes into the clamp and not into the connector. Where do the DAB and inverter wires run from each card?<span class="tag">wiring</span></li>
+    <li>Switch-node terminal: an M3 screw terminal with a ring lug (about 10 mm from side B, inside the 19 mm envelope) or a 6.3 mm Faston tab with a flag receptacle? The card is screwed to the heatsink, so the wire force goes into the clamp and not into the connector. Where do the inverter and AFE choke wires run from each card? On the DAB cards both transformer fly leads land on the card (SW and MID, 10 mm apart), so the HF current loop never touches the baseboard.<span class="tag">wiring</span></li>
     <li>Order of the legs along each wall (AFE / AFE / DAB on the primary wall; inverter / inverter / DAB on the ISO wall) is a guess that keeps the DAB cards where Q9–Q12 are today.<span class="tag">phase 4</span></li>
   </ol>
 </section>

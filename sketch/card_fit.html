@@ -64,6 +64,7 @@ figcaption{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
 .drv{stroke:var(--ctrl)}.xf{stroke:var(--sw)}.mlcc{fill:var(--tab)}.film{stroke:var(--dcn)}.ctrlpart{stroke:var(--ctrl)}
 .bar{fill:var(--bar);opacity:.55}.foot{fill:var(--bar)}
 .swterm{fill:var(--sw);fill-opacity:.35;stroke:var(--sw)}.swhole{fill:var(--paper);stroke:var(--sw);stroke-width:.3}
+.dabonly{fill:var(--paper);stroke:var(--dcn);stroke-dasharray:.8 .5;stroke-width:.25}
 .lug{fill:var(--sw)}.wire{fill:none;stroke:var(--sw);stroke-width:1.6;stroke-linecap:round;opacity:.8}
 .screw{fill:var(--pe)}
 .lead{stroke:var(--tab);stroke-width:.35;fill:none}
@@ -407,23 +408,34 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <text x="6.5" y="19.8" class="tiny" text-anchor="middle">gate supply xfmr</text>
 <rect x="9.5" y="20.9" width="2.4" height="3.2" class="part mlcc"/>
 <text x="10.7" y="23.3" class="tiny" text-anchor="middle"></text>
-<rect x="10.5" y="34.7" width="2.2" height="3.2" class="part mlcc"/>
-<text x="11.6" y="37.1" class="tiny" text-anchor="middle"></text>
+<rect x="2.2" y="43.2" width="2.2" height="3.2" class="part mlcc"/>
+<text x="3.3" y="45.6" class="tiny" text-anchor="middle"></text>
 <rect x="12.6" y="20.9" width="2.4" height="3.2" class="part mlcc"/>
 <text x="13.8" y="23.3" class="tiny" text-anchor="middle"></text>
-<rect x="13.2" y="34.7" width="2.2" height="3.2" class="part mlcc"/>
-<text x="14.3" y="37.1" class="tiny" text-anchor="middle"></text>
+<rect x="4.9" y="43.2" width="2.2" height="3.2" class="part mlcc"/>
+<text x="6" y="45.6" class="tiny" text-anchor="middle"></text>
 <rect x="15.7" y="20.9" width="2.4" height="3.2" class="part mlcc"/>
 <text x="16.9" y="23.3" class="tiny" text-anchor="middle"></text>
-<rect x="15.9" y="34.7" width="2.2" height="3.2" class="part mlcc"/>
-<text x="17" y="37.1" class="tiny" text-anchor="middle"></text>
+<rect x="7.6" y="43.2" width="2.2" height="3.2" class="part mlcc"/>
+<text x="8.7" y="45.6" class="tiny" text-anchor="middle"></text>
 <rect x="18.8" y="20.9" width="2.4" height="3.2" class="part mlcc"/>
 <text x="20" y="23.3" class="tiny" text-anchor="middle"></text>
-<rect x="18.6" y="34.7" width="2.2" height="3.2" class="part mlcc"/>
-<text x="19.7" y="37.1" class="tiny" text-anchor="middle"></text>
-<text x="15.4" y="24.8" class="tiny" text-anchor="middle">630 V MLCC ×8</text>
-<rect x="2" y="52.5" width="8.5" height="9" class="part film"/>
-<text x="6.25" y="57.8" class="tiny" text-anchor="middle">film 1–2 µF</text>
+<rect x="10.3" y="43.2" width="2.2" height="3.2" class="part mlcc"/>
+<text x="11.4" y="45.6" class="tiny" text-anchor="middle"></text>
+<text x="15.4" y="24.8" class="tiny" text-anchor="middle">630 V MLCC ×8 (4 under the LS bar)</text>
+<rect x="1.6" y="56.9" width="5.7" height="5.0" class="part dabonly"/>
+<text x="4.45" y="60.2" class="tiny" text-anchor="middle"></text>
+<rect x="1.6" y="51.3" width="5.7" height="5.0" class="part dabonly"/>
+<text x="4.45" y="54.6" class="tiny" text-anchor="middle"></text>
+<rect x="7.8" y="56.9" width="5.7" height="5.0" class="part dabonly"/>
+<text x="10.65" y="60.2" class="tiny" text-anchor="middle"></text>
+<rect x="7.8" y="51.3" width="5.7" height="5.0" class="part dabonly"/>
+<text x="10.65" y="54.6" class="tiny" text-anchor="middle"></text>
+<text x="7.6" y="50.8" class="tiny" text-anchor="middle">DAB: split caps 4×2220</text>
+<text x="7.6" y="48.6" class="tiny muted" text-anchor="middle">others: film 1–2 µF</text>
+<rect x="11.4" y="32.3" width="8" height="8" class="part dabonly"/>
+<circle cx="15.4" cy="36.3" r="1.6" class="swhole"/>
+<text x="15.4" y="31.7" class="tiny" text-anchor="middle">MID (DAB)</text>
 <rect x="1.4" y="32.3" width="8" height="8" class="part swterm"/>
 <circle cx="5.4" cy="36.3" r="1.6" class="swhole"/>
 <text x="5.4" y="31.7" class="tiny" text-anchor="middle">SW out M3</text>
@@ -469,7 +481,7 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <text x="39" y="11" class="tiny">card top 62</text>
 <line x1="0" y1="5" x2="33.0" y2="5" class="dim"/>
 <text x="16.5" y="4.2" class="tiny" text-anchor="middle">33</text>
-</svg></div><figcaption>Side B, seen from inside the box. CTRL strip on the right behind a 5.5 mm barrier; drivers span it. Switch-node M3 terminal between the press bars, at the SW rows. Press bars (G10, not metal) over the MLCCs, feet behind the package centres.</figcaption></figure>
+</svg></div><figcaption>Side B, seen from inside the box. CTRL strip on the right behind a 5.5 mm barrier; drivers span it. Switch-node M3 terminal between the press bars, at the SW rows. Dashed blue: fitted on DAB cards only (midpoint terminal and the 4 × 2.2 µF 2220 split capacitors), so the transformer's two fly leads land side by side on the card. Press bars (G10, not metal) over the MLCCs, feet behind the package centres.</figcaption></figure>
     <figure><div class="sheet-frame"><svg viewBox="-14 -3 54 80" class="dwg" role="img" aria-label="Section through card and heatsink wall">
 <rect x="-6" y="2" width="6" height="70.0" class="hs"/>
 <rect x="-13" y="65.8" width="7" height="2.2" class="hs"/>
@@ -543,6 +555,7 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
    <tr><td>Clamp</td><td>2 bars, 4 × M2.5 at ±12.5 mm, 20–100 N per package</td><td>Infineon TOLT / Q-DPAK notes</td></tr>
    <tr><td>Connector</td><td>DC+ and DC− only, 3 pins each; 2.5 mm between them, 5.5 mm to a 2×4 CTRL header (~27 mm total)</td><td>CONCEPT.md §6, variant A</td></tr>
    <tr><td>Switch node</td><td>on the card: M3 terminal (REDCUBE-type) on side B, ring lug, wire leaves parallel to the card</td><td>user 2026-11-22</td></tr>
+   <tr><td>DAB split caps</td><td>on the DAB cards: 4 × 2.2 µF 2220 (C1/C35/C45/C46 primary, C47–C50 secondary today) + MID terminal next to SW; same PCB, not fitted on AFE / inverter cards</td><td>user 2026-11-22, v5 board</td></tr>
    <tr><td>Top edge to lid</td><td>8 mm</td><td>≥ 5 mm kept from power copper</td></tr>
   </table></div>
 </section>
@@ -555,7 +568,7 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
     <li>Screws at ±12.5 mm sit 4 mm from the card edge, and neighbouring cards' screws are 9 mm apart. Is that acceptable, or should the bars clamp two cards each?<span class="tag">clamp</span></li>
     <li>Gate drivers: a narrow SOIC-8 Si8271 has only about 4 mm creepage, which is below the 5.5 mm barrier. This needs a wide-body isolated driver (≥ 8 mm), or the barrier has to move into the transformer and isolator only.<span class="tag">open</span></li>
     <li>The CTRL strip on the right is about 6 mm wide. Does PWM_TRANS + IXDD609 fit there, or does it move to the bottom corner next to the CTRL pins?<span class="tag">layout</span></li>
-    <li>Switch-node terminal: an M3 screw terminal with a ring lug (about 10 mm from side B, inside the 19 mm envelope) or a 6.3 mm Faston tab with a flag receptacle? The card is screwed to the heatsink, so the wire force goes into the clamp and not into the connector. Where do the DAB and inverter wires run from each card?<span class="tag">wiring</span></li>
+    <li>Switch-node terminal: an M3 screw terminal with a ring lug (about 10 mm from side B, inside the 19 mm envelope) or a 6.3 mm Faston tab with a flag receptacle? The card is screwed to the heatsink, so the wire force goes into the clamp and not into the connector. Where do the inverter and AFE choke wires run from each card? On the DAB cards both transformer fly leads land on the card (SW and MID, 10 mm apart), so the HF current loop never touches the baseboard.<span class="tag">wiring</span></li>
     <li>Order of the legs along each wall (AFE / AFE / DAB on the primary wall; inverter / inverter / DAB on the ISO wall) is a guess that keeps the DAB cards where Q9–Q12 are today.<span class="tag">phase 4</span></li>
   </ol>
 </section>

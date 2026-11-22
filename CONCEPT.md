@@ -227,3 +227,17 @@ Variant B (CTRL→P reinforced barrier moved to the baseboard; the card receives
     through the screws.
   - Baseboard gain: the switch-node copper islands go, e.g. Q5_S / Q7_S near the routing passage. The shunts
     (R48, R64, R91) stay in the DC− path on the baseboard.
+- **DAB split capacitors on the DAB cards** (user 2026-11-22): the DAB is a half bridge on both sides. One
+  transformer end goes to the switch node, the other to the capacitor midpoint. The transformer has fly leads, so
+  the split capacitors can sit anywhere.
+  - Today on v5 they are 2.2 µF 2220 parts:
+    - primary: C1 / C35 (DC+ to DAB_CAP_PRI), C45 / C46 (DAB_CAP_PRI to PGND);
+    - secondary: C47 / C48 (ISODC+ to DAB_CAP_SEC), C49 / C50 (DAB_CAP_SEC to DAB_GROUND, the low-side source
+      before the shunt R64).
+  - On the DAB cards: 4 × 2220 in the side-B film-cap position, plus a second M3 terminal (MID) about 10 mm from
+    SW. Both fly leads land on the card side by side, so the HF transformer current never enters the baseboard.
+    The series pair also serves as local DC-link decoupling.
+  - One PCB for all six cards: AFE and inverter cards leave out the split caps and MID terminal, and fit the
+    1–2 µF film cap instead.
+  - The secondary card's DC− is DAB_GROUND, so the R64 shunt stays between the card's DC− pins and ISOPGND on
+    the baseboard, as today.
