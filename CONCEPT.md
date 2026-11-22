@@ -336,3 +336,11 @@ Inverter switch losses (full bridge, synchronous; each leg carries I_rms the who
   scaled from the 040); the AFE switching frequency.
 - **Wiring at 25 A RMS:** the M3 terminal is fine; use 4 mm² wire on the switch node. The 7 mm DC tabs and the
   planes are fine (about 0.6 W of copper loss).
+
+### Decision 2026-11-22: IMLT65R020M2H on all six cards
+
+User: "use the 020 everywhere". One BOM line: 12 switches plus spares.
+- DigiKey on 2026-11-22: 1381 in stock, $10.57 at qty 10, 52-week factory lead time.
+- The Infineon datasheet PDF could not be downloaded (the site answers automated requests with a 202 challenge).
+  The 020 figures above (≈ 33 mΩ hot, R_th(j-c)) are still scaled from the 040 until the datasheet is in
+  `reference/datasheets/`.
