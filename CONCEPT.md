@@ -344,3 +344,40 @@ User: "use the 020 everywhere". One BOM line: 12 switches plus spares.
 - The Infineon datasheet PDF could not be downloaded (the site answers automated requests with a 202 challenge).
   The 020 figures above (≈ 33 mΩ hot, R_th(j-c)) are still scaled from the 040 until the datasheet is in
   `reference/datasheets/`.
+
+## 11. Correction: the CTRL barrier is already on the baseboard (2026-11-22)
+
+User: "if the control board is in its own domain and all signals are isolated, then the gate drivers only need
+functional isolation and narrow body drivers can be used."
+
+Checked against ac_psu.kicad_pcb, and correct:
+- The gate-card headers J1–J4, J6 and J8 (pins 43–48) already carry power-domain signals.
+  - PWMs come from the baseboard isolators U16 (Si8660BD, CTRL → P) and U20 (ISO7760F, CTRL → I).
+  - Supplies are 5 V / 15 V / GND (P) and 5V_ISOL / 15V_ISO / ISOGND (I).
+  - GND is tied to PGND (R96), and ISOGND to ISOPGND (R97).
+- So the card interface sits at DC− potential. **No reinforced barrier on the card.** This is in effect
+  "variant B" from §6, and it costs nothing on the baseboard because those isolators and domain supplies already
+  exist. The §6 assumption that the card's CTRL pins were in the control domain was wrong.
+
+Consequences:
+- **Drivers:** functional isolation only.
+  - HS: 450 V DC plus dv/dt between DC− and the switch node.
+  - LS: needs no isolation; an isolated driver is kept for symmetry and ground-bounce immunity.
+  - **The narrow-body Si8271 stays** (proven on the gate cards and the GaN card), with the 8 V or 12 V UVLO
+    variant for the +18 / −3 V split rail.
+- **Gate-supply transformer:** functional insulation only (switch node to DC−), so it can be smaller. The
+  existing PWM_TRANS + IXDD609 scheme stays, wound for about 21 V.
+- **Card layout:** no 5.5 mm CTRL strip.
+  - Two domains with 2.5 mm functional spacing: switch node (HS driver output side, HS supply secondary, SW pads)
+    and DC− (everything else, including the CTRL pins).
+- **Joint:** DC+ tab, 3 mm, DC− tab, then the CTRL 2×4 header right next to DC−: about 26 mm of the 33 mm.
+- **Protection** (replaces the UCC21750 proposal in §10): the reason for a wide-body DESAT driver was partly the
+  creepage, and that is gone. Options:
+  1. A fast comparator on each baseboard shunt (R91 inverter, R48 AFE, R64 DAB secondary). All leg current returns
+     through the shunt, so it sees shoot-through and output shorts. The comparator pulls a card ENABLE /
+     PWM-gate pin directly in the power domain, without a round trip through the MCU. The spare CTRL pin becomes
+     ENABLE.
+  2. DESAT drivers on the inverter cards only, if option 1 proves too slow. DESAT drivers are mostly wide-body
+     (functional use is then fine, just bigger).
+  - Proposal: option 1, with the footprint decision for option 2 left open until the inverter fault-current
+    timing is checked.

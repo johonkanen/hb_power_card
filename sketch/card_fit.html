@@ -58,7 +58,7 @@ figcaption{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
 .washer{fill:none;stroke:var(--pe);stroke-width:.35}.hole{fill:var(--pe);opacity:.6}
 .pe{stroke:var(--pe);stroke-width:.6}
 .dim{stroke:var(--muted);stroke-width:.15}.leader{stroke:var(--muted);stroke-width:.15}
-.ctrlzone{fill:var(--ctrl);opacity:.12}
+.swzone{fill:var(--sw);fill-opacity:.07;stroke:var(--sw);stroke-width:.2;stroke-dasharray:1 .7}
 .barrier{stroke:var(--ctrl);stroke-width:.3;stroke-dasharray:1.2 .8}
 .part{fill:var(--paper);stroke:var(--ink);stroke-width:.2}
 .drv{stroke:var(--ctrl)}.xf{stroke:var(--sw)}.mlcc{fill:var(--tab)}.film{stroke:var(--dcn)}.ctrlpart{stroke:var(--ctrl)}
@@ -82,7 +82,7 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <main>
 <header>
   <h1>Half-bridge card fit on the AC PSU heatsinks</h1>
-  <div class="meta"><span>concept draft 1 · variant A</span><span>2 × IMLT65R020M2H (TOLT)</span><span>all views to scale, mm</span><span>2026-11-22</span></div>
+  <div class="meta"><span>concept draft 1 · CTRL isolated on the baseboard</span><span>2 × IMLT65R020M2H (TOLT)</span><span>all views to scale, mm</span><span>2026-11-22</span></div>
   <p>Six vertical half-bridge cards, three per heatsink wall, replace the twelve TO-247s and six gate cards. Positions come from the v5 board file; card heights come from the 70 mm lid measurement. Rough sketch for review, not a layout.</p>
 </header>
 
@@ -201,60 +201,60 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <rect x="15.7" y="78.85" width="33.0" height="1.6" class="card"/>
 <rect x="18.6" y="78.55" width="7.2" height="2.2" class="pin dcp"/>
 <rect x="28.6" y="78.55" width="7.2" height="2.2" class="pin dcn"/>
-<circle cx="41.6" cy="76.25" r="0.45" class="pin ctrl"/>
-<circle cx="42.87" cy="76.25" r="0.45" class="pin ctrl"/>
-<circle cx="44.14" cy="76.25" r="0.45" class="pin ctrl"/>
-<circle cx="45.41" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="37.6" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="38.87" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="40.14" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="41.41" cy="76.25" r="0.45" class="pin ctrl"/>
 <text x="32.2" y="66.85" class="lbl" text-anchor="middle">AFE leg 1 · Q1/Q2</text>
 <text x="32.2" y="71.05" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
 <rect x="49.7" y="58.85" width="33.0" height="20.0" class="env"/>
 <rect x="49.7" y="78.85" width="33.0" height="1.6" class="card"/>
 <rect x="52.6" y="78.55" width="7.2" height="2.2" class="pin dcp"/>
 <rect x="62.6" y="78.55" width="7.2" height="2.2" class="pin dcn"/>
-<circle cx="75.6" cy="76.25" r="0.45" class="pin ctrl"/>
-<circle cx="76.87" cy="76.25" r="0.45" class="pin ctrl"/>
-<circle cx="78.14" cy="76.25" r="0.45" class="pin ctrl"/>
-<circle cx="79.41" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="71.6" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="72.87" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="74.14" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="75.41" cy="76.25" r="0.45" class="pin ctrl"/>
 <text x="66.2" y="66.85" class="lbl" text-anchor="middle">AFE leg 2 · Q3/Q4</text>
 <text x="66.2" y="71.05" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
 <rect x="83.7" y="58.85" width="33.0" height="20.0" class="env"/>
 <rect x="83.7" y="78.85" width="33.0" height="1.6" class="card"/>
 <rect x="86.6" y="78.55" width="7.2" height="2.2" class="pin dcp"/>
 <rect x="96.6" y="78.55" width="7.2" height="2.2" class="pin dcn"/>
-<circle cx="109.6" cy="76.25" r="0.45" class="pin ctrl"/>
-<circle cx="110.87" cy="76.25" r="0.45" class="pin ctrl"/>
-<circle cx="112.14" cy="76.25" r="0.45" class="pin ctrl"/>
-<circle cx="113.41" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="105.6" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="106.87" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="108.14" cy="76.25" r="0.45" class="pin ctrl"/>
+<circle cx="109.41" cy="76.25" r="0.45" class="pin ctrl"/>
 <text x="100.2" y="66.85" class="lbl" text-anchor="middle">DAB primary · Q9/Q10</text>
 <text x="100.2" y="71.05" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
 <rect x="15.7" y="-67.55" width="33.0" height="20.0" class="env"/>
 <rect x="15.7" y="-69.15" width="33.0" height="1.6" class="card"/>
 <rect x="18.6" y="-69.45" width="7.2" height="2.2" class="pin dcp"/>
 <rect x="28.6" y="-69.45" width="7.2" height="2.2" class="pin dcn"/>
-<circle cx="41.6" cy="-64.95" r="0.45" class="pin ctrl"/>
-<circle cx="42.87" cy="-64.95" r="0.45" class="pin ctrl"/>
-<circle cx="44.14" cy="-64.95" r="0.45" class="pin ctrl"/>
-<circle cx="45.41" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="37.6" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="38.87" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="40.14" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="41.41" cy="-64.95" r="0.45" class="pin ctrl"/>
 <text x="32.2" y="-54.55" class="lbl" text-anchor="middle">Inverter A · Q5/Q6</text>
 <text x="32.2" y="-50.35" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
 <rect x="49.7" y="-67.55" width="33.0" height="20.0" class="env"/>
 <rect x="49.7" y="-69.15" width="33.0" height="1.6" class="card"/>
 <rect x="52.6" y="-69.45" width="7.2" height="2.2" class="pin dcp"/>
 <rect x="62.6" y="-69.45" width="7.2" height="2.2" class="pin dcn"/>
-<circle cx="75.6" cy="-64.95" r="0.45" class="pin ctrl"/>
-<circle cx="76.87" cy="-64.95" r="0.45" class="pin ctrl"/>
-<circle cx="78.14" cy="-64.95" r="0.45" class="pin ctrl"/>
-<circle cx="79.41" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="71.6" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="72.87" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="74.14" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="75.41" cy="-64.95" r="0.45" class="pin ctrl"/>
 <text x="66.2" y="-54.55" class="lbl" text-anchor="middle">Inverter B · Q7/Q8</text>
 <text x="66.2" y="-50.35" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
 <rect x="83.7" y="-67.55" width="33.0" height="20.0" class="env"/>
 <rect x="83.7" y="-69.15" width="33.0" height="1.6" class="card"/>
 <rect x="86.6" y="-69.45" width="7.2" height="2.2" class="pin dcp"/>
 <rect x="96.6" y="-69.45" width="7.2" height="2.2" class="pin dcn"/>
-<circle cx="109.6" cy="-64.95" r="0.45" class="pin ctrl"/>
-<circle cx="110.87" cy="-64.95" r="0.45" class="pin ctrl"/>
-<circle cx="112.14" cy="-64.95" r="0.45" class="pin ctrl"/>
-<circle cx="113.41" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="105.6" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="106.87" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="108.14" cy="-64.95" r="0.45" class="pin ctrl"/>
+<circle cx="109.41" cy="-64.95" r="0.45" class="pin ctrl"/>
 <text x="100.2" y="-54.55" class="lbl" text-anchor="middle">DAB secondary · Q11/Q12</text>
 <text x="100.2" y="-50.35" class="tiny muted" text-anchor="middle">33 × 58 mm card</text>
 <line x1="15.2" y1="28" x2="15.2" y2="32" class="dim"/>
@@ -338,13 +338,13 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <circle cx="29" cy="44.8" r="1.35" class="hole"/>
 <rect x="23" y="65" width="7.0" height="7" class="pinbar dcp"/>
 <rect x="13" y="65" width="7.0" height="7" class="pinbar dcn"/>
-<rect x="6.7" y="65" width="0.8" height="7" class="pinbar ctrl"/>
-<rect x="5.43" y="65" width="0.8" height="7" class="pinbar ctrl"/>
-<rect x="4.16" y="65" width="0.8" height="7" class="pinbar ctrl"/>
-<rect x="2.89" y="65" width="0.8" height="7" class="pinbar ctrl"/>
+<rect x="10.7" y="65" width="0.8" height="7" class="pinbar ctrl"/>
+<rect x="9.43" y="65" width="0.8" height="7" class="pinbar ctrl"/>
+<rect x="8.16" y="65" width="0.8" height="7" class="pinbar ctrl"/>
+<rect x="6.89" y="65" width="0.8" height="7" class="pinbar ctrl"/>
 <text x="26.5" y="63.8" class="tiny" text-anchor="middle">DC+ tab</text>
 <text x="16.5" y="63.8" class="tiny" text-anchor="middle">DC− tab</text>
-<text x="5" y="63.8" class="tiny" text-anchor="middle">CTRL 2×4</text>
+<text x="8.6" y="63.8" class="tiny" text-anchor="middle">CTRL</text>
 <line x1="34" y1="68" x2="38" y2="68" class="dim"/>
 <line x1="34" y1="44.8" x2="38" y2="44.8" class="dim"/>
 <line x1="34" y1="27.8" x2="38" y2="27.8" class="dim"/>
@@ -369,13 +369,12 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <rect x="-9.0" y="72" width="72.0" height="1.6" class="board"/>
 <text x="-8.5" y="76.5" class="tiny muted">baseboard 0</text>
 <rect x="0" y="10" width="33.0" height="58" class="cardface"/>
-<rect x="27.0" y="10" width="6" height="58" class="ctrlzone"/>
-<line x1="21.5" y1="10" x2="21.5" y2="68" class="barrier"/>
-<line x1="27.0" y1="10" x2="27.0" y2="68" class="barrier"/>
+<rect x="0.8" y="10.8" width="31.4" height="19.6" class="swzone"/>
+<text x="31.5" y="29.4" class="tiny" text-anchor="end">SW domain ↑ · DC− domain ↓ (2.5 mm functional)</text>
 <rect x="15.5" y="13.5" width="13" height="6" class="part drv"/>
-<text x="22" y="17.3" class="tiny" text-anchor="middle">HS driver (WB iso)</text>
+<text x="22" y="17.3" class="tiny" text-anchor="middle">HS driver Si8271</text>
 <rect x="15.5" y="55.5" width="13" height="6" class="part drv"/>
-<text x="22" y="59.3" class="tiny" text-anchor="middle">LS driver (WB iso)</text>
+<text x="22" y="59.3" class="tiny" text-anchor="middle">LS driver Si8271</text>
 <rect x="2" y="14.5" width="9" height="9" class="part xf"/>
 <text x="6.5" y="19.8" class="tiny" text-anchor="middle">gate supply xfmr</text>
 <rect x="9.5" y="20.9" width="2.4" height="3.2" class="part mlcc"/>
@@ -413,8 +412,6 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <text x="5.4" y="31.7" class="tiny" text-anchor="middle">SW out M3</text>
 <rect x="28" y="38" width="4.4" height="8" class="part ctrlpart"/>
 <text x="30.2" y="42.8" class="tiny" text-anchor="middle">IXDD609</text>
-<text x="30" y="12" class="tiny" text-anchor="middle">CTRL</text>
-<text x="24.25" y="10.8" class="tiny" text-anchor="middle">5.5</text>
 <rect x="1.5" y="24.8" width="30" height="6" class="bar"/>
 <rect x="13.5" y="25.3" width="6" height="5" class="foot"/>
 <rect x="1.5" y="41.8" width="30" height="6" class="bar"/>
@@ -430,13 +427,13 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <circle cx="29" cy="44.8" r="1.35" class="hole"/>
 <rect x="3" y="65" width="7.0" height="7" class="pinbar dcp"/>
 <rect x="13" y="65" width="7.0" height="7" class="pinbar dcn"/>
-<rect x="25.5" y="65" width="0.8" height="7" class="pinbar ctrl"/>
-<rect x="26.77" y="65" width="0.8" height="7" class="pinbar ctrl"/>
-<rect x="28.04" y="65" width="0.8" height="7" class="pinbar ctrl"/>
-<rect x="29.31" y="65" width="0.8" height="7" class="pinbar ctrl"/>
+<rect x="21.5" y="65" width="0.8" height="7" class="pinbar ctrl"/>
+<rect x="22.77" y="65" width="0.8" height="7" class="pinbar ctrl"/>
+<rect x="24.04" y="65" width="0.8" height="7" class="pinbar ctrl"/>
+<rect x="25.31" y="65" width="0.8" height="7" class="pinbar ctrl"/>
 <text x="6.5" y="63.8" class="tiny" text-anchor="middle">DC+ tab</text>
 <text x="16.5" y="63.8" class="tiny" text-anchor="middle">DC− tab</text>
-<text x="28" y="63.8" class="tiny" text-anchor="middle">CTRL 2×4</text>
+<text x="24.4" y="63.8" class="tiny" text-anchor="middle">CTRL</text>
 <line x1="34" y1="68" x2="38" y2="68" class="dim"/>
 <line x1="34" y1="44.8" x2="38" y2="44.8" class="dim"/>
 <line x1="34" y1="27.8" x2="38" y2="27.8" class="dim"/>
@@ -449,7 +446,7 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
 <text x="39" y="11" class="tiny">card top 62</text>
 <line x1="0" y1="5" x2="33.0" y2="5" class="dim"/>
 <text x="16.5" y="4.2" class="tiny" text-anchor="middle">33</text>
-</svg></div><figcaption>Side B, seen from inside the box. CTRL strip on the right behind a 5.5 mm barrier; drivers span it. Switch-node M3 terminal between the press bars, at the SW rows. Dashed blue: fitted on DAB cards only (midpoint terminal and the 4 × 2.2 µF 2220 split capacitors), so the transformer's two fly leads land side by side on the card. Press bars (G10, not metal) over the MLCCs, feet behind the package centres.</figcaption></figure>
+</svg></div><figcaption>Side B, seen from inside the box. No CTRL barrier on the card: the baseboard isolators (U16, U20) already put PWM, 5 V and 15 V in the power domain. Upper area (dashed orange) is the switch-node domain; 2.5 mm functional spacing to the DC− domain. Switch-node M3 terminal between the press bars, at the SW rows. Dashed blue: fitted on DAB cards only (midpoint terminal and the 4 × 2.2 µF 2220 split capacitors), so the transformer's two fly leads land side by side on the card. Press bars (G10, not metal) over the MLCCs, feet behind the package centres.</figcaption></figure>
     <figure><div class="sheet-frame"><svg viewBox="-14 -3 54 80" class="dwg" role="img" aria-label="Section through card and heatsink wall">
 <rect x="-6" y="2" width="6" height="70.0" class="hs"/>
 <rect x="-13" y="65.8" width="7" height="2.2" class="hs"/>
@@ -520,7 +517,7 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
    <tr><td>Back-side part height</td><td>≤ 19–20 mm</td><td>photo: heatsink → gate card ≈ 22–25 mm</td></tr>
    <tr><td>Package centres</td><td>LS 27.2 mm, HS 44.2 mm</td><td>TOLT footprint 16.4 mm over pads</td></tr>
    <tr><td>Clamp</td><td>2 bars, 4 × M2.5 at ±12.5 mm, 20–100 N per package</td><td>Infineon TOLT / Q-DPAK notes</td></tr>
-   <tr><td>Baseboard joint</td><td>DC+ and DC− as 7 mm plated tabs soldered into slots (≈ 50 A peak, 20 A RMS), 3 mm apart, 5.5 mm to a soldered 2×4 CTRL header (≈ 33 mm total)</td><td>CONCEPT.md §10</td></tr>
+   <tr><td>Baseboard joint</td><td>DC+ and DC− as 7 mm plated tabs soldered into slots (≈ 50 A peak, 20 A RMS), 3 mm apart, soldered 2×4 CTRL header right next to DC− (≈ 26 mm total)</td><td>CONCEPT.md §10</td></tr>
    <tr><td>Currents</td><td>inverter 20 kHz, 16 A min / 25 A RMS target, ≈ 50 A recurring peak; DAB 15–20 A RMS → IMLT65R020M2H on every card: ≈ 10 W per inverter switch at 25 A, ≈ 6.6 W per DAB switch at 20 A (hot R scaled from the 040)</td><td>user 2026-11-22</td></tr>
    <tr><td>Switch node</td><td>on the card: M3 terminal (REDCUBE-type) on side B, ring lug, wire leaves parallel to the card</td><td>user 2026-11-22</td></tr>
    <tr><td>DAB split caps</td><td>on the DAB cards: 4 × 2.2 µF 2220 (C1/C35/C45/C46 primary, C47–C50 secondary today) + MID terminal next to SW; same PCB, not fitted on AFE / inverter cards</td><td>user 2026-11-22, v5 board</td></tr>
@@ -534,9 +531,8 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted)
     <li>Do the heatsink walls really run along the board edges at y = 83 and y = −71.7 over x ≈ 9…123, and can they take tapped M2.5 holes at a 34 mm card pitch?<span class="tag">mechanics</span></li>
     <li>Soldering the cards in (like today's TO-247s) instead of plugging them: acceptable? A pluggable joint needs a ≥ 30 A pin/socket per net. Is anything on the baseboard taller in the 25 mm strip next to each wall?<span class="tag">mechanics</span></li>
     <li>Screws at ±12.5 mm sit 4 mm from the card edge, and neighbouring cards' screws are 9 mm apart. Is that acceptable, or should the bars clamp two cards each?<span class="tag">clamp</span></li>
-    <li>Gate drivers: a narrow SOIC-8 Si8271 has only about 4 mm creepage, which is below the 5.5 mm barrier. This needs a wide-body isolated driver (≥ 8 mm), or the barrier has to move into the transformer and isolator only.<span class="tag">open</span></li>
-    <li>The CTRL strip on the right is about 6 mm wide. Does PWM_TRANS + IXDD609 fit there, or does it move to the bottom corner next to the CTRL pins?<span class="tag">layout</span></li>
-    <li>Switch-node terminal: an M3 screw terminal with a ring lug (about 10 mm from side B, inside the 19 mm envelope) or a 6.3 mm Faston tab with a flag receptacle? The card is screwed to the heatsink, so the wire force goes into the clamp and not into the connector. Where do the inverter and AFE choke wires run from each card? On the DAB cards both transformer fly leads land on the card (SW and MID, 10 mm apart), so the HF current loop never touches the baseboard.<span class="tag">wiring</span></li>
+    <li>Gate drivers need only functional isolation (HS: 450 V to DC−; LS: none needed), so the narrow-body Si8271 stays. Fast overcurrent: a comparator on the baseboard shunt (R91 / R48 / R64) driving a card ENABLE pin, or a DESAT driver on the inverter cards?<span class="tag">protection</span></li>
+        <li>Switch-node terminal: an M3 screw terminal with a ring lug (about 10 mm from side B, inside the 19 mm envelope) or a 6.3 mm Faston tab with a flag receptacle? The card is screwed to the heatsink, so the wire force goes into the clamp and not into the connector. Where do the inverter and AFE choke wires run from each card? On the DAB cards both transformer fly leads land on the card (SW and MID, 10 mm apart), so the HF current loop never touches the baseboard.<span class="tag">wiring</span></li>
     <li>Order of the legs along each wall (AFE / AFE / DAB on the primary wall; inverter / inverter / DAB on the ISO wall) is a guess that keeps the DAB cards where Q9–Q12 are today.<span class="tag">phase 4</span></li>
   </ol>
 </section>
