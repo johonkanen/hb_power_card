@@ -105,10 +105,25 @@ Joint along the card's bottom edge, left to right seen from inside the box:
 
 ## 6. Items to decide
 
-1. **v5 vs v6:** finish v5 routing on the TO-247 layout and do the cards as v6, or stop v5 now? The card zones
-   overlap all of v5's power-stage routing.
-2. **Wall position:** measure the heatsink face against the board edge on the built unit (the PE creepage in §5).
+1. ~~v5 vs v6~~ **Decided 2026-11-22: abandon the TO-247 layout (v5 most likely would not route); the next
+   baseboard carries the power cards.**
+2. ~~Wall position~~ **Measured by the user: about 2 mm from the board edge to the heatsink face.** See §7.
 3. **U6 supply** (DAB secondary shunt, R64): from the card's VSDM pin as today (J4.25), or a local regulator from
    15V_ISO? U6 side 1 sits at DAB_GROUND / ISOPGND potential.
 4. **Wire routing:** each card's SW wire (and the DAB MID wire) to its choke or transformer. Today these came off
    AFE_OUT1 / J5 / INU_OUT2 / J7 / the Fastons at fixed board positions.
+
+## 7. Joint geometry with a 2 mm edge-to-wall gap (2026-11-22)
+
+- Card side A is 2.55 mm from the heatsink face (TIM 0.25 + TOLT 2.3), side B 4.15 mm. An in-plane soldered tab
+  (card centre line at 3.35 mm, slot ±1 mm, plated ring ±1 mm) would reach 1.35–5.35 mm from the wall. The board
+  edge is at 2 mm, so **in-plane tabs do not fit.**
+- **New joint:** right-angle power contacts and a right-angle 2×5 header, soldered on side B at the bottom of the
+  card. They bend down into the baseboard about 6–9 mm from the wall, i.e. 4–7 mm inside the board edge.
+  - Creepage from DC copper to the PE wall: along the board to its edge (≥ 3 mm) plus the 2 mm gap. That clears
+    2.5 mm basic.
+- **Parts search:** survey/joint_parts.md. The candidates are right-angle high-current pins or headers, a
+  right-angle board-to-board power connector, or a bent copper bus tab. Need ≥ 25 A RMS / 50 A peak per net.
+- **Alternative if no part fits:** an aluminium spacer block (PE side, under the TIM) about 3 mm thick between the
+  TOLTs and the wall. That moves the card 3 mm away, so the in-plane tabs fit again. It costs a part per card and
+  a little thermal resistance, and shrinks the back-side height from 19 mm to 16 mm.
