@@ -118,6 +118,21 @@ C3M0065090D, 65 mΩ at 25 °C).
        4–5 mm from the heatsink, leaving about 18–20 mm of component height on the back side.
      - Side view, tape vertical: the reference points could not be read reliably. The free height still needs a
        number.
+     - Height from the baseboard to the lid: **70 mm** (user 2026-11-22).
+       - The lid is at PE. Keep the top edge of the card at ≤ 64–65 mm, or the power copper ≥ 5 mm below the
+         lid.
+       - The card's bottom edge sits on or in its baseboard connector, a few mm up.
+       - So the **card is about 55–60 mm tall**.
+     - Width from the baseboard (ac_psu.kicad_pcb, 2026-11-22):
+       - The TO-247s sit at a 17 mm pitch in both rows.
+         - Primary row (y 79.8): Q2 28.75, Q4 45.75, Q3 62.75, Q1 79.75, Q9 97.2, Q10 114.15.
+         - ISO row (y −68.1): Q7 17.8, Q5 34.8, Q6 51.8, Q8 68.8, Q11 86.8, Q12 103.8.
+       - One half bridge has 2 slots, 34 mm of heatsink, so the **card is ≤ about 33 mm wide**.
+       - **Card size about 33 × 55–60 mm**, close to the GaN card v3 (32.9 × 48.3 mm).
+     - Leg pairs from the pad nets:
+       - Adjacent today: Q3/Q4 (AFE), Q9/Q10 (DAB primary), Q5/Q6 (inverter), Q11/Q12 (DAB secondary).
+       - Interleaved today: **AFE Q1/Q2** (x 79.75 / 28.75) and **inverter Q7/Q8** (x 17.8 / 68.8). Half-bridge
+         cards need the rows reordered so that each leg is adjacent (phase 4 baseboard impact).
      - Heatsink potential: **PE** (user 2026-11-22). Consequences:
        - The TIM under each TOLT tab is the insulation from DC+ or the switch node to PE: at least basic
          insulation at the 450 V bus.
