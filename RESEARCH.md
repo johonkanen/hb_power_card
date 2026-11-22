@@ -238,3 +238,13 @@ Consequences for phase 3:
 - Phase 3 – card concept (device chosen: IMLT65R040M2H TOLT, section 5a): mechanics drawing, connector, gate drive, capacitors, sense; two or three variants with
   a recommendation.
 - Phase 4 – baseboard impact on the AC PSU (v5 vs a v6), then the decision. Started 2026-11-22: BASEBOARD.md.
+  **Closed 2026-11-22.** Decisions (user): IMLT65R020M2H TOLT on all six cards; 33 × 58 mm vertical cards at a
+  34 mm pitch, clamped to the PE heatsink through one insulating sheet; Si8271 narrow-body drivers (functional
+  isolation, CTRL isolated on the baseboard); DC+ / DC− on M3 screw terminals with a twisted pair and CTRL on a keyed
+  2×5 ribbon (no board-to-board joint); SW on a wire (DAB to the transformer, AFE / inverter to baseboard landing
+  terminals at the choke leads); overcurrent through a short sinc filter in the FPGA; v5 TO-247 layout abandoned,
+  the next baseboard (v6) carries the cards.
+- Phase 5 – card BOM and stock check, then the card schematic and layout in KiCad (one PCB, AFE / inverter / DAB
+  population variants).
+- Phase 6 – prototype cards tested alone on a heatsink (double-pulse, thermal, DC wire ringing).
+- Phase 7 – baseboard v6 in ~/dev/ac_psu_kicad (only with the user's go-ahead).

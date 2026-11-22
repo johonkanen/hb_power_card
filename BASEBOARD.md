@@ -14,8 +14,15 @@ What the power cards (CONCEPT.md §9–14) change on the AC PSU baseboard. Sourc
   secondary shunt R64 with U6, the GND–PGND / ISOGND–ISOPGND ties R96 / R97, and the 5 V / 15 V domain supplies.
 - **Per card it gets:** two screw terminals (DC+, DC−) for a twisted wire pair and one keyed 2×5 box header for a
   CTRL ribbon, see §7d. No board-to-board joint.
-- **The power wiring leaves the baseboard.** No switch-node nets remain on it, so no switch-node islands. Those
-  islands included Q5_S / Q7_S near the routing passage.
+- **Switch-node wiring (user 2026-11-22):** each card's SW leaves on a wire.
+  - DAB: SW and MID go straight to the transformer; no DAB switch node on the baseboard.
+  - AFE and inverter: the chokes are large toroids on their own heatsink, with 2 mm wire leads soldered to the
+    baseboard. The two AFE cards and the two inverter cards each wire their SW to a landing terminal on the
+    baseboard (2 AFE wires, 2 inverter wires). The inverter has **one** inductor for the full bridge, so one
+    inverter leg lands next to the choke lead and the other goes to the output side directly.
+  - So **four small SW islands stay** on the baseboard: a terminal plus the choke-lead or output pads, the same
+    roles as today's J5, AFE_OUT1, INU_OUT2 and J7. They no longer reach the heatsink strips, so the Q5_S / Q7_S
+    copper near the routing passage goes away.
 - **v6, not v5.** This departs from the Proteus netlist, so the parity checks need a deviation list (as for the
   v4 fixes).
 
@@ -25,7 +32,8 @@ What the power cards (CONCEPT.md §9–14) change on the AC PSU baseboard. Sourc
 |---|---|---|
 | Switches | Q1–Q12 (C3M0065090D, TO-247-3) | on the cards (IMLT65R020M2H) |
 | Gate-card headers | J1, J2, J3, J4, J6, J8 (2×24 1.27 mm, pins 15–48) | replaced by card joints; the 26 gate / source nets per header disappear |
-| Switch-node terminals | AFE_OUT1 (G3_SOURCE_HI), INU_OUT2 (Q5_S), J5 (AFE leg 1 via R48), J7 (inverter leg B via R91), Faston DAB_PRI_1 / DAB_SEC_1 | the SW terminal sits on each card |
+| DAB switch-node Fastons | DAB_PRI_1 / DAB_SEC_1 | the DAB leads go from the card straight to the transformer |
+| ~~AFE / inverter SW terminals~~ | **Stay** (user 2026-11-22): J5 (AFE leg 1, REDCUBE M4), AFE_OUT1 (AFE leg 2, Ø4 terminal), INU_OUT2 (inverter leg A, REDCUBE M4), J7 (inverter leg B, REDCUBE M4) | wire landing points for the card SW wires, next to the choke leads / output. J5 and J7 lose R48 / R91 (the shunts move onto the cards), so their nets become the card SW directly. Positions are free on v6 |
 | DAB midpoint | C1, C35, C45, C46 (primary), C47–C50 (secondary), Faston DAB_PRI_2 / DAB_SEC_2 | split caps + MID terminal on the DAB cards (14 × 2220 per card) |
 | Switch-node current sense | R48 + U5 + D8 + R59 (AFE leg 1); R91 + U4 + D9 + R94 + C55 + C78 (inverter leg B); plus their input filters | the shunt sits in the SW path, which is now on the card; same parts move to the AFE / inverter cards |
 
@@ -111,7 +119,8 @@ physical order should interleave GND between the fast signals (PWM, MCLK / MDAT)
    - **User 2026-11-22: the transformer is wound with enough leakage that no external inductor is needed.** No
      primary-side sensor is planned; the DAB primary card keeps the shunt + ADuM7701 footprint unfitted, as an
      option.
-   - Wire routing for the AFE and inverter cards (to the boost chokes / output filter) is still open.
+   - **AFE and inverter (user 2026-11-22):** card SW wire to a baseboard landing terminal, where the choke's 2 mm
+     leads are soldered. One inductor for the whole inverter. See §1.
 
 ## 7. Joint geometry with a 2 mm edge-to-wall gap (2026-11-22)
 
