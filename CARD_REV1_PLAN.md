@@ -1,0 +1,125 @@
+# Half-bridge power card rev 1: draft plan (for the Opus 5.5 worker)
+
+Written 2026-11-22 by Claude Fable 5.2, who takes the design decisions for this draft. This is RESEARCH.md
+phase 5. The matching baseboard plan is `~/dev/ac_psu_kicad-v6/V6_PLAN.md`. Do the card first: it fixes the
+interface the baseboard needs.
+
+## 1. Goal
+
+A first draft of the card in KiCad 10.0.7: schematic, footprints, placed and routed board, ERC and DRC clean, a
+BOM with stock, and renders the user can review. One PCB, three populations (AFE / inverter with current sense,
+AFE / inverter plain, DAB). It is a draft: nothing is ordered and nothing is pushed.
+
+## 2. Read first
+
+1. `RESEARCH.md` §6 (the closed phase 4 decisions).
+2. `CONCEPT.md` §2–5, §11–15, §17–18. Later sections supersede earlier ones; §6, §9 (joint part), §10
+   (UCC21750) and §16 are superseded.
+3. `BASEBOARD.md` §3, §4, §7d.
+4. `sketch/gen.py`: the geometry constants are the source for the card outline, package centres and clamp screws.
+5. `~/dev/ac_psu_gate_drive` (kicad/, lib/, tools/sheets/): today's gate card with the Si8271, IXDD609 and EE10
+   supply. Reuse its circuit, symbols and footprints.
+6. `~/dev/ac_psu_kicad-v6`: `tools/sheets/_common.py` (schematic builder), `tools/p2k` (KiCad AppImage wrapper:
+   `tools/p2k/bin/kipy`), `tools/drc.py`, `tools/erc.sh`, and sheet 8 for the ADuM7701 circuits of U4 / U5.
+7. `reference/datasheets/infineon-imlt65r020m2h-datasheet-en.pdf` for the TOLT footprint and pinout.
+
+## 3. Working rules
+
+- Work in this worktree (`~/dev/hb_power_card-rev1`, branch `card-rev1`). Commit each step. Do not push, do not
+  order, do not change `main`.
+- The KiCad files are generated: schematic by `tools/sheets/*.py`, footprints by a generator script, board by
+  placement and copper scripts with fixed seeds, as in ac_psu_kicad. Add a `tools/check_all.sh` (generators up to
+  date, ERC, DRC with schematic parity, clearance check of §6).
+- Keep a `STATUS.md` in the style of ac_psu_kicad: newest entry on top, what was done, what was checked, what is
+  open.
+- A choice this plan does not cover: take the option that keeps the draft moving, and record it in STATUS.md under
+  "Decisions taken by the worker" with the reason. Things you could not verify go under "To verify".
+- Stop and ask only if a decision in §4–§5 turns out to be impossible, or the card cannot keep 33 × 58 mm.
+- Look at a render of every layer after each placement or routing step.
+
+## 4. Decisions: circuit
+
+| Item | Decision |
+|---|---|
+| Switch | 2 × IMLT65R020M2H (TOLT, top-side cooled), both on side A, stacked: HS above LS |
+| Driver | 2 × SI8271DB-IS (as on the gate cards), split outputs, R_G,on / R_G,off 0805 pairs, gate-source 10 k and an 0603 clamp footprint at each gate. Check the UVLO of the DB variant against the +18 / −3 V rail (21 V across VDD–GND of the driver) |
+| Gate rails | +18 V / −3 V: rectified secondary about 21 V, split by an 18 V zener (MMSZ5248B class). Add an unfitted TL431 footprint on the positive rail of each supply |
+| Gate supply | PWM_TRANS → buffer → EE10 transformer with two secondaries (HS, LS), the circuit of the gate card. Reuse the EE10 footprint; turns are a winding note in the BOM (about 8 % more secondary turns) |
+| Buffer | **IXDN609SIATR (SOIC-8)** in place of the IXDD609D2 (no stock at JLC). If the gate card uses the IXDD's enable pin for anything but a tie to the supply, record it and keep the function with a resistor |
+| Decoupling | 6 × 630 V X7R 1210, 100 nF, DC+ to DC−, on side B behind the stack, via arrays into both planes |
+| Cap bank | 8 × 2220 footprints: 4 from DC+ to MID, 4 from MID to DC−. Part C5750X6S2W225K250KA |
+| MID balance | 2 × 1 MΩ 1206 footprints, DC+–MID and MID–DC− |
+| RC damper | 1 × 2512 (0.3 Ω) in series with 2 × 1812 630 V footprints, DC+ to DC−, unfitted |
+| Current sense | 4-terminal shunt (the footprint and part of R48 on the baseboard, 2 mΩ) in series between the switch-node copper and the SW terminal, ADuM7701-8BRIZ with the input filter and LDO of today's U5 circuit. Side 1 is fed from the HS gate-supply secondary. Side 2 (MDAT, MCLK) is in the DC− domain |
+| Terminals | 4 × M3 screw terminal on side B: DC+, DC−, SW, MID. First choice Würth REDCUBE THR M3 **74650173**; read its datasheet for the footprint, height and current. If it does not fit, pick another M3 REDCUBE and record it. Same part for all four |
+| CTRL header | keyed, shrouded 2×5 at 1.27 mm, vertical, SMD or THT, on side B at the bottom edge. Pick an in-stock part and record it |
+| Not on the card | DESAT, NTC, Y caps, any CTRL isolation barrier (it is on the baseboard) |
+
+### CTRL header pinout (fixed; the baseboard uses the same, the ribbon is 1:1)
+
+| Pin | Net | Pin | Net |
+|---|---|---|---|
+| 1 | PWM_HI | 2 | GND |
+| 3 | PWM_LO | 4 | GND |
+| 5 | PWM_TRANS | 6 | 15V |
+| 7 | 5V | 8 | MCLK |
+| 9 | GND | 10 | MDAT |
+
+- GND is the card's DC− domain reference; on the card it joins DC− at one point near the LS driver.
+- The OC and spare pins of BASEBOARD.md §4 are dropped: overcurrent is in the FPGA, and the three grounds separate
+  the PWM, transformer drive and sigma-delta lines on the ribbon.
+- Series 33 Ω on MDAT at the card; 100 nF + 10 µF on 15V and 5V at the header.
+
+### Populations
+
+| Variant | Cards | Fitted | Not fitted |
+|---|---|---|---|
+| Sense | AFE leg 1, inverter leg B | shunt, ADuM7701 and its supply, 8 × 2220 as series pairs with both 1 MΩ | MID terminal, damper |
+| Plain | AFE leg 2, inverter leg A | as Sense, but a soldered copper link across the shunt pads and no ADuM7701 parts | MID terminal, damper |
+| DAB | DAB primary, DAB secondary | 6 × 2220 (3 per half), MID terminal, copper link across the shunt pads | ADuM7701 parts, 1 MΩ pair, 4th cap per half, damper |
+
+The schematic carries the variants as KiCad design variants or as a `variant` field per part; the BOM script writes
+one BOM per variant.
+
+## 5. Decisions: board
+
+| Item | Decision |
+|---|---|
+| Outline | 33.0 × 58.0 mm, 1.6 mm. Origin at the bottom-left corner seen from side B. The card bottom edge is 4.0 mm above the baseboard |
+| Packages | LS centre 23.2 mm and HS centre 40.2 mm above the card bottom edge, on the card centre line, lead rows horizontal |
+| Clamp | 4 × M2.5 clearance holes (2.7 mm, unplated) at ±12.5 mm from the centre line, at the two press-bar heights of `sketch/gen.py`. Keep 2.5 mm from every copper feature to a 5.5 mm circle around each hole (screw head and spacer, PE). Press-bar strips on side B behind both package centres: 6 mm wide, no parts, no vias under the bar feet |
+| Stackup | 4 layers, JLC04161H-7628, **2 oz outer, 1 oz inner**. Check on JLC's capability page that this stack is offered with 2 oz outer copper; if not, record what is and use it |
+| Layers | F.Cu = side A: TOLT pads and DC+ / SW / DC− pours. In1: DC− plane. In2: DC+ plane under the caps, SW under the HS driver area. B.Cu = side B: every other part |
+| Side A | only the two TOLTs. The insulating pad covers the whole face |
+| Side B height | ≤ 18 mm |
+| Side B bands | top: EE10, buffer, HS driver and supply, 1210 MLCCs. Between the press bars: SW terminal, shunt, cap bank. Bottom: DC+ and DC− terminals side by side (centres about 13 mm above the card bottom), MID terminal, CTRL header, LS driver and supply. If the ADuM7701 does not fit beside the shunt, it goes in the top band |
+| Rules | track / space 0.2 / 0.2 mm, via 0.6 / 0.3 mm, vias in the power pours 0.8 / 0.4 mm |
+
+## 6. Clearances (check by script)
+
+| Between | Outer layers | Inner layers |
+|---|---|---|
+| DC+, SW (with the HS driver side, HS supply secondary, ADuM side 1), DC− (with CTRL) | 2.5 mm | 1.0 mm |
+| Any copper and the clamp holes (PE) | 2.5 mm to the 5.5 mm circle | same |
+| Any power copper and the card edge | 1.0 mm | 1.0 mm |
+
+The Si8271 narrow body and the transformer are functional isolation only; under them the gap is the package gap.
+
+## 7. Steps
+
+1. Tooling: copy or reference the schematic builder and checks, generate symbols and footprints (TOLT from the
+   datasheet drawing; check a render against the drawing).
+2. Schematic, three sheets (power stage and caps, gate drive and supply, current sense and header). ERC clean.
+3. BOM with JLC / DigiKey stock per part, per variant.
+4. Placement by script. Render both sides; check heights and the clamp, bar and clearance rules.
+5. Copper: pours and planes by script, gate loops and signals by script or with KRT
+   (`~/dev/efinix_soc_board/AGENTIC_PCB_ROUTING.md`). Gate loops short and not crossing the power loop; Kelvin
+   source returns as pairs with the gate tracks.
+6. DRC 0 errors, 0 unconnected, parity 0. Commutation-loop inductance estimate from the final geometry.
+7. STATUS.md with the review list for the user: renders, the "To verify" items, what the prototype must measure.
+
+## 8. Interface summary for the baseboard
+
+- Per card: one 2×5 1.27 mm header with the pinout of §4, two M3 terminals (DC+, DC−).
+- SW (and MID on the DAB cards) leave the card on wires.
+- If any of this changes while the card is drawn, change it here first, then in V6_PLAN.md.
