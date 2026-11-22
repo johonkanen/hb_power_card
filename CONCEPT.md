@@ -381,3 +381,74 @@ Consequences:
      (functional use is then fine, just bigger).
   - Proposal: option 1, with the footprint decision for option 2 left open until the inverter fault-current
     timing is checked.
+
+## 12. Overcurrent route and current sensing (2026-11-22)
+
+User: go with the comparator route. The PSU runs on an FPGA, so the reaction is tens of ns even through the
+control card's logic.
+
+**Correction to §11.** Only the DAB secondary shunt R64 sits in a DC− path (DAB_GROUND → ISOPGND). The other two
+are in switch-node paths:
+- **R91** (inverter) is in series between Q7_S and the output terminal J7, read by U4.
+- **R48** (AFE) is in series in G1_SOURCE_HI, read by U5.
+- Their ADuM7701s float at the switch node. Their side-1 supply comes from the HS gate supply of the gate card,
+  through header pin 39: J2.39 SDM_RAW_VOLTAGE → U5, J8.39 ISO_AFE_SDM_RAW_VOLTAGE → U4.
+- U6 (R64, DAB) is fed from J4.25.
+- With the switch node now on the card, the SW wire would bypass R91 and R48. **So these shunts move onto the
+  card.**
+
+### Card current sense (footprint on every card, fitted where needed)
+
+- **Parts and placement:** the same parts as today (FKK5R0020FE-class 4-terminal shunt + ADuM7701-8BRIZ), in
+  series between the switch-node copper and the SW terminal, on side B next to the terminal.
+  - Side 1 (VDD1, GND1 at the switch node) is fed from the HS gate-supply secondary through an LDO, exactly as the
+    gate cards feed it today through pin 39. The HS supply is already referenced to the switch node.
+  - Side 2 (MDAT, MCLK) is in the DC− domain and goes out on the CTRL header to the existing baseboard isolators.
+- **Which cards fit it:**
+  - AFE leg 1 (today R48 / U5) and inverter leg B (today R91 / U4).
+  - Optionally the other AFE / inverter leg.
+  - DAB cards: no. R64 / U6 stay on the baseboard in the DC− path. U6 can be fed from 15V_ISO on the baseboard,
+    or from an LS-supply pin on the card.
+- **Shunt power:** the 2 mΩ shunt at 25 A RMS dissipates 1.25 W, and at 50 A peak 5 W during the pulse. It needs
+  a 3 W-class part and copper area, or 1 mΩ. Check the ADuM7701's ±320 mV full scale against 50 A peak plus
+  margin: 2 mΩ × 80 A = 160 mV, OK.
+
+### Overcurrent ("comparator route")
+
+- **Recommended: the comparator lives in the FPGA.**
+  - A short sinc filter (e.g. sinc2 / sinc3, OSR 8–16) on the existing ADuM7701 bit stream, in parallel with the
+    precise control filter, compared against the trip level.
+  - Detection latency is about 0.5–1.5 µs at about 20 MHz modulator clock. The FPGA then blanks the PWMs within
+    tens of ns, plus about 2 × 15–40 ns of isolators and about 60 ns of the Si8271.
+  - This is enough because every leg has an inductor in series with its switch node: the AFE boost choke, the
+    inverter output choke, the DAB transformer leakage. A short anywhere downstream rises at V/L, which is
+    A-per-µs, not A-per-ns.
+- **Option, if an analog comparator is wanted:** an isolated comparator (TI AMC23C1x class; part and propagation
+  delay to verify) across the same shunt. Its open-drain output is in the DC− domain, on a spare CTRL pin to the
+  FPGA.
+- **What no series shunt can see:** a shoot-through inside one card. It is fed by the card's own MLCCs and never
+  reaches the switch-node shunt or the DC− path in time. That case is prevented by the FPGA dead time and the
+  Si8271's own non-overlap, as today. A device failure is not protectable by any of these.
+
+### CTRL header (DC− domain) grows to 2×5 at 1.27 mm
+
+PWM_HI, PWM_LO, PWM_TRANS, 15 V, 5 V, GND, MDAT, MCLK, OC (option), spare / VSDM. Width about 6 mm: the joint
+stays at about 27 mm of the 33 mm.
+
+## 13. Gate supply (+18 / −3 V)
+
+- **Today** (ac_psu_gate_drive, gate_drive_power_asym_fb_v3_ee10): PWM_TRANS → IXDD609 → EE10 transformer, one
+  secondary per switch.
+  - The rectified secondary is split by a 16 V zener (D6 / D7 MMSZ5246BS) into +14.5…16 V / −3…−4.5 V.
+  - The baseboard "15V" input is 15–17 V.
+- **For +18 / −3:**
+  - The secondary DC must reach about 21–21.5 V at full gate load. That is about 8 % more secondary turns than
+    today's 19–20 V.
+  - Zener 18 V (MMSZ5248B class) for the positive rail; the negative is what remains, about −3…−3.5 V.
+  - Check the zener-split regulation across the 15–17 V input. If −V drifts past −5 V at 17 V in, or the +V falls
+    below about 17 V at 15 V in, add a TL431 / LDO on the positive rail (the KIT_1EDB_AUX_SiC pattern).
+- **Gate power:** Q_G of the 020 is about 2 × the 040's 28 nC, estimated about 55–60 nC (verify).
+  - At 66 kHz: 60 nC × 21 V × 66 kHz ≈ 83 mW per switch, plus Si8271 quiescent. Trivial for an EE10.
+  - The inverter at 20 kHz needs less.
+- **Insulation:** functional only (switch node ↔ DC−, 450 V plus dv/dt). Keep inter-winding capacitance low
+  (≤ 5–10 pF): it carries the switch-node dv/dt current into the DC− domain.
