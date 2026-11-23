@@ -4874,7 +4874,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "hb_card:BoxHeader_2x05_P1.27mm_Vertical_SMD"
+		(property "Footprint" "hb_card:Samtec_SHF-105-01-L-D-SM"
 			(at 88.9 210.82 0)
 			(effects
 				(font
@@ -4910,7 +4910,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "see lib/parts.csv note"
+		(property "MPN" "Samtec SHF-105-01-L-D-SM"
 			(at 88.9 210.82 0)
 			(effects
 				(font

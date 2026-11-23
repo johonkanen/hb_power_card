@@ -5,7 +5,7 @@ terminals, the clamp holes and the GND / DC- tie."""
 from _common import *  # noqa: F401,F403
 
 sh = sheet("01_power_stage.kicad_sch")
-REFS = ["Q1", "Q2", *[f"C{i}" for i in range(1, 17)], "R1", "R2", "R3", "R4", "R5", "J1", "J2", "J3", "J4",
+REFS = ["Q1", "Q2", *[f"C{i}" for i in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13)], "R1", "R2", "R4", "R5", "J1", "J2", "J3", "J4",
         "H1", "H2", "H3", "H4"]
 
 title(sh, "Half bridge: HS Q1 above LS Q2 on side A (drain row up)", g(20), g(20))
@@ -27,7 +27,7 @@ sh.text("Plain and DAB variants: a copper link is soldered across the pads inste
         "Force 3 (switch-node copper) - 4 (SW terminal). Sense 1 = SH_FET (ADuM7701 GND1, VIN-),\n"
         "2 = SH_TERM (VIN+): positive reading = current into the card at the SW terminal.", g(110), g(64))
 
-title(sh, "Terminals (M3 REDCUBE, side B) and clamp holes", g(200), g(20))
+title(sh, "Terminals (M3 REDCUBE press-fit, side B) and clamp holes", g(200), g(20))
 for i, (ref, net) in enumerate((("J1", "DC+"), ("J2", "DC-"), ("J3", "SW_T"), ("J4", "MID"))):
     x = g(206 + 16 * i)
     u = sh.place("TERM", ref, x, g(36), 180, value=parts.value(ref), fields=fields_of(ref),
@@ -43,17 +43,13 @@ sh.text("J4 MID: DAB variant only. H1-H4: 2.7 mm unplated, the screws and spacer
 title(sh, "Commutation-loop decoupling, 6 x 100 nF 630 V 1210 behind the stack", g(20), g(104))
 row(sh, g(30), g(120), [(f"C{i}", "DC+", "DC-") for i in range(1, 7)])
 
-title(sh, "Capacitor bank 8 x 2220, split at MID", g(20), g(140))
-row(sh, g(30), g(156), [(f"C{i}", "DC+", "MID") for i in range(7, 11)])
-row(sh, g(30), g(180), [(f"C{i}", "MID", "DC-") for i in range(11, 15)])
+title(sh, "Capacitor bank 6 x 2220, split at MID", g(20), g(140))
+row(sh, g(30), g(156), [(f"C{i}", "DC+", "MID") for i in range(7, 10)])
+row(sh, g(30), g(180), [(f"C{i}", "MID", "DC-") for i in range(11, 14)])
 row(sh, g(100), g(156), [("R1", "DC+", "MID")])
 row(sh, g(100), g(180), [("R2", "MID", "DC-")])
-sh.text("DAB: 3 + 3 fitted (C10, C14 open), the transformer split capacitors. Sense / Plain: 4 + 4 as series pairs\n"
-        "across the bus. R1 / R2 1 MOhm: MID balance, not fitted on DAB cards.", g(20), g(198))
-
-title(sh, "RC damper footprint (not fitted)", g(140), g(140))
-row(sh, g(150), g(156), [("R3", "DC+", "DAMP")])
-row(sh, g(150), g(180), [("C15", "DAMP", "DC-"), ("C16", "DAMP", "DC-")])
+sh.text("3 + 3 (user 2026-11-23; the plan had 4 + 4 and an RC damper footprint). DAB: the transformer split capacitors;\n"
+        "Sense / Plain: series pairs across the bus. R1 / R2 1 MOhm: MID balance, not fitted on DAB cards.", g(20), g(198))
 
 title(sh, "GND joins DC- at one point", g(200), g(140))
 two(sh, "R5", g(214), g(156), "GND", "DC-", horizontal=True)

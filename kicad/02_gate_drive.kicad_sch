@@ -1746,7 +1746,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "hb_card:T_EE10"
+		(symbol "hb_card:T_EP7"
 			(pin_names
 				(offset 1.016)
 			)
@@ -1762,7 +1762,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "T_EE10"
+			(property "Value" "T_EP7"
 				(at -5.08 -8.89 0)
 				(effects
 					(font
@@ -1789,7 +1789,7 @@
 					)
 				)
 			)
-			(property "Description" "Gate-supply transformer EE10 vertical 4+4: primary 1-2, HS secondary 8 (start) - 7 (tap) - 6 (end = Kelvin source), LS secondary 5 - 4 - 3"
+			(property "Description" "Gate-supply transformer on an EP7 SMD bobbin (8 terminals): primary 1-2, HS secondary 8 (start) - 7 (tap) - 6 (end = Kelvin source), LS secondary 5 - 4 - 3"
 				(at 0 0 0)
 				(hide yes)
 				(effects
@@ -1798,7 +1798,7 @@
 					)
 				)
 			)
-			(symbol "T_EE10_0_1"
+			(symbol "T_EP7_0_1"
 				(rectangle
 					(start -5.08 10.16)
 					(end 5.08 -7.62)
@@ -1811,7 +1811,7 @@
 					)
 				)
 			)
-			(symbol "T_EE10_1_1"
+			(symbol "T_EP7_1_1"
 				(pin passive line
 					(at -7.62 7.62 0)
 					(length 2.54)
@@ -4656,518 +4656,7 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "hb_card:TL431")
-		(at 337.82 50.8 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "b18f706c-eba7-5b7c-8281-cbc383f3306a")
-		(property "Reference" "U3"
-			(at 332.74 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "n.f. TL431"
-			(at 332.74 54.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 337.82 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 337.82 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Shunt regulator SOT-23 (TI DBZ pinout: 1 K, 2 REF, 3 A)"
-			(at 337.82 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "-"
-			(at 337.82 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "TL431 SOT-23 (1 K, 2 REF, 3 A)"
-			(at 337.82 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "HS +rail regulator option"
-			(at 337.82 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "b51881cc-2b1f-5cb3-9d7e-c97bf15e9350")
-		)
-		(pin "1"
-			(uuid "9d60cea4-c27d-5208-833c-300003c43380")
-		)
-		(pin "3"
-			(uuid "e31eec64-794e-536f-9815-f1f1d2777d0f")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/e314f5b9-c5ff-43a1-a0bf-40885b5bc310"
-					(reference "U3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 330.2 48.26) (xy 326.39 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "895d6581-6314-5bb9-93a7-501232b07ecc")
-	)
-	(global_label "HS_REF"
-		(shape passive)
-		(at 326.39 48.26 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "83da95e2-c88e-52ea-b492-62d61af6fb42")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 326.39 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 345.44 48.26) (xy 349.25 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5f9be560-5a15-57a4-8889-66aa69a0e64a")
-	)
-	(global_label "HS_VP"
-		(shape passive)
-		(at 349.25 48.26 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b3069c98-1b6f-5c44-83db-922b86527ad4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 349.25 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 345.44 50.8) (xy 349.25 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c81caceb-f31b-5628-b1d0-52293059ea11")
-	)
-	(global_label "HS_KS"
-		(shape passive)
-		(at 349.25 50.8 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "72a348bf-c2ea-54d3-94ff-6b54ade9f583")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 349.25 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hb_card:R")
-		(at 358.14 38.1 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "998baa92-ec49-56a7-9c4b-e42e70935c19")
-		(property "Reference" "R15"
-			(at 362.33 36.83 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "n.f. 62k"
-			(at 365.08 39.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 356.362 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 358.14 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 358.14 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "-"
-			(at 358.14 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" ""
-			(at 358.14 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "U3 divider"
-			(at 358.14 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1a6f8732-e275-55f7-8937-816d83518569")
-		)
-		(pin "2"
-			(uuid "49ea5a69-80dc-51de-9e21-94631b2682a8")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/e314f5b9-c5ff-43a1-a0bf-40885b5bc310"
-					(reference "R15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 358.14 34.29) (xy 358.14 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d0f48b27-501a-5f14-b7ad-32f21866325c")
-	)
-	(global_label "HS_VP"
-		(shape passive)
-		(at 358.14 31.75 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c594ab58-8c83-5e43-9364-d026f2340933")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 358.14 31.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 358.14 41.91) (xy 358.14 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6dc27dfa-db10-5505-912e-fa25c1933c03")
-	)
-	(global_label "HS_REF"
-		(shape passive)
-		(at 358.14 44.45 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "bbbe9a5f-47d5-5fd0-841a-27ef33d63575")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 358.14 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hb_card:R")
-		(at 358.14 68.58 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "d64a9396-e906-571a-b407-4af304e62027")
-		(property "Reference" "R16"
-			(at 362.33 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "n.f. 10k"
-			(at 365.08 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 356.362 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 358.14 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 358.14 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "-"
-			(at 358.14 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" ""
-			(at 358.14 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "U3 divider"
-			(at 358.14 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "22a5afac-1dc1-594e-82ac-325b0e28c266")
-		)
-		(pin "2"
-			(uuid "3922b5eb-8dfd-5acc-98a6-e1f82e12ecd6")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/e314f5b9-c5ff-43a1-a0bf-40885b5bc310"
-					(reference "R16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 358.14 64.77) (xy 358.14 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cb0e48c8-817e-53dc-9254-8f7c7f3c6232")
-	)
-	(global_label "HS_REF"
-		(shape passive)
-		(at 358.14 62.23 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a16cb0d9-32c5-551f-adde-3b6d6bb642aa")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 358.14 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 358.14 72.39) (xy 358.14 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d1c8ff2e-3b41-591e-ba00-733f3edcf2b6")
-	)
-	(global_label "HS_KS"
-		(shape passive)
-		(at 358.14 74.93 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f62dc22c-4dd6-5549-96f3-fc39c3874be6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 358.14 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(text "U3 + R15 / R16: footprint only (18.0 V shunt regulator on the + rail)."
+	(text "No TL431 footprint on the HS rail: no room in the HS area of the card (STATUS.md).\nIf the LS option U4 proves necessary, the HS rail needs it too (next revision)."
 		(exclude_from_sim no)
 		(at 312.42 88.9 0)
 		(effects
@@ -5176,7 +4665,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "077a05ff-6960-5775-942b-89f54a399e8b")
+		(uuid "895d6581-6314-5bb9-93a7-501232b07ecc")
 	)
 	(text "LS driver and rails (+18 V LS_VP, Kelvin source LS_KS, -3 V LS_VN)"
 		(exclude_from_sim no)
@@ -5187,7 +4676,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4049e463-f946-5e91-add7-a7486998f170")
+		(uuid "83da95e2-c88e-52ea-b492-62d61af6fb42")
 	)
 	(symbol
 		(lib_id "hb_card:SI8271")
@@ -5311,7 +4800,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "400fc2cd-52a7-5f02-89c4-5abaa42fd288")
+		(uuid "5f9be560-5a15-57a4-8889-66aa69a0e64a")
 	)
 	(symbol
 		(lib_id "hb_card:5V")
@@ -5387,7 +4876,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "398b5d91-d39c-5338-ad4a-e3fd2b8389cc")
+		(uuid "b3069c98-1b6f-5c44-83db-922b86527ad4")
 	)
 	(global_label "PWM_LO"
 		(shape passive)
@@ -5399,7 +4888,7 @@
 			)
 			(justify right)
 		)
-		(uuid "07278e5a-7977-5cd6-bcdc-eb302bfcd201")
+		(uuid "c81caceb-f31b-5628-b1d0-52293059ea11")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 124.46 0)
 			(effects
@@ -5419,7 +4908,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5ed55b1a-3765-54a7-b350-60567e76801a")
+		(uuid "72a348bf-c2ea-54d3-94ff-6b54ade9f583")
 	)
 	(symbol
 		(lib_id "hb_card:5V")
@@ -5495,7 +4984,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "31174c67-2348-5181-8912-24bd5ffa4055")
+		(uuid "d0f48b27-501a-5f14-b7ad-32f21866325c")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -5571,7 +5060,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "168b847f-9284-5eec-a15f-ca9c14e0e6d1")
+		(uuid "c594ab58-8c83-5e43-9364-d026f2340933")
 	)
 	(global_label "LS_VP"
 		(shape passive)
@@ -5583,7 +5072,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3009fad0-e17f-546c-9ceb-f6d27a8e88f1")
+		(uuid "6dc27dfa-db10-5505-912e-fa25c1933c03")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 121.92 0)
 			(effects
@@ -5603,7 +5092,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "33864870-ea41-5d83-b975-366b61518bb2")
+		(uuid "bbbe9a5f-47d5-5fd0-841a-27ef33d63575")
 	)
 	(global_label "LS_ON"
 		(shape passive)
@@ -5615,7 +5104,7 @@
 			)
 			(justify left)
 		)
-		(uuid "89c0a84f-51f9-50ec-9382-22fe74795ddf")
+		(uuid "cb0e48c8-817e-53dc-9254-8f7c7f3c6232")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 124.46 0)
 			(effects
@@ -5635,7 +5124,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8aedbac0-262f-52cb-95f9-7eb61f15f131")
+		(uuid "a16cb0d9-32c5-551f-adde-3b6d6bb642aa")
 	)
 	(global_label "LS_OFF"
 		(shape passive)
@@ -5647,7 +5136,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b977603a-caf1-5479-a7bb-73f360c5c6a8")
+		(uuid "d1c8ff2e-3b41-591e-ba00-733f3edcf2b6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 127 0)
 			(effects
@@ -5667,7 +5156,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3bfa088c-6fe4-543f-bff6-2956574270b2")
+		(uuid "f62dc22c-4dd6-5549-96f3-fc39c3874be6")
 	)
 	(global_label "LS_VN"
 		(shape passive)
@@ -5679,7 +5168,7 @@
 			)
 			(justify left)
 		)
-		(uuid "0e8740da-e171-5476-a725-05249117b46b")
+		(uuid "077a05ff-6960-5775-942b-89f54a399e8b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 129.54 0)
 			(effects
@@ -5793,7 +5282,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6de16451-c528-52d6-928c-cdcaf3316a04")
+		(uuid "4049e463-f946-5e91-add7-a7486998f170")
 	)
 	(global_label "PWM_LO"
 		(shape passive)
@@ -5805,7 +5294,7 @@
 			)
 			(justify left)
 		)
-		(uuid "31d7d326-a6fd-5748-bf1d-e34e86fab1ac")
+		(uuid "400fc2cd-52a7-5f02-89c4-5abaa42fd288")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.48 148.59 0)
 			(effects
@@ -5825,7 +5314,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a09fa746-a24d-59b0-9fb0-6d66bd2338de")
+		(uuid "398b5d91-d39c-5338-ad4a-e3fd2b8389cc")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -5994,7 +5483,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a0e56510-5682-58d9-8262-f5043fb2bfe3")
+		(uuid "07278e5a-7977-5cd6-bcdc-eb302bfcd201")
 	)
 	(symbol
 		(lib_id "hb_card:5V")
@@ -6069,7 +5558,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6760d8dc-521d-5337-b10e-78d493a23c7b")
+		(uuid "5ed55b1a-3765-54a7-b350-60567e76801a")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -6238,7 +5727,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "338d41be-9ca4-5f5b-b708-91b8747b8bfd")
+		(uuid "31174c67-2348-5181-8912-24bd5ffa4055")
 	)
 	(global_label "LS_ON"
 		(shape passive)
@@ -6250,7 +5739,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f209b6d8-5f7a-5e90-b3c5-8767084e7cf9")
+		(uuid "168b847f-9284-5eec-a15f-ca9c14e0e6d1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 125.73 121.92 0)
 			(effects
@@ -6270,7 +5759,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ae0f5f51-04ea-5909-8a32-434a6dbb2bcd")
+		(uuid "3009fad0-e17f-546c-9ceb-f6d27a8e88f1")
 	)
 	(global_label "LS_G"
 		(shape passive)
@@ -6282,7 +5771,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ee70f847-9e6f-5783-b02d-4ded5b2fdbf9")
+		(uuid "33864870-ea41-5d83-b975-366b61518bb2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 138.43 121.92 0)
 			(effects
@@ -6396,7 +5885,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cbb969d7-27ba-5059-b552-b7d71eb82b89")
+		(uuid "89c0a84f-51f9-50ec-9382-22fe74795ddf")
 	)
 	(global_label "LS_OFF"
 		(shape passive)
@@ -6408,7 +5897,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3c42b0c9-7245-5c4a-8baa-684556220efb")
+		(uuid "8aedbac0-262f-52cb-95f9-7eb61f15f131")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 125.73 134.62 0)
 			(effects
@@ -6428,7 +5917,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "06324a40-1b67-5402-9008-55e0c8702899")
+		(uuid "b977603a-caf1-5479-a7bb-73f360c5c6a8")
 	)
 	(global_label "LS_G"
 		(shape passive)
@@ -6440,7 +5929,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ea5d8e73-3144-5ae4-b1a2-262bed79817f")
+		(uuid "3bfa088c-6fe4-543f-bff6-2956574270b2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 138.43 134.62 0)
 			(effects
@@ -6554,7 +6043,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "acb9c13d-1fdf-559c-a662-1d33c3d4e0ca")
+		(uuid "0e8740da-e171-5476-a725-05249117b46b")
 	)
 	(global_label "LS_G"
 		(shape passive)
@@ -6566,7 +6055,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b913e1c7-c4a6-5e5d-8ac5-14b8d9556283")
+		(uuid "6de16451-c528-52d6-928c-cdcaf3316a04")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 165.1 120.65 0)
 			(effects
@@ -6586,7 +6075,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bcd78734-0598-560c-9485-94a8fd0798a4")
+		(uuid "31d7d326-a6fd-5748-bf1d-e34e86fab1ac")
 	)
 	(global_label "LS_KS"
 		(shape passive)
@@ -6598,7 +6087,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e994e5c4-bc7d-51e1-bf52-f7b1d86ad076")
+		(uuid "a09fa746-a24d-59b0-9fb0-6d66bd2338de")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 165.1 133.35 0)
 			(effects
@@ -6712,7 +6201,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3d907eb2-201e-5cab-88a4-c63e4b4777f5")
+		(uuid "a0e56510-5682-58d9-8262-f5043fb2bfe3")
 	)
 	(global_label "LS_G"
 		(shape passive)
@@ -6724,7 +6213,7 @@
 			)
 			(justify left)
 		)
-		(uuid "511729f3-2acf-5986-b997-cee45e8ef67f")
+		(uuid "6760d8dc-521d-5337-b10e-78d493a23c7b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 182.88 120.65 0)
 			(effects
@@ -6744,7 +6233,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "12b82343-48b0-50a7-adbc-c2587f2fc877")
+		(uuid "338d41be-9ca4-5f5b-b708-91b8747b8bfd")
 	)
 	(global_label "LS_KS"
 		(shape passive)
@@ -6756,7 +6245,7 @@
 			)
 			(justify right)
 		)
-		(uuid "fa4722b6-53ae-534b-825b-6cc3d264be32")
+		(uuid "f209b6d8-5f7a-5e90-b3c5-8767084e7cf9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 182.88 133.35 0)
 			(effects
@@ -6870,7 +6359,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf370ef2-db0a-5ea1-92b3-1b86171e03fb")
+		(uuid "ae0f5f51-04ea-5909-8a32-434a6dbb2bcd")
 	)
 	(global_label "LS_TA"
 		(shape passive)
@@ -6882,7 +6371,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e2331ef6-a4b9-5c47-8f5a-af005eeecd3c")
+		(uuid "ee70f847-9e6f-5783-b02d-4ded5b2fdbf9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 209.55 119.38 0)
 			(effects
@@ -6902,7 +6391,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1e090e36-b827-5a43-8ade-06f7dec96220")
+		(uuid "cbb969d7-27ba-5059-b552-b7d71eb82b89")
 	)
 	(global_label "LS_VP"
 		(shape passive)
@@ -6914,7 +6403,7 @@
 			)
 			(justify left)
 		)
-		(uuid "464e7208-f3da-5839-b128-40bb766d3804")
+		(uuid "3c42b0c9-7245-5c4a-8baa-684556220efb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 222.25 119.38 0)
 			(effects
@@ -7028,7 +6517,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8ac3e80a-2c59-5a29-97fd-fa6fcd3819cb")
+		(uuid "06324a40-1b67-5402-9008-55e0c8702899")
 	)
 	(global_label "LS_TB"
 		(shape passive)
@@ -7040,7 +6529,7 @@
 			)
 			(justify right)
 		)
-		(uuid "06b5d383-a0e3-50e2-bf21-ab29a4e6a536")
+		(uuid "ea5d8e73-3144-5ae4-b1a2-262bed79817f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 209.55 137.16 0)
 			(effects
@@ -7060,7 +6549,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "31c4f1cf-33c4-5d6f-94cd-15a39735f3c0")
+		(uuid "acb9c13d-1fdf-559c-a662-1d33c3d4e0ca")
 	)
 	(global_label "LS_VN"
 		(shape passive)
@@ -7072,7 +6561,7 @@
 			)
 			(justify left)
 		)
-		(uuid "93e835ea-bd85-585a-aeef-74564e6aae84")
+		(uuid "b913e1c7-c4a6-5e5d-8ac5-14b8d9556283")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 222.25 137.16 0)
 			(effects
@@ -7186,7 +6675,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4396cdb0-eef7-559d-a7d4-6bedcc4f140a")
+		(uuid "bcd78734-0598-560c-9485-94a8fd0798a4")
 	)
 	(global_label "LS_VP"
 		(shape passive)
@@ -7198,7 +6687,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3762bfb8-67eb-52f9-ad3e-1503da8663c7")
+		(uuid "e994e5c4-bc7d-51e1-bf52-f7b1d86ad076")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 254 107.95 0)
 			(effects
@@ -7218,7 +6707,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "be20e943-b830-5887-83e5-d16320face98")
+		(uuid "3d907eb2-201e-5cab-88a4-c63e4b4777f5")
 	)
 	(global_label "LS_KS"
 		(shape passive)
@@ -7230,7 +6719,7 @@
 			)
 			(justify right)
 		)
-		(uuid "26a857e5-359f-5021-a50b-6c9c4e69879a")
+		(uuid "511729f3-2acf-5986-b997-cee45e8ef67f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 254 120.65 0)
 			(effects
@@ -7344,7 +6833,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3f956f5e-202a-52a3-bbc5-77580b67fb92")
+		(uuid "12b82343-48b0-50a7-adbc-c2587f2fc877")
 	)
 	(global_label "LS_VP"
 		(shape passive)
@@ -7356,7 +6845,7 @@
 			)
 			(justify left)
 		)
-		(uuid "0282a72b-1f0d-5d14-b8aa-848d67fc92d9")
+		(uuid "fa4722b6-53ae-534b-825b-6cc3d264be32")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 271.78 107.95 0)
 			(effects
@@ -7376,7 +6865,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0393e857-2771-59f4-8092-3c709331f7f8")
+		(uuid "cf370ef2-db0a-5ea1-92b3-1b86171e03fb")
 	)
 	(global_label "LS_KS"
 		(shape passive)
@@ -7388,7 +6877,7 @@
 			)
 			(justify right)
 		)
-		(uuid "eef43355-94c4-5edc-89d9-2ef20f8602dc")
+		(uuid "e2331ef6-a4b9-5c47-8f5a-af005eeecd3c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 271.78 120.65 0)
 			(effects
@@ -7502,7 +6991,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2467c1ec-e33c-54e5-b7bc-abf62a11ac19")
+		(uuid "1e090e36-b827-5a43-8ade-06f7dec96220")
 	)
 	(global_label "LS_KS"
 		(shape passive)
@@ -7514,7 +7003,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b0351d7d-6274-5281-b46d-6bae2b991057")
+		(uuid "464e7208-f3da-5839-b128-40bb766d3804")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 254 138.43 0)
 			(effects
@@ -7534,7 +7023,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1bea51b5-7703-5399-9a7e-3803a9c7d9c0")
+		(uuid "8ac3e80a-2c59-5a29-97fd-fa6fcd3819cb")
 	)
 	(global_label "LS_VN"
 		(shape passive)
@@ -7546,7 +7035,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5bc56eb3-fc57-5381-9a63-b0c57fbe3bea")
+		(uuid "06b5d383-a0e3-50e2-bf21-ab29a4e6a536")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 254 151.13 0)
 			(effects
@@ -7660,7 +7149,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d60a78be-8f52-532a-8615-f2568296c7fb")
+		(uuid "31c4f1cf-33c4-5d6f-94cd-15a39735f3c0")
 	)
 	(global_label "LS_KS"
 		(shape passive)
@@ -7672,7 +7161,7 @@
 			)
 			(justify left)
 		)
-		(uuid "eb60845e-50e6-56cd-aa7e-193f64cba4ca")
+		(uuid "93e835ea-bd85-585a-aeef-74564e6aae84")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 271.78 138.43 0)
 			(effects
@@ -7692,7 +7181,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f6cb37e3-0b6c-5191-8759-a083df51805d")
+		(uuid "4396cdb0-eef7-559d-a7d4-6bedcc4f140a")
 	)
 	(global_label "LS_VN"
 		(shape passive)
@@ -7704,7 +7193,7 @@
 			)
 			(justify right)
 		)
-		(uuid "04fe9907-d294-5b63-93ca-352fc83a18fb")
+		(uuid "3762bfb8-67eb-52f9-ad3e-1503da8663c7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 271.78 151.13 0)
 			(effects
@@ -7818,7 +7307,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "82dfbbe0-3e81-512b-836e-b77aed1d90a9")
+		(uuid "be20e943-b830-5887-83e5-d16320face98")
 	)
 	(global_label "LS_VP"
 		(shape passive)
@@ -7830,7 +7319,7 @@
 			)
 			(justify left)
 		)
-		(uuid "609f5a37-5e0c-59ab-ac45-89f47a941f2a")
+		(uuid "26a857e5-359f-5021-a50b-6c9c4e69879a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 294.64 120.65 0)
 			(effects
@@ -7850,7 +7339,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ee9c1689-6bfe-5eaa-8c4e-9123ad32b31d")
+		(uuid "3f956f5e-202a-52a3-bbc5-77580b67fb92")
 	)
 	(global_label "LS_VN"
 		(shape passive)
@@ -7862,7 +7351,7 @@
 			)
 			(justify right)
 		)
-		(uuid "61f68042-9a0a-5848-bf8a-8ca65027a2fe")
+		(uuid "0282a72b-1f0d-5d14-b8aa-848d67fc92d9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 294.64 133.35 0)
 			(effects
@@ -7981,7 +7470,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "baf064ff-cda0-5bd5-99eb-804b923d4800")
+		(uuid "0393e857-2771-59f4-8092-3c709331f7f8")
 	)
 	(global_label "LS_REF"
 		(shape passive)
@@ -7993,7 +7482,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8b8d7bad-7c60-56d5-85e9-3d6a7f45c335")
+		(uuid "eef43355-94c4-5edc-89d9-2ef20f8602dc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 326.39 124.46 0)
 			(effects
@@ -8013,7 +7502,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5ccef4a2-828b-5d97-8f0b-484b2b966e9b")
+		(uuid "2467c1ec-e33c-54e5-b7bc-abf62a11ac19")
 	)
 	(global_label "LS_VP"
 		(shape passive)
@@ -8025,7 +7514,7 @@
 			)
 			(justify left)
 		)
-		(uuid "fbd36840-ce22-553f-8d51-a1a8c356c071")
+		(uuid "b0351d7d-6274-5281-b46d-6bae2b991057")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 349.25 124.46 0)
 			(effects
@@ -8045,7 +7534,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4eca6890-e341-5d17-9f6a-444c0ab7813e")
+		(uuid "1bea51b5-7703-5399-9a7e-3803a9c7d9c0")
 	)
 	(global_label "LS_KS"
 		(shape passive)
@@ -8057,7 +7546,7 @@
 			)
 			(justify left)
 		)
-		(uuid "01b45a48-0d20-5f18-994c-945e30bdea0a")
+		(uuid "5bc56eb3-fc57-5381-9a63-b0c57fbe3bea")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 349.25 127 0)
 			(effects
@@ -8171,7 +7660,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "42b8abc6-d3e7-5a98-bc1c-e2124a3940e0")
+		(uuid "d60a78be-8f52-532a-8615-f2568296c7fb")
 	)
 	(global_label "LS_VP"
 		(shape passive)
@@ -8183,7 +7672,7 @@
 			)
 			(justify left)
 		)
-		(uuid "cdc4d223-1247-55c3-bbb2-0e7e7e368b45")
+		(uuid "eb60845e-50e6-56cd-aa7e-193f64cba4ca")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 358.14 107.95 0)
 			(effects
@@ -8203,7 +7692,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cb2e5ef7-f5d2-5c64-82d4-eeec95f98a6a")
+		(uuid "f6cb37e3-0b6c-5191-8759-a083df51805d")
 	)
 	(global_label "LS_REF"
 		(shape passive)
@@ -8215,7 +7704,7 @@
 			)
 			(justify right)
 		)
-		(uuid "a94a82d6-b5ab-59bf-83af-bf939f668799")
+		(uuid "04fe9907-d294-5b63-93ca-352fc83a18fb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 358.14 120.65 0)
 			(effects
@@ -8329,7 +7818,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3ec68d97-331c-522e-866c-ba69952c97bd")
+		(uuid "82dfbbe0-3e81-512b-836e-b77aed1d90a9")
 	)
 	(global_label "LS_REF"
 		(shape passive)
@@ -8341,7 +7830,7 @@
 			)
 			(justify left)
 		)
-		(uuid "98ef73a6-1b52-5c65-954a-b2c935740b05")
+		(uuid "609f5a37-5e0c-59ab-ac45-89f47a941f2a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 358.14 138.43 0)
 			(effects
@@ -8361,7 +7850,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3c71e9b1-525e-5ad4-b334-5b84dc57b365")
+		(uuid "ee9c1689-6bfe-5eaa-8c4e-9123ad32b31d")
 	)
 	(global_label "LS_KS"
 		(shape passive)
@@ -8373,7 +7862,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1039dded-0fc2-5c6e-a112-18b4274d1ab6")
+		(uuid "61f68042-9a0a-5848-bf8a-8ca65027a2fe")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 358.14 151.13 0)
 			(effects
@@ -8394,9 +7883,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a31ef63e-c5e0-58be-b3dc-78bf94dad409")
+		(uuid "baf064ff-cda0-5bd5-99eb-804b923d4800")
 	)
-	(text "Gate-supply transformer T1 (EE10) and its driver"
+	(text "Gate-supply transformer T1 (EP7) and its driver"
 		(exclude_from_sim no)
 		(at 25.4 185.42 0)
 		(effects
@@ -8405,7 +7894,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0ee80ce0-bf61-5479-a0ee-b9f50a0ebd8d")
+		(uuid "8b8d7bad-7c60-56d5-85e9-3d6a7f45c335")
 	)
 	(symbol
 		(lib_id "hb_card:IXDN609")
@@ -8529,7 +8018,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "54f514fd-7ce6-56c3-a31f-eadb28ae08d1")
+		(uuid "5ccef4a2-828b-5d97-8f0b-484b2b966e9b")
 	)
 	(symbol
 		(lib_id "hb_card:15V")
@@ -8605,7 +8094,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e9bd5344-fd66-5274-9182-d72dcc0e0c9c")
+		(uuid "fbd36840-ce22-553f-8d51-a1a8c356c071")
 	)
 	(symbol
 		(lib_id "hb_card:15V")
@@ -8681,7 +8170,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "687fff47-1771-5271-824c-ed551d701435")
+		(uuid "4eca6890-e341-5d17-9f6a-444c0ab7813e")
 	)
 	(global_label "PWM_TRANS"
 		(shape passive)
@@ -8693,7 +8182,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7c84d87c-83a1-5193-8f9e-c94f1d91cd71")
+		(uuid "01b45a48-0d20-5f18-994c-945e30bdea0a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 210.82 0)
 			(effects
@@ -8707,7 +8196,7 @@
 	)
 	(no_connect
 		(at 66.04 213.36)
-		(uuid "d335bda4-c0e1-52db-a969-19fe1af6da42")
+		(uuid "42b8abc6-d3e7-5a98-bc1c-e2124a3940e0")
 	)
 	(wire
 		(pts
@@ -8717,7 +8206,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5e3a6a61-7af0-5211-a812-cf3f73e569f6")
+		(uuid "cdc4d223-1247-55c3-bbb2-0e7e7e368b45")
 	)
 	(global_label "TR_P1"
 		(shape passive)
@@ -8729,7 +8218,7 @@
 			)
 			(justify left)
 		)
-		(uuid "64ebb558-e954-5f39-a1e2-aa8adab57e63")
+		(uuid "cb2e5ef7-f5d2-5c64-82d4-eeec95f98a6a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 205.74 0)
 			(effects
@@ -8749,7 +8238,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b5f75c57-b0ae-5690-9e3f-b97035d407ed")
+		(uuid "a94a82d6-b5ab-59bf-83af-bf939f668799")
 	)
 	(global_label "TR_P1"
 		(shape passive)
@@ -8761,7 +8250,7 @@
 			)
 			(justify left)
 		)
-		(uuid "54d3a3f1-dc80-5fce-95db-2a2176708b6e")
+		(uuid "3ec68d97-331c-522e-866c-ba69952c97bd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 208.28 0)
 			(effects
@@ -8781,7 +8270,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3eb4c7e1-66b5-5a3e-a57e-648d8b7d55f9")
+		(uuid "98ef73a6-1b52-5c65-954a-b2c935740b05")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -8857,7 +8346,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "41c84cef-a645-5fde-9385-9a292d8ed116")
+		(uuid "3c71e9b1-525e-5ad4-b334-5b84dc57b365")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -9027,7 +8516,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e89108d1-39d6-5a0c-a216-c70a944d2713")
+		(uuid "1039dded-0fc2-5c6e-a112-18b4274d1ab6")
 	)
 	(global_label "PWM_TRANS"
 		(shape passive)
@@ -9039,7 +8528,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3a417b50-d899-59eb-bfd5-7ccc8b5a0799")
+		(uuid "a31ef63e-c5e0-58be-b3dc-78bf94dad409")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.48 234.95 0)
 			(effects
@@ -9059,7 +8548,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7a664b26-9304-5890-8ba3-b4f7abc65abb")
+		(uuid "0ee80ce0-bf61-5479-a0ee-b9f50a0ebd8d")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -9228,7 +8717,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "21cd402c-d819-570c-b7bd-2e75f6437671")
+		(uuid "54f514fd-7ce6-56c3-a31f-eadb28ae08d1")
 	)
 	(symbol
 		(lib_id "hb_card:15V")
@@ -9303,7 +8792,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6fcd4d18-030a-54b6-87a2-4fbd2260db66")
+		(uuid "e9bd5344-fd66-5274-9182-d72dcc0e0c9c")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -9472,7 +8961,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "973c5104-ee5c-5666-86f0-cc8d15a6b826")
+		(uuid "687fff47-1771-5271-824c-ed551d701435")
 	)
 	(symbol
 		(lib_id "hb_card:15V")
@@ -9547,7 +9036,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7661763b-f0b7-55f5-ab00-bc4d69f7fd37")
+		(uuid "7c84d87c-83a1-5193-8f9e-c94f1d91cd71")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -9716,7 +9205,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "add4ed69-0a9b-5283-b51d-be7942ba85ff")
+		(uuid "d335bda4-c0e1-52db-a969-19fe1af6da42")
 	)
 	(global_label "TR_P2"
 		(shape passive)
@@ -9728,7 +9217,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4d1cb4d7-a2bc-5b3d-a07e-b8db0e3ca76c")
+		(uuid "5e3a6a61-7af0-5211-a812-cf3f73e569f6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 234.95 0)
 			(effects
@@ -9748,7 +9237,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ff0921ef-ded1-5287-9cab-4e94028ad0ed")
+		(uuid "64ebb558-e954-5f39-a1e2-aa8adab57e63")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -9816,7 +9305,7 @@
 		)
 	)
 	(symbol
-		(lib_id "hb_card:T_EE10")
+		(lib_id "hb_card:T_EP7")
 		(at 190.5 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9833,7 +9322,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "EE10 8t : 2 x (19t + 3t)"
+		(property "Value" "EP7 8t : 2 x (19t + 3t)"
 			(at 185.42 219.71 0)
 			(effects
 				(font
@@ -9842,7 +9331,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "hb_card:Transformer_EE10_V_4+4"
+		(property "Footprint" "hb_card:Transformer_Wuerth_EP7_SMD_8"
 			(at 190.5 210.82 0)
 			(effects
 				(font
@@ -9860,7 +9349,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Gate-supply transformer EE10 vertical 4+4: primary 1-2, HS secondary 8 (start) - 7 (tap) - 6 (end = Kelvin source), LS secondary 5 - 4 - 3"
+		(property "Description" "Gate-supply transformer on an EP7 SMD bobbin (8 terminals): primary 1-2, HS secondary 8 (start) - 7 (tap) - 6 (end = Kelvin source), LS secondary 5 - 4 - 3"
 			(at 190.5 210.82 0)
 			(effects
 				(font
@@ -9878,7 +9367,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "EE10 vertical 4+4, wound by hand"
+		(property "MPN" "Wuerth 070-7148 bobbin + EP7 core set, wound by hand"
 			(at 190.5 210.82 0)
 			(effects
 				(font
@@ -9937,7 +9426,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f9a67074-f55a-5e0d-88df-1e15dd031f09")
+		(uuid "b5f75c57-b0ae-5690-9e3f-b97035d407ed")
 	)
 	(global_label "TR_P1"
 		(shape passive)
@@ -9949,7 +9438,7 @@
 			)
 			(justify right)
 		)
-		(uuid "396288ac-96d3-5ed1-a0bf-fdc883d46642")
+		(uuid "54d3a3f1-dc80-5fce-95db-2a2176708b6e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 203.2 0)
 			(effects
@@ -9969,7 +9458,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6b162aab-9d56-5c9d-909c-9293fcbda89c")
+		(uuid "3eb4c7e1-66b5-5a3e-a57e-648d8b7d55f9")
 	)
 	(global_label "TR_P2"
 		(shape passive)
@@ -9981,7 +9470,7 @@
 			)
 			(justify right)
 		)
-		(uuid "572e407a-8d5b-56fe-ab67-d08d4ebdce16")
+		(uuid "41c84cef-a645-5fde-9385-9a292d8ed116")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 205.74 0)
 			(effects
@@ -10001,7 +9490,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "87600d9b-940a-55db-a100-b18081b2df59")
+		(uuid "e89108d1-39d6-5a0c-a216-c70a944d2713")
 	)
 	(global_label "HS_TA"
 		(shape passive)
@@ -10013,7 +9502,7 @@
 			)
 			(justify left)
 		)
-		(uuid "6007e77b-876c-58c5-b32f-00836b5926d5")
+		(uuid "3a417b50-d899-59eb-bfd5-7ccc8b5a0799")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 203.2 0)
 			(effects
@@ -10033,7 +9522,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "81bd50fb-fe1e-5bea-8429-1944c1e295a6")
+		(uuid "7a664b26-9304-5890-8ba3-b4f7abc65abb")
 	)
 	(global_label "HS_TB"
 		(shape passive)
@@ -10045,7 +9534,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d556db49-4829-5feb-ab8d-c1cde4bb19ca")
+		(uuid "21cd402c-d819-570c-b7bd-2e75f6437671")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 205.74 0)
 			(effects
@@ -10065,7 +9554,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "00acd858-d690-53a6-b53f-5b3c969cd90e")
+		(uuid "6fcd4d18-030a-54b6-87a2-4fbd2260db66")
 	)
 	(global_label "HS_KS"
 		(shape passive)
@@ -10077,7 +9566,7 @@
 			)
 			(justify left)
 		)
-		(uuid "89d7d370-070b-50b4-bfff-8df91ff93967")
+		(uuid "973c5104-ee5c-5666-86f0-cc8d15a6b826")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 208.28 0)
 			(effects
@@ -10097,7 +9586,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "83575ee1-4b32-5e6a-a9c4-4bb6c22da172")
+		(uuid "7661763b-f0b7-55f5-ab00-bc4d69f7fd37")
 	)
 	(global_label "LS_TA"
 		(shape passive)
@@ -10109,7 +9598,7 @@
 			)
 			(justify left)
 		)
-		(uuid "1a100dfe-b4d8-56f5-9955-d9e4087b5217")
+		(uuid "add4ed69-0a9b-5283-b51d-be7942ba85ff")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 210.82 0)
 			(effects
@@ -10129,7 +9618,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8e80374a-7a04-58d4-8a78-a26ce2763f0f")
+		(uuid "4d1cb4d7-a2bc-5b3d-a07e-b8db0e3ca76c")
 	)
 	(global_label "LS_TB"
 		(shape passive)
@@ -10141,7 +9630,7 @@
 			)
 			(justify left)
 		)
-		(uuid "87bed8bf-b894-5d55-bf1c-8dd00ac302cd")
+		(uuid "ff0921ef-ded1-5287-9cab-4e94028ad0ed")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 213.36 0)
 			(effects
@@ -10161,7 +9650,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "684d1074-ec64-5617-9dae-bb5015213f6b")
+		(uuid "f9a67074-f55a-5e0d-88df-1e15dd031f09")
 	)
 	(global_label "LS_KS"
 		(shape passive)
@@ -10173,7 +9662,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f7f1183d-7c3d-514a-a9f9-cdc030b658b4")
+		(uuid "396288ac-96d3-5ed1-a0bf-fdc883d46642")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 215.9 0)
 			(effects
@@ -10185,7 +9674,7 @@
 			)
 		)
 	)
-	(text "T1, wound by hand on an EE10 vertical 4+4 bobbin (dot = start):\n  primary 8t: 1 (dot) - 2, driven by U5 through the DC block C42\n  HS secondary: 19t 8 (dot) - 7, 3t 7 (dot) - 6;  LS secondary: 19t 5 (dot) - 4, 3t 4 (dot) - 3\n  pin 6 / 3 = Kelvin source; + rail from the 22t (D11 / D21), - rail from the 3t tap (D12 / D22).\nFunctional insulation only (switch node to DC-): keep the HS secondary apart from the other windings,\ninter-winding capacitance <= 5-10 pF. Turns are a start value: +18 / -3 V at 15 V on the header.\nU5 IXDN609SI: pin 3 is n.c. (the gate card's IXDD609 has EN there, tied to the supply)."
+	(text "T1, wound by hand on a Wuerth EP7 SMD bobbin 070-7148 (8 terminals) (dot = start):\n  primary 8t: 1 (dot) - 2, driven by U5 through the DC block C42\n  HS secondary: 19t 8 (dot) - 7, 3t 7 (dot) - 6;  LS secondary: 19t 5 (dot) - 4, 3t 4 (dot) - 3\n  pin 6 / 3 = Kelvin source; + rail from the 22t (D11 / D21), - rail from the 3t tap (D12 / D22).\nFunctional insulation only (switch node to DC-): keep the HS secondary apart from the other windings,\ninter-winding capacitance <= 5-10 pF. Turns are a start value: +18 / -3 V at 15 V on the header.\nU5 IXDN609SI: pin 3 is n.c. (the gate card's IXDD609 has EN there, tied to the supply)."
 		(exclude_from_sim no)
 		(at 241.3 203.2 0)
 		(effects
@@ -10194,7 +9683,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1bdd7eb7-57c7-564a-b085-2f1b0aec18a0")
+		(uuid "6b162aab-9d56-5c9d-909c-9293fcbda89c")
 	)
 	(embedded_fonts no)
 )

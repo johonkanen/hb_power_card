@@ -128,7 +128,7 @@ def main():
         fp.SetPosition(pos)
         if side == "B":
             fp.Flip(pos, pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
-            fp.SetOrientationDegrees(-rot)
+            fp.SetOrientationDegrees(180 - rot)   # a flipped footprint at 0 shows its top view turned by 180
         else:
             fp.SetOrientationDegrees(rot)
         for pad in fp.Pads():

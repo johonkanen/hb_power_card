@@ -31,11 +31,11 @@ SOD123 = "Diode_SMD:D_SOD-123"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
 SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 TOLT = f"{LIB}:Infineon_PG-HDSOP-16_TOLT"
-TERM = "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650173_THR"
+TERM = f"{LIB}:Wuerth_REDCUBE-PressFit_7462810_M3"
 ADUM = f"{LIB}:SOIC-8W_7.5x5.85mm_P1.27mm_ADuM7701"
 SHUNT = f"{LIB}:R_Shunt_FKK5R0020FE"
-EE10 = f"{LIB}:Transformer_EE10_V_4+4"
-HDR = f"{LIB}:BoxHeader_2x05_P1.27mm_Vertical_SMD"
+EP7 = f"{LIB}:Transformer_Wuerth_EP7_SMD_8"
+HDR = f"{LIB}:Samtec_SHF-105-01-L-D-SM"
 HOLE = f"{LIB}:ClampHole_M2.5_NPTH_2.7mm"
 
 ALL = "SPD"
@@ -47,19 +47,16 @@ PARTS = [
     ("Q1", "IMLT65R020M2H", "IMLT65R020M2H", TOLT, ALL, "Infineon IMLT65R020M2H", "high side, side A"),
     ("Q2", "IMLT65R020M2H", "IMLT65R020M2H", TOLT, ALL, "Infineon IMLT65R020M2H", "low side, side A"),
     *[(f"C{i}", "C", *MLCC630) for i in range(1, 7)],
-    *[(f"C{i}", "C", BANK[0], BANK[1], "SPD" if i != 10 else "SP", BANK[2], "bank, DC+ to MID") for i in range(7, 11)],
-    *[(f"C{i}", "C", BANK[0], BANK[1], "SPD" if i != 14 else "SP", BANK[2], "bank, MID to DC-") for i in range(11, 15)],
-    ("C15", "C", "n.f. 630V", C1812, "", "630 V X7R 1812", "RC damper, fit only if the bus rings"),
-    ("C16", "C", "n.f. 630V", C1812, "", "630 V X7R 1812", "RC damper"),
+    *[(f"C{i}", "C", BANK[0], BANK[1], ALL, BANK[2], "bank, DC+ to MID") for i in range(7, 10)],
+    *[(f"C{i}", "C", BANK[0], BANK[1], ALL, BANK[2], "bank, MID to DC-") for i in range(11, 14)],
     ("R1", "R", "1M", R1206, "SP", "1 MOhm 1206 200 V", "MID balance, DC+ to MID"),
     ("R2", "R", "1M", R1206, "SP", "1 MOhm 1206 200 V", "MID balance, MID to DC-"),
-    ("R3", "R", "n.f. 0R3", R2512, "", "0.3 Ohm 2512", "RC damper"),
     ("R4", "FKK5R0020FE-TR", "2m", SHUNT, "S", "FKK5R0020FE-TR", "SW shunt; Plain and DAB: copper link soldered across the pads"),
     ("R5", "R", "0R", R0805, ALL, "0 Ohm 0805", "the one point where GND joins DC-"),
-    ("J1", "TERM", "DC+", TERM, ALL, "Wuerth 74650173", "M3"),
-    ("J2", "TERM", "DC-", TERM, ALL, "Wuerth 74650173", "M3"),
-    ("J3", "TERM", "SW", TERM, ALL, "Wuerth 74650173", "M3"),
-    ("J4", "TERM", "MID", TERM, "D", "Wuerth 74650173", "M3"),
+    ("J1", "TERM", "DC+", TERM, ALL, "Wuerth 7462810", "M3 press-fit, 70 A"),
+    ("J2", "TERM", "DC-", TERM, ALL, "Wuerth 7462810", "M3 press-fit, 70 A"),
+    ("J3", "TERM", "SW", TERM, ALL, "Wuerth 7462810", "M3 press-fit, 70 A"),
+    ("J4", "TERM", "MID", TERM, "D", "Wuerth 7462810", "M3 press-fit, 70 A"),
     *[(f"H{i}", "HOLE", "M2.5 clamp", HOLE, ALL, "", "clamp screw, PE") for i in range(1, 5)],
     # ---- sheet 2: gate drive and gate supply (HS = 1x, LS = 2x, transformer driver = 4x)
     ("U1", "SI8271", "SI8271DB-IS", SOIC8, ALL, "Skyworks SI8271DB-ISR", "HS driver"),
@@ -76,9 +73,6 @@ PARTS = [
     ("C21", "C", "4.7u 50V", C0805, ALL, "4.7 uF 50 V X7R 0805", "HS +rail"),
     ("C22", "C", "4.7u", C0603, ALL, "4.7 uF 16 V X5R 0603", "HS -rail"),
     ("R14", "R", "10k", R0603, ALL, "", "HS rail bleeder"),
-    ("U3", "TL431", "n.f. TL431", SOT23, "", "TL431 SOT-23 (1 K, 2 REF, 3 A)", "HS +rail regulator option"),
-    ("R15", "R", "n.f. 62k", R0603, "", "", "U3 divider"),
-    ("R16", "R", "n.f. 10k", R0603, "", "", "U3 divider"),
     ("U2", "SI8271", "SI8271DB-IS", SOIC8, ALL, "Skyworks SI8271DB-ISR", "LS driver"),
     ("R20", "R", "10k", R0603, ALL, "", "PWM_LO pull-down"),
     ("C30", "C", "100n", C0603, ALL, "", "U2 VDDI"),
@@ -96,7 +90,7 @@ PARTS = [
     ("U4", "TL431", "n.f. TL431", SOT23, "", "TL431 SOT-23 (1 K, 2 REF, 3 A)", "LS +rail regulator option"),
     ("R25", "R", "n.f. 62k", R0603, "", "", "U4 divider"),
     ("R26", "R", "n.f. 10k", R0603, "", "", "U4 divider"),
-    ("T1", "T_EE10", "EE10 8t : 2 x (19t + 3t)", EE10, ALL, "EE10 vertical 4+4, wound by hand",
+    ("T1", "T_EP7", "EP7 8t : 2 x (19t + 3t)", EP7, ALL, "Wuerth 070-7148 bobbin + EP7 core set, wound by hand",
      "primary 8t (1-2); each secondary 19t (A-B) + 3t (B-C), C = Kelvin source; adjust on the prototype"),
     ("U5", "IXDN609", "IXDN609SIATR", SOIC8, ALL, "IXYS IXDN609SIATR", "transformer driver"),
     ("C40", "C", "4.7u 50V", C0805, ALL, "4.7 uF 50 V X7R 0805", "U5 supply"),
@@ -119,7 +113,7 @@ PARTS = [
     ("U7", "XC6206", "XC6206P332MR", SOT23, "S", "Torex XC6206P332MR", "3.3 V for the ADuM7701 logic side"),
     ("C56", "C", "1u", C0603, "S", "", "U7 in"),
     ("C57", "C", "1u", C0603, "S", "", "U7 out"),
-    ("J5", "HDR_2X5", "CTRL", HDR, ALL, "see lib/parts.csv note", "keyed shrouded 2x5 1.27 mm"),
+    ("J5", "HDR_2X5", "CTRL", HDR, ALL, "Samtec SHF-105-01-L-D-SM", "keyed shrouded 2x5 1.27 mm"),
     ("C60", "C", "100n", C0603, ALL, "", "15V at the header"),
     ("C61", "C", "10u 25V", C0805, ALL, "10 uF 25 V X5R 0805", "15V at the header"),
     ("C62", "C", "100n", C0603, ALL, "", "5V at the header"),

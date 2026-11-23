@@ -11,22 +11,17 @@ C6,C,100n 630V,Capacitor_SMD:C_1210_3225Metric,SPD,630 V X7R 1210 100 nF,"commut
 C7,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SPD,TDK C5750X6S2W225K250KA,"bank, DC+ to MID"
 C8,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SPD,TDK C5750X6S2W225K250KA,"bank, DC+ to MID"
 C9,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SPD,TDK C5750X6S2W225K250KA,"bank, DC+ to MID"
-C10,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SP,TDK C5750X6S2W225K250KA,"bank, DC+ to MID"
 C11,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SPD,TDK C5750X6S2W225K250KA,"bank, MID to DC-"
 C12,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SPD,TDK C5750X6S2W225K250KA,"bank, MID to DC-"
 C13,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SPD,TDK C5750X6S2W225K250KA,"bank, MID to DC-"
-C14,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SP,TDK C5750X6S2W225K250KA,"bank, MID to DC-"
-C15,C,n.f. 630V,Capacitor_SMD:C_1812_4532Metric,,630 V X7R 1812,"RC damper, fit only if the bus rings"
-C16,C,n.f. 630V,Capacitor_SMD:C_1812_4532Metric,,630 V X7R 1812,RC damper
 R1,R,1M,Resistor_SMD:R_1206_3216Metric,SP,1 MOhm 1206 200 V,"MID balance, DC+ to MID"
 R2,R,1M,Resistor_SMD:R_1206_3216Metric,SP,1 MOhm 1206 200 V,"MID balance, MID to DC-"
-R3,R,n.f. 0R3,Resistor_SMD:R_2512_6332Metric,,0.3 Ohm 2512,RC damper
 R4,FKK5R0020FE-TR,2m,hb_card:R_Shunt_FKK5R0020FE,S,FKK5R0020FE-TR,SW shunt; Plain and DAB: copper link soldered across the pads
 R5,R,0R,Resistor_SMD:R_0805_2012Metric,SPD,0 Ohm 0805,the one point where GND joins DC-
-J1,TERM,DC+,TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650173_THR,SPD,Wuerth 74650173,M3
-J2,TERM,DC-,TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650173_THR,SPD,Wuerth 74650173,M3
-J3,TERM,SW,TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650173_THR,SPD,Wuerth 74650173,M3
-J4,TERM,MID,TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650173_THR,D,Wuerth 74650173,M3
+J1,TERM,DC+,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3,SPD,Wuerth 7462810,"M3 press-fit, 70 A"
+J2,TERM,DC-,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3,SPD,Wuerth 7462810,"M3 press-fit, 70 A"
+J3,TERM,SW,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3,SPD,Wuerth 7462810,"M3 press-fit, 70 A"
+J4,TERM,MID,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3,D,Wuerth 7462810,"M3 press-fit, 70 A"
 H1,HOLE,M2.5 clamp,hb_card:ClampHole_M2.5_NPTH_2.7mm,SPD,,"clamp screw, PE"
 H2,HOLE,M2.5 clamp,hb_card:ClampHole_M2.5_NPTH_2.7mm,SPD,,"clamp screw, PE"
 H3,HOLE,M2.5 clamp,hb_card:ClampHole_M2.5_NPTH_2.7mm,SPD,,"clamp screw, PE"
@@ -45,9 +40,6 @@ D14,D_Zener,MMSZ5228BS,Diode_SMD:D_SOD-323,SPD,MMSZ5228BS-7-F,HS -3.9 V clamp
 C21,C,4.7u 50V,Capacitor_SMD:C_0805_2012Metric,SPD,4.7 uF 50 V X7R 0805,HS +rail
 C22,C,4.7u,Capacitor_SMD:C_0603_1608Metric,SPD,4.7 uF 16 V X5R 0603,HS -rail
 R14,R,10k,Resistor_SMD:R_0603_1608Metric,SPD,,HS rail bleeder
-U3,TL431,n.f. TL431,Package_TO_SOT_SMD:SOT-23,,"TL431 SOT-23 (1 K, 2 REF, 3 A)",HS +rail regulator option
-R15,R,n.f. 62k,Resistor_SMD:R_0603_1608Metric,,,U3 divider
-R16,R,n.f. 10k,Resistor_SMD:R_0603_1608Metric,,,U3 divider
 U2,SI8271,SI8271DB-IS,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,SPD,Skyworks SI8271DB-ISR,LS driver
 R20,R,10k,Resistor_SMD:R_0603_1608Metric,SPD,,PWM_LO pull-down
 C30,C,100n,Capacitor_SMD:C_0603_1608Metric,SPD,,U2 VDDI
@@ -65,7 +57,7 @@ R24,R,10k,Resistor_SMD:R_0603_1608Metric,SPD,,LS rail bleeder
 U4,TL431,n.f. TL431,Package_TO_SOT_SMD:SOT-23,,"TL431 SOT-23 (1 K, 2 REF, 3 A)",LS +rail regulator option
 R25,R,n.f. 62k,Resistor_SMD:R_0603_1608Metric,,,U4 divider
 R26,R,n.f. 10k,Resistor_SMD:R_0603_1608Metric,,,U4 divider
-T1,T_EE10,EE10 8t : 2 x (19t + 3t),hb_card:Transformer_EE10_V_4+4,SPD,"EE10 vertical 4+4, wound by hand","primary 8t (1-2); each secondary 19t (A-B) + 3t (B-C), C = Kelvin source; adjust on the prototype"
+T1,T_EP7,EP7 8t : 2 x (19t + 3t),hb_card:Transformer_Wuerth_EP7_SMD_8,SPD,"Wuerth 070-7148 bobbin + EP7 core set, wound by hand","primary 8t (1-2); each secondary 19t (A-B) + 3t (B-C), C = Kelvin source; adjust on the prototype"
 U5,IXDN609,IXDN609SIATR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,SPD,IXYS IXDN609SIATR,transformer driver
 C40,C,4.7u 50V,Capacitor_SMD:C_0805_2012Metric,SPD,4.7 uF 50 V X7R 0805,U5 supply
 C41,C,100n,Capacitor_SMD:C_0603_1608Metric,SPD,,U5 supply
@@ -86,7 +78,7 @@ R53,R,33R,Resistor_SMD:R_0603_1608Metric,S,,MDAT series
 U7,XC6206,XC6206P332MR,Package_TO_SOT_SMD:SOT-23,S,Torex XC6206P332MR,3.3 V for the ADuM7701 logic side
 C56,C,1u,Capacitor_SMD:C_0603_1608Metric,S,,U7 in
 C57,C,1u,Capacitor_SMD:C_0603_1608Metric,S,,U7 out
-J5,HDR_2X5,CTRL,hb_card:BoxHeader_2x05_P1.27mm_Vertical_SMD,SPD,see lib/parts.csv note,keyed shrouded 2x5 1.27 mm
+J5,HDR_2X5,CTRL,hb_card:Samtec_SHF-105-01-L-D-SM,SPD,Samtec SHF-105-01-L-D-SM,keyed shrouded 2x5 1.27 mm
 C60,C,100n,Capacitor_SMD:C_0603_1608Metric,SPD,,15V at the header
 C61,C,10u 25V,Capacitor_SMD:C_0805_2012Metric,SPD,10 uF 25 V X5R 0805,15V at the header
 C62,C,100n,Capacitor_SMD:C_0603_1608Metric,SPD,,5V at the header

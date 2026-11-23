@@ -1048,7 +1048,7 @@
 				)
 			)
 		)
-		(property "Description" "M3 screw terminal, Wuerth REDCUBE THR"
+		(property "Description" "M3 screw terminal, Wuerth REDCUBE press-fit 7462810"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2241,7 +2241,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "T_EE10"
+	(symbol "T_EP7"
 		(pin_names
 			(offset 1.016)
 		)
@@ -2257,7 +2257,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "T_EE10"
+		(property "Value" "T_EP7"
 			(at -5.08 -8.89 0)
 			(effects
 				(font
@@ -2284,7 +2284,7 @@
 				)
 			)
 		)
-		(property "Description" "Gate-supply transformer EE10 vertical 4+4: primary 1-2, HS secondary 8 (start) - 7 (tap) - 6 (end = Kelvin source), LS secondary 5 - 4 - 3"
+		(property "Description" "Gate-supply transformer on an EP7 SMD bobbin (8 terminals): primary 1-2, HS secondary 8 (start) - 7 (tap) - 6 (end = Kelvin source), LS secondary 5 - 4 - 3"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2293,7 +2293,7 @@
 				)
 			)
 		)
-		(symbol "T_EE10_0_1"
+		(symbol "T_EP7_0_1"
 			(rectangle
 				(start -5.08 10.16)
 				(end 5.08 -7.62)
@@ -2306,7 +2306,7 @@
 				)
 			)
 		)
-		(symbol "T_EE10_1_1"
+		(symbol "T_EP7_1_1"
 			(pin passive line
 				(at -7.62 7.62 0)
 				(length 2.54)

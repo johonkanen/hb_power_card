@@ -405,7 +405,7 @@
 					)
 				)
 			)
-			(property "Description" "M3 screw terminal, Wuerth REDCUBE THR"
+			(property "Description" "M3 screw terminal, Wuerth REDCUBE press-fit 7462810"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1717,7 +1717,7 @@
 		)
 		(uuid "f6b97805-6770-5ba1-a57f-5f6d4db783ac")
 	)
-	(text "Terminals (M3 REDCUBE, side B) and clamp holes"
+	(text "Terminals (M3 REDCUBE press-fit, side B) and clamp holes"
 		(exclude_from_sim no)
 		(at 254 25.4 0)
 		(effects
@@ -1755,7 +1755,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650173_THR"
+		(property "Footprint" "hb_card:Wuerth_REDCUBE-PressFit_7462810_M3"
 			(at 256.54 45.72 0)
 			(effects
 				(font
@@ -1773,7 +1773,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "M3 screw terminal, Wuerth REDCUBE THR"
+		(property "Description" "M3 screw terminal, Wuerth REDCUBE press-fit 7462810"
 			(at 261.62 45.72 0)
 			(effects
 				(font
@@ -1791,7 +1791,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Wuerth 74650173"
+		(property "MPN" "Wuerth 7462810"
 			(at 261.62 45.72 0)
 			(effects
 				(font
@@ -1800,7 +1800,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "M3"
+		(property "Note" "M3 press-fit, 70 A"
 			(at 261.62 45.72 0)
 			(effects
 				(font
@@ -1880,7 +1880,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650173_THR"
+		(property "Footprint" "hb_card:Wuerth_REDCUBE-PressFit_7462810_M3"
 			(at 276.86 45.72 0)
 			(effects
 				(font
@@ -1898,7 +1898,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "M3 screw terminal, Wuerth REDCUBE THR"
+		(property "Description" "M3 screw terminal, Wuerth REDCUBE press-fit 7462810"
 			(at 281.94 45.72 0)
 			(effects
 				(font
@@ -1916,7 +1916,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Wuerth 74650173"
+		(property "MPN" "Wuerth 7462810"
 			(at 281.94 45.72 0)
 			(effects
 				(font
@@ -1925,7 +1925,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "M3"
+		(property "Note" "M3 press-fit, 70 A"
 			(at 281.94 45.72 0)
 			(effects
 				(font
@@ -2005,7 +2005,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650173_THR"
+		(property "Footprint" "hb_card:Wuerth_REDCUBE-PressFit_7462810_M3"
 			(at 297.18 45.72 0)
 			(effects
 				(font
@@ -2023,7 +2023,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "M3 screw terminal, Wuerth REDCUBE THR"
+		(property "Description" "M3 screw terminal, Wuerth REDCUBE press-fit 7462810"
 			(at 302.26 45.72 0)
 			(effects
 				(font
@@ -2041,7 +2041,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Wuerth 74650173"
+		(property "MPN" "Wuerth 7462810"
 			(at 302.26 45.72 0)
 			(effects
 				(font
@@ -2050,7 +2050,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "M3"
+		(property "Note" "M3 press-fit, 70 A"
 			(at 302.26 45.72 0)
 			(effects
 				(font
@@ -2130,7 +2130,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650173_THR"
+		(property "Footprint" "hb_card:Wuerth_REDCUBE-PressFit_7462810_M3"
 			(at 317.5 45.72 0)
 			(effects
 				(font
@@ -2148,7 +2148,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "M3 screw terminal, Wuerth REDCUBE THR"
+		(property "Description" "M3 screw terminal, Wuerth REDCUBE press-fit 7462810"
 			(at 322.58 45.72 0)
 			(effects
 				(font
@@ -2166,7 +2166,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Wuerth 74650173"
+		(property "MPN" "Wuerth 7462810"
 			(at 322.58 45.72 0)
 			(effects
 				(font
@@ -2175,7 +2175,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "M3"
+		(property "Note" "M3 press-fit, 70 A"
 			(at 322.58 45.72 0)
 			(effects
 				(font
@@ -3550,7 +3550,7 @@
 			)
 		)
 	)
-	(text "Capacitor bank 8 x 2220, split at MID"
+	(text "Capacitor bank 6 x 2220, split at MID"
 		(exclude_from_sim no)
 		(at 25.4 177.8 0)
 		(effects
@@ -4037,164 +4037,6 @@
 	)
 	(symbol
 		(lib_id "hb_card:C")
-		(at 91.44 198.12 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "395c5cfd-7323-5bf2-bf72-820fa55fdac7")
-		(property "Reference" "C10"
-			(at 95.63 196.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "2.2u 450V"
-			(at 98.93 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_2220_5750Metric"
-			(at 92.4052 201.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 91.44 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "SP"
-			(at 91.44 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "TDK C5750X6S2W225K250KA"
-			(at 91.44 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "bank, DC+ to MID"
-			(at 91.44 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "12bb83a3-5030-5998-adf3-82690a67e13d")
-		)
-		(pin "2"
-			(uuid "080f26b6-1f0e-52a8-b942-d014380c5c5d")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/5e274d13-a414-4d26-9818-9294f520d5d8"
-					(reference "C10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 91.44 194.31) (xy 91.44 191.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e3263fcd-7295-59c3-b8d9-9ddbeafed33d")
-	)
-	(global_label "DC+"
-		(shape passive)
-		(at 91.44 191.77 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "07dee58a-ffbe-5ba8-a0ae-9cf81d470fd8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.44 191.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 91.44 201.93) (xy 91.44 204.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "055ffccf-c6f2-5b23-9cfc-067a3a5605a8")
-	)
-	(global_label "MID"
-		(shape passive)
-		(at 91.44 204.47 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "50e96137-2076-539d-92ae-806996fb6a95")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.44 204.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hb_card:C")
 		(at 38.1 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4295,7 +4137,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3beb627f-0b3e-5198-9ce8-516cf89885d3")
+		(uuid "e3263fcd-7295-59c3-b8d9-9ddbeafed33d")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -4307,7 +4149,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5315a5a4-a1e1-5ed4-b5df-2024bda1c87d")
+		(uuid "07dee58a-ffbe-5ba8-a0ae-9cf81d470fd8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 38.1 222.25 0)
 			(effects
@@ -4327,7 +4169,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d5d18d3b-7211-5627-be87-a0ca16d5e321")
+		(uuid "055ffccf-c6f2-5b23-9cfc-067a3a5605a8")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -4339,7 +4181,7 @@
 			)
 			(justify right)
 		)
-		(uuid "84d98be5-b350-5975-90d8-fac58fa5c7a0")
+		(uuid "50e96137-2076-539d-92ae-806996fb6a95")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 38.1 234.95 0)
 			(effects
@@ -4453,7 +4295,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6a1acd93-d488-54e3-b2ac-1d97c1542998")
+		(uuid "3beb627f-0b3e-5198-9ce8-516cf89885d3")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -4465,7 +4307,7 @@
 			)
 			(justify left)
 		)
-		(uuid "cf05d293-8476-5920-9d35-08f6bb4de27a")
+		(uuid "5315a5a4-a1e1-5ed4-b5df-2024bda1c87d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 55.88 222.25 0)
 			(effects
@@ -4485,7 +4327,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5d482cf6-da7f-531e-9d1f-223e827062f1")
+		(uuid "d5d18d3b-7211-5627-be87-a0ca16d5e321")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -4497,7 +4339,7 @@
 			)
 			(justify right)
 		)
-		(uuid "0bdd0cc8-42fe-5b80-87a4-6e0d103b3707")
+		(uuid "84d98be5-b350-5975-90d8-fac58fa5c7a0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 55.88 234.95 0)
 			(effects
@@ -4611,7 +4453,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4a5f516a-09a0-5917-84eb-0958d4c30f62")
+		(uuid "6a1acd93-d488-54e3-b2ac-1d97c1542998")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -4623,7 +4465,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a031b373-29f5-5a24-8850-0b7afd626b83")
+		(uuid "cf05d293-8476-5920-9d35-08f6bb4de27a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 73.66 222.25 0)
 			(effects
@@ -4643,7 +4485,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d6ae10fe-960c-558a-beba-3863c5932aa2")
+		(uuid "5d482cf6-da7f-531e-9d1f-223e827062f1")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -4655,167 +4497,9 @@
 			)
 			(justify right)
 		)
-		(uuid "7e45c9be-e7d1-50c6-bba2-2e2098b226ac")
+		(uuid "0bdd0cc8-42fe-5b80-87a4-6e0d103b3707")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 73.66 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hb_card:C")
-		(at 91.44 228.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "78834e57-7f3a-5949-ae1d-087182d65ecd")
-		(property "Reference" "C14"
-			(at 95.63 227.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "2.2u 450V"
-			(at 98.93 229.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_2220_5750Metric"
-			(at 92.4052 232.41 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 91.44 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "SP"
-			(at 91.44 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "TDK C5750X6S2W225K250KA"
-			(at 91.44 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "bank, MID to DC-"
-			(at 91.44 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4db787c3-136d-53ef-9112-e86ca405646f")
-		)
-		(pin "2"
-			(uuid "4c9d49e7-967c-56d7-aef5-e1f1da37e223")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/5e274d13-a414-4d26-9818-9294f520d5d8"
-					(reference "C14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 91.44 224.79) (xy 91.44 222.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0a238ede-72b6-51a3-a6c2-1943a783ee6c")
-	)
-	(global_label "MID"
-		(shape passive)
-		(at 91.44 222.25 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c87f8657-ebcb-5b6c-a7a2-6ac9157ace73")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.44 222.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 91.44 232.41) (xy 91.44 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8d168e76-19b2-5e80-982a-3229c4b19926")
-	)
-	(global_label "DC-"
-		(shape passive)
-		(at 91.44 234.95 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d8a29a8b-66c5-5833-bdb0-ebb2f9913213")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.44 234.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4927,7 +4611,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8495310b-9457-53e7-b1f6-2897066dfd0a")
+		(uuid "4a5f516a-09a0-5917-84eb-0958d4c30f62")
 	)
 	(global_label "DC+"
 		(shape passive)
@@ -4939,7 +4623,7 @@
 			)
 			(justify left)
 		)
-		(uuid "42dcfca7-8b85-54a3-8aa5-9d6156d04529")
+		(uuid "a031b373-29f5-5a24-8850-0b7afd626b83")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 191.77 0)
 			(effects
@@ -4959,7 +4643,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3636986b-8772-5054-a380-d43638ebaa5e")
+		(uuid "d6ae10fe-960c-558a-beba-3863c5932aa2")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -4971,7 +4655,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5e37d4f0-60b0-59b7-85a8-7c33d5789ecd")
+		(uuid "7e45c9be-e7d1-50c6-bba2-2e2098b226ac")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 204.47 0)
 			(effects
@@ -5085,7 +4769,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1c192e25-0d97-586d-b6cf-28bc4f4b0861")
+		(uuid "0a238ede-72b6-51a3-a6c2-1943a783ee6c")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -5097,7 +4781,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4b54bf62-cafe-5d4e-94a7-64f7fcfea93a")
+		(uuid "c87f8657-ebcb-5b6c-a7a2-6ac9157ace73")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 222.25 0)
 			(effects
@@ -5117,7 +4801,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f8963ca3-6943-565f-b5c6-da940f68004c")
+		(uuid "8d168e76-19b2-5e80-982a-3229c4b19926")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -5129,7 +4813,7 @@
 			)
 			(justify right)
 		)
-		(uuid "676aeb57-7d2c-51aa-b83e-fdb76444c394")
+		(uuid "d8a29a8b-66c5-5833-bdb0-ebb2f9913213")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 234.95 0)
 			(effects
@@ -5141,7 +4825,7 @@
 			)
 		)
 	)
-	(text "DAB: 3 + 3 fitted (C10, C14 open), the transformer split capacitors. Sense / Plain: 4 + 4 as series pairs\nacross the bus. R1 / R2 1 MOhm: MID balance, not fitted on DAB cards."
+	(text "3 + 3 (user 2026-11-23; the plan had 4 + 4 and an RC damper footprint). DAB: the transformer split capacitors;\nSense / Plain: series pairs across the bus. R1 / R2 1 MOhm: MID balance, not fitted on DAB cards."
 		(exclude_from_sim no)
 		(at 25.4 251.46 0)
 		(effects
@@ -5150,492 +4834,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "80c8bbb8-56d5-52aa-a9fa-398ab9d2352a")
-	)
-	(text "RC damper footprint (not fitted)"
-		(exclude_from_sim no)
-		(at 177.8 177.8 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
-		)
-		(uuid "aa54c5f0-6432-5481-954a-dc550f0af2e3")
-	)
-	(symbol
-		(lib_id "hb_card:R")
-		(at 190.5 198.12 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "5cd82fbb-1638-5b9d-b67e-43ddaaf163c9")
-		(property "Reference" "R3"
-			(at 194.14 196.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "n.f. 0R3"
-			(at 197.44 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
-			(at 188.722 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 190.5 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "-"
-			(at 190.5 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "0.3 Ohm 2512"
-			(at 190.5 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "RC damper"
-			(at 190.5 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e8298985-2a45-5846-9107-42f6d3362988")
-		)
-		(pin "2"
-			(uuid "5bdad71a-b1e5-5bea-8261-06a2bfe7edad")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/5e274d13-a414-4d26-9818-9294f520d5d8"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 190.5 194.31) (xy 190.5 191.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "35e1e5c2-23da-5452-8034-ef23507c9af0")
-	)
-	(global_label "DC+"
-		(shape passive)
-		(at 190.5 191.77 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "8c34366e-5369-5422-bf84-de3fd9493501")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 190.5 191.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 190.5 201.93) (xy 190.5 204.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ad7ee021-bfff-57b3-94d3-5fb1c384aa1a")
-	)
-	(global_label "DAMP"
-		(shape passive)
-		(at 190.5 204.47 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8b6d5272-b26f-5c36-a6b5-bc83443e906b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 190.5 204.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hb_card:C")
-		(at 190.5 228.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "fe92d3a8-2cda-515e-8080-ea8f6da97f15")
-		(property "Reference" "C15"
-			(at 194.69 227.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "n.f. 630V"
-			(at 197.99 229.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1812_4532Metric"
-			(at 191.4652 232.41 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 190.5 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "-"
-			(at 190.5 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "630 V X7R 1812"
-			(at 190.5 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "RC damper, fit only if the bus rings"
-			(at 190.5 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7c2254be-c7ea-57f3-b847-bd924d7e68d6")
-		)
-		(pin "2"
-			(uuid "a01ef016-a4e7-58c3-9c36-6b995ae18636")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/5e274d13-a414-4d26-9818-9294f520d5d8"
-					(reference "C15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 190.5 224.79) (xy 190.5 222.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c0fa4898-c658-5c75-9ba9-9cb9bef4c514")
-	)
-	(global_label "DAMP"
-		(shape passive)
-		(at 190.5 222.25 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d561a631-c08a-523e-8065-e505bd937963")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 190.5 222.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 190.5 232.41) (xy 190.5 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cfb6e8cf-2f32-5b22-a0f9-2f1ec57523fb")
-	)
-	(global_label "DC-"
-		(shape passive)
-		(at 190.5 234.95 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8d49070f-4ab0-5895-8b6c-9dfae320cac9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 190.5 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hb_card:C")
-		(at 208.28 228.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "8b1c03ac-cc44-5c29-b0fb-230e37a2da78")
-		(property "Reference" "C16"
-			(at 212.47 227.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "n.f. 630V"
-			(at 215.77 229.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1812_4532Metric"
-			(at 209.2452 232.41 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 208.28 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "-"
-			(at 208.28 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "630 V X7R 1812"
-			(at 208.28 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "RC damper"
-			(at 208.28 228.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "06655fda-eaf2-5ae7-8c99-80b1533dcf9c")
-		)
-		(pin "2"
-			(uuid "d0bf98de-84cc-5a36-859d-e29b697b4120")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/5e274d13-a414-4d26-9818-9294f520d5d8"
-					(reference "C16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 208.28 224.79) (xy 208.28 222.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1ffd733b-64e2-59c5-a392-a87a16b8efe7")
-	)
-	(global_label "DAMP"
-		(shape passive)
-		(at 208.28 222.25 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "4867a391-2a0a-535b-ab3c-042f29ff1411")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 208.28 222.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 208.28 232.41) (xy 208.28 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "282d3eaa-0df4-5ac0-9718-ea4e0fa30e47")
-	)
-	(global_label "DC-"
-		(shape passive)
-		(at 208.28 234.95 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d7012a4b-8edc-5fed-afa1-0151e2078889")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 208.28 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
+		(uuid "8495310b-9457-53e7-b1f6-2897066dfd0a")
 	)
 	(text "GND joins DC- at one point"
 		(exclude_from_sim no)
@@ -5646,7 +4845,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "202ec0e6-b91c-5636-9800-a53ede7769ef")
+		(uuid "42dcfca7-8b85-54a3-8aa5-9d6156d04529")
 	)
 	(symbol
 		(lib_id "hb_card:R")
@@ -5750,7 +4949,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0f21da84-49af-5927-8868-81fb51295946")
+		(uuid "3636986b-8772-5054-a380-d43638ebaa5e")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -5826,7 +5025,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "de8fdd28-bcce-5eb9-918e-618a3cb9ca07")
+		(uuid "5e37d4f0-60b0-59b7-85a8-7c33d5789ecd")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -5838,7 +5037,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b8bdc972-5736-5efe-b539-5eb536d5cec4")
+		(uuid "1c192e25-0d97-586d-b6cf-28bc4f4b0861")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 278.13 198.12 0)
 			(effects
@@ -5859,7 +5058,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1f6a39e7-e235-5d91-9f70-12bf4c7cc59e")
+		(uuid "4b54bf62-cafe-5d4e-94a7-64f7fcfea93a")
 	)
 	(embedded_fonts no)
 )

@@ -30,7 +30,7 @@ def build():
                  desc="4-terminal shunt 2 mOhm; force 3 / 4, sense 1 (at the pin 3 end) / 2 (at the pin 4 end), "
                       "as R48 on the AC PSU baseboard",
                  pins={"1": "3", "2": "1", "3": "2", "4": "4"}),
-        from_std("Connector", "TestPoint", "TERM", "J", "TERM", desc="M3 screw terminal, Wuerth REDCUBE THR"),
+        from_std("Connector", "TestPoint", "TERM", "J", "TERM", desc="M3 screw terminal, Wuerth REDCUBE press-fit 7462810"),
         from_std("Mechanical", "MountingHole", "HOLE", "H", "HOLE", desc="Clamp screw hole, M2.5 clearance, unplated"),
         box("IMLT65R020M2H", "Q", [("G", "G", PAS), ("KS", "KS", PAS)], [("D", "D", PAS), ("S", "S", PAS)],
             desc="SiC MOSFET 650 V 20 mOhm, PG-HDSOP-16 (TOLT): S = pins 1-6, KS = 7 (driver source), G = 8, "
@@ -48,10 +48,10 @@ def build():
             desc="Shunt regulator SOT-23 (TI DBZ pinout: 1 K, 2 REF, 3 A)"),
         box("XC6206", "U", [(3, "VIN", PAS)], [(2, "VOUT", PAS), (1, "GND", PAS)],
             desc="3.3 V LDO SOT-23 (1 GND, 2 VOUT, 3 VIN)"),
-        box("T_EE10", "T", [(1, "P1", PAS), (2, "P2", PAS)],
+        box("T_EP7", "T", [(1, "P1", PAS), (2, "P2", PAS)],
             [(8, "HA", PAS), (7, "HB", PAS), (6, "HC", PAS), (5, "LA", PAS), (4, "LB", PAS), (3, "LC", PAS)],
-            desc="Gate-supply transformer EE10 vertical 4+4: primary 1-2, HS secondary 8 (start) - 7 (tap) - 6 (end = "
-                 "Kelvin source), LS secondary 5 - 4 - 3"),
+            desc="Gate-supply transformer on an EP7 SMD bobbin (8 terminals): primary 1-2, HS secondary 8 (start) - 7 (tap) - "
+                 "6 (end = Kelvin source), LS secondary 5 - 4 - 3"),
     ]
     l, r = header(range(1, 11))
     syms.append(box("HDR_2X5", "J", l, r, show_pin_names=False, desc="Keyed shrouded header 2x5, 1.27 mm"))

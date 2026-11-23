@@ -6,8 +6,9 @@
 Generated here (dimensions and their sources in SPECS below):
   Infineon_PG-HDSOP-16_TOLT            datasheet IMLT65R020M2H rev 2.0, figures 1 and 2
   ClampHole_M2.5_NPTH_2.7mm            CARD_REV1_PLAN.md section 5
-  Transformer_EE10_V_4+4               see EE10 below
-  BoxHeader_2x05_P1.27mm_Vertical_SMD  see HDR below
+  Transformer_Wuerth_EP7_SMD_8         Wuerth 070-7148 datasheet
+  Samtec_SHF-105-01-L-D-SM             Samtec prints
+  Wuerth_REDCUBE-PressFit_7462810_M3   Wuerth 7462810 datasheet
 Copied from ~/dev/ac_psu_kicad lib/ac_psu.pretty and kept as they are (IMPORTED):
   R_Shunt_FKK5R0020FE, SOIC-8W_7.5x5.85mm_P1.27mm_ADuM7701
 Every other footprint is a KiCad library footprint (tools/parts.py).
@@ -97,44 +98,52 @@ def hole():
                      "exclude_from_pos_files exclude_from_bom", b, -3.8, 3.8)
 
 
-# EE10 vertical 4+4 bobbin: PROVISIONAL dimensions until a bobbin is chosen (STATUS.md "To verify")
-EE10 = dict(pitch=2.5, rows=7.5, drill=0.9, pad=1.5, body=(10.5, 11.5))
-# keyed shrouded 2x5 1.27 mm SMD header: PROVISIONAL (pads of KiCad PinHeader_2x05_P1.27mm_Vertical_SMD,
-# shroud 12.7 x 5.1)
-HDR = dict(pad=(2.4, 0.74), padx=1.95, body=(5.1, 12.7))
-
-
-def ee10():
-    """Pins 1-4 on one row (primary 1-2, LS 3-4), 5-8 on the other going back (LS 5, HS 6-8), so
-    the HS secondary 6-7-8 sits at one end of its row, opposite the primary."""
-    e = EE10
-    bw, bh = e["body"]
-    b = rect(-bw / 2, -bh / 2, bw / 2, bh / 2, "F.Fab", 0.1) + rect(-bw / 2 - 0.12, -bh / 2 - 0.12, bw / 2 + 0.12, bh / 2 + 0.12, "F.SilkS", 0.12)
-    b += rect(-bw / 2 - 0.25, -bh / 2 - 0.25, bw / 2 + 0.25, bh / 2 + 0.25, "F.CrtYd", 0.05)
+def ep7():
+    """Wuerth EP7 SMD bobbin 070-7148 (datasheet land pattern): 8 terminals, 4 per side at 2.50 mm, pads
+    1.17 x 1.91, 6.22 mm between the pad rows inside, 10.04 outside; body 9.78 x 9.5 max, 10.54 high.
+    Row y = -4.065 (upper in the drawing): pins 1-4 left to right; row y = +4.065: pins 5-8 left to right
+    (numbering chosen for this card: 1-4 primary and LS start / tap, 5 LS end, 6-8 HS)."""
+    b = rect(-4.89, -4.75, 4.89, 4.75, "F.Fab", 0.1) + rect(-5.15, -5.3, 5.15, 5.3, "F.CrtYd", 0.05)
+    b += line(-5.0, -3.0, -5.0, 3.0, "F.SilkS", 0.12) + line(5.0, -3.0, 5.0, 3.0, "F.SilkS", 0.12)
+    b += circle(-5.0, -5.4, 0.15, "F.SilkS", 0.3, "yes")
     for i in range(4):
-        y = (i - 1.5) * e["pitch"]
-        b += tht(i + 1, -e["rows"] / 2, y, e["pad"], e["drill"], "rect" if i == 0 else "circle")
-        b += tht(8 - i, e["rows"] / 2, y, e["pad"], e["drill"])
-    return footprint("Transformer_EE10_V_4+4", f"EE10 vertical bobbin 4+4 pins, pitch {e['pitch']} mm, rows {e['rows']} mm apart "
-                     "(provisional dimensions)", "through_hole", b, -bh / 2 - 1.2, bh / 2 + 1.2)
+        x = (i - 1.5) * 2.5
+        b += smd(i + 1, x, -4.065, 1.17, 1.91, rr=0.15) + smd(i + 5, x, 4.065, 1.17, 1.91, rr=0.15)
+    return footprint("Transformer_Wuerth_EP7_SMD_8", "Wuerth EP7 SMD bobbin 070-7148, 8 terminals, pitch 2.5 mm, land pattern of the "
+                     "datasheet (pads 1.17 x 1.91, 10.04 over the pads)", "smd", b, -6.3, 6.3)
 
 
 def hdr():
-    """Pin 1 top left, odd pins left, even right (as KiCad's 2-row headers)."""
-    h = HDR
-    bw, bh = h["body"]
-    b = rect(-bw / 2, -bh / 2, bw / 2, bh / 2, "F.Fab", 0.1) + rect(-bw / 2 - 0.25, -bh / 2 - 0.25, bw / 2 + 0.25, bh / 2 + 0.25, "F.CrtYd", 0.05)
+    """Samtec SHF-105-01-L-D-SM (prints shf-1xx-01-x-d-xx-xx-xx-mkt rev AB, footprint rev A): pads 0.74 wide,
+    6.86 over the pads, 1.27 between them (2.795 long, rows at +-2.0325), pitch 1.27; body 12.70 x 5.59,
+    5.46 high. Pin 1 top left, odd pins left, even right; polarisation notch in the left wall."""
+    bw, bh = 5.59, 12.70
+    b = rect(-bw / 2, -bh / 2, bw / 2, bh / 2, "F.Fab", 0.1) + rect(-3.7, -bh / 2 - 0.25, 3.7, bh / 2 + 0.25, "F.CrtYd", 0.05)
     b += line(-bw / 2, -bh / 2 - 0.12, bw / 2, -bh / 2 - 0.12, "F.SilkS", 0.12) + line(-bw / 2, bh / 2 + 0.12, bw / 2, bh / 2 + 0.12, "F.SilkS", 0.12)
-    b += circle(-h["padx"] - 1.8, -2.54, 0.15, "F.SilkS", 0.3, "yes")
+    b += line(-bw / 2, -1.27, -bw / 2 + 0.6, -1.27, "F.Fab", 0.1) + line(-bw / 2, 1.27, -bw / 2 + 0.6, 1.27, "F.Fab", 0.1)
+    b += circle(-3.9, -2.54, 0.15, "F.SilkS", 0.3, "yes")
     for i in range(5):
         y = (i - 2) * 1.27
-        b += smd(2 * i + 1, -h["padx"], y, *h["pad"], rr=0.1) + smd(2 * i + 2, h["padx"], y, *h["pad"], rr=0.1)
-    return footprint("BoxHeader_2x05_P1.27mm_Vertical_SMD", "Keyed shrouded header 2x5, 1.27 mm, vertical, SMD (provisional dimensions)",
+        b += smd(2 * i + 1, -2.0325, y, 2.795, 0.74, rr=0.1) + smd(2 * i + 2, 2.0325, y, 2.795, 0.74, rr=0.1)
+    return footprint("Samtec_SHF-105-01-L-D-SM", "Samtec SHF-105-01-L-D-SM keyed shrouded header 2x5, 1.27 mm, vertical, SMD",
                      "smd", b, -bh / 2 - 1.2, bh / 2 + 1.2)
 
 
-SPECS = {"Infineon_PG-HDSOP-16_TOLT": tolt, "ClampHole_M2.5_NPTH_2.7mm": hole, "Transformer_EE10_V_4+4": ee10,
-         "BoxHeader_2x05_P1.27mm_Vertical_SMD": hdr}
+def term():
+    """Wuerth REDCUBE press-fit WP-BUFU 7462810, M3 blind thread (datasheet): body 5.0 x 5.0, 7.0 high, 4 pins
+    on a 2.54 x 2.54 grid, 3.5 long; drill 1.60, finished hole 1.475 +-0.05 (chemical surface; 1.45 HAL).
+    Pad 2.1 mm (chosen: 0.31 annular ring on the finished hole). 70 A."""
+    b = rect(-2.5, -2.5, 2.5, 2.5, "F.Fab", 0.1) + rect(-2.62, -2.62, 2.62, 2.62, "F.SilkS", 0.12)
+    b += rect(-2.75, -2.75, 2.75, 2.75, "F.CrtYd", 0.05) + circle(0, 0, 1.5, "F.Fab", 0.1)
+    for sx in (-1.27, 1.27):
+        for sy in (-1.27, 1.27):
+            b += tht(1, sx, sy, 2.1, 1.475)
+    return footprint("Wuerth_REDCUBE-PressFit_7462810_M3", "Wuerth REDCUBE press-fit WP-BUFU 7462810, M3, 4 pins on 2.54 mm, "
+                     "finished hole 1.475 mm (press-fit: tell the fab)", "through_hole", b, -3.6, 3.6)
+
+
+SPECS = {"Infineon_PG-HDSOP-16_TOLT": tolt, "ClampHole_M2.5_NPTH_2.7mm": hole, "Transformer_Wuerth_EP7_SMD_8": ep7,
+         "Samtec_SHF-105-01-L-D-SM": hdr, "Wuerth_REDCUBE-PressFit_7462810_M3": term}
 
 
 def main():

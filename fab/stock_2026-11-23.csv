@@ -6,7 +6,9 @@ IXYS IXDN609SIATR,C5242049,IXDN609SIATR,1982,extended,
 ADUM7701-8BRIZ-RL7,C661334,ADUM7701-8BRIZ-RL7,0,extended,not at JLC: buy at DigiKey / Mouser (not checked); CA-IS1306M25G (C5447086; 567) is a pin-compatible candidate; not verified
 FKK5R0020FE-TR,C2482698,FKK5R0020FE-TR,0,extended,not at JLC: distributor (not checked)
 TDK C5750X6S2W225K250KA,C2168251,C5750X6S2W225K250KA,0,extended,not at JLC: distributor (not checked)
-Wuerth 74650173,C5915478,74650173R,4,extended,hand-fit; buy at a distributor (not checked)
+Wuerth 7462810,,,,,press-fit M3; not searched at JLC; buy at a distributor (not checked)
+Samtec SHF-105-01-L-D-SM,C5188550,SHF-105-01-L-D-SM,,extended,Samtec direct 11831 (2026-11-23); LCSC lists it; stock not shown
+"Wuerth 070-7148 bobbin + EP7 core set, wound by hand",,,,,bobbin 070-7148; cores 150-2365 / 150-0341 (Wuerth; not checked)
 Nexperia PMEG6010CEJ,C406049,"PMEG6010CEJ,115",55405,extended,
 MMSZ5248B-7-F,C82088,MMSZ5248BT1G,21598,extended,
 MMSZ5228BS-7-F,C2895358,MMSZ5228BS-7-F,2154,extended,

@@ -7,7 +7,7 @@ before the capacitor bank, the ADuM7701 and the small parts are placed.
 from placement import *  # noqa: F401,F403
 from placement import PLACE as _BASE
 
-PLACE = dict(_BASE)
+PLACE = {r: v for r, v in _BASE.items() if r[0] in "QH"}
 PLACE.update({
     # bottom band: DC+ / DC- / MID terminals at h 13 (pad boxes 9.08 wide: 1.8 mm apart, 2.5 needed), header, LS driver
     "J1": (5.6, 13.0, 0, "B"), "J2": (16.5, 13.0, 0, "B"), "J4": (27.4, 13.0, 0, "B"),
