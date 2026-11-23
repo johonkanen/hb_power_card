@@ -2,6 +2,27 @@
 
 Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on top.
 
+## 2026-11-23 (evening): decisions of the planning session applied; HS corner still open (Claude Fable 5.2)
+
+Decisions "Fable 2026-11-23" (planning session `ac-psu-kicad-eb`, design authority by the plan header):
+
+| Decision | Done |
+|---|---|
+| 1. Rectify on side B: D11 / D12 at T1's HS pads | D11 is on side B below T1 pad 8. **D12 did not fit there** (0.75 mm between T1's pad row and the clamp circle west of x 9.25; east of D11 it comes within 2.5 mm of the MLCC DC+ pads); it stays on side A |
+| 2. Clamp and bleed parts out of the corner | D13 is at the gate pins beside R13 / D10. D14 and R14 stay in the corner: moving them needs HS_VN at the gate, one more via and bundle track |
+| 3. Card + 3 mm at the top edge | Done: **33 x 61 mm** (`tools/placement.py` H). U1 moved up 3 mm with C20; R11 / R12 / C21 stand in a column under U1's output pins; the lane bus ends at h 57.6; U5 and its parts moved up |
+| LS TL431 option may go | Dropped (U4, R25, R26 removed from the schematic) |
+| 7462810 pins cut to 0.5 mm above side A after fitting | Assembly note in `lib/parts.csv` (J1) and here |
+| Pin tables without the web | ADuM7701: as the built baseboard (`lib/ac_psu.kicad_sym`). XC6206: 1 GND, 2 VOUT, 3 VIN (tube_psu_kicad and the KiCad library). TL431 SOT-23: 1 K, 2 REF, 3 A (KiCad TL431DBZ) |
+
+Result after decisions 1-3 (`reports/route.log`): 151 of 183 connections, **32 unconnected**, parity 0. HS corner nets
+still open: HS_G (driver side to Q1.G), HS_KS (Q1.KS and T1 pad 6), HS_VP at U1 pin 8, HS_VN (D12, D14, R14 against
+U1 pin 5). As told, no fourth idea tried; list and renders sent to the planning session. Renders:
+`reports/render/card_sideA.png`, `card_In1.png`, `card_In2.png`, `card_sideB.png`.
+
+Open outside the HS corner: SD_VDD1 at U6 / C51, LS_VP at U2, LS_KS at C32 / D23, LS_TA / LS_TB between T1 and the
+rectifiers, PWM_LO at U2, MDAT_U / MDAT, TR_P1 / TR_P2, 5V at U1 / C20, 15V, 3V3, GND (6 pieces), DC- at R5.
+
 ## 2026-11-23 (later): placed on both sides, power copper done, signal routing open (Claude Fable 5.2)
 
 **Not finished.** Steps 1–4 are done; step 5 (copper) is partly done: the board is placed and checked, planes, pours

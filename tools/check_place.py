@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import placement as PL  # noqa: E402
 
 POWER = {"DC+", "DC-", "SW", "SW_T", "MID"}
+LOW_B_OK = ()
 LOW_A = ("R_0", "R_1", "C_0", "C_1206", "D_SOD", "D_0603", "SOT-23", "SOIC-8_3.9", "Infineon_PG-HDSOP", "ClampHole")
 
 

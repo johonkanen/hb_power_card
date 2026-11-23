@@ -54,9 +54,6 @@ D24,Diode_SMD:D_SOD-323
 C31,Capacitor_SMD:C_0805_2012Metric
 C32,Capacitor_SMD:C_0603_1608Metric
 R24,Resistor_SMD:R_0603_1608Metric
-U4,Package_TO_SOT_SMD:SOT-23
-R25,Resistor_SMD:R_0603_1608Metric
-R26,Resistor_SMD:R_0603_1608Metric
 T1,hb_card:Transformer_Wuerth_EP7_SMD_8
 U5,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
 C40,Capacitor_SMD:C_0805_2012Metric

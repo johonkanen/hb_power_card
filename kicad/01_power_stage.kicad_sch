@@ -1800,7 +1800,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "M3 press-fit, 70 A"
+		(property "Note" "M3 press-fit, 70 A; cut the pins to 0.5 mm above side A after fitting"
 			(at 261.62 45.72 0)
 			(effects
 				(font

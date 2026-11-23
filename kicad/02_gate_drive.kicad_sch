@@ -1271,129 +1271,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "hb_card:TL431"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "U"
-				(at -5.08 6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "TL431"
-				(at -5.08 -3.81 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Shunt regulator SOT-23 (TI DBZ pinout: 1 K, 2 REF, 3 A)"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TL431_0_1"
-				(rectangle
-					(start -5.08 5.08)
-					(end 5.08 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "TL431_1_1"
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "REF"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 2.54 180)
-					(length 2.54)
-					(name "K"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "hb_card:IXDN609"
 			(pin_names
 				(offset 1.016)
@@ -4656,7 +4533,7 @@
 			)
 		)
 	)
-	(text "No TL431 footprint on the HS rail: no room in the HS area of the card (STATUS.md).\nIf the LS option U4 proves necessary, the HS rail needs it too (next revision)."
+	(text "No TL431 footprint: the HS corner has no room for it, and one on the LS rail alone is no option\n(Fable 2026-11-23). The + rail is set by the turns and clamped by the 18 V zener."
 		(exclude_from_sim no)
 		(at 312.42 88.9 0)
 		(effects
@@ -7363,518 +7240,7 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "hb_card:TL431")
-		(at 337.82 127 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "d40210a0-2434-5313-9bea-b0f04e356c7f")
-		(property "Reference" "U4"
-			(at 332.74 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "n.f. TL431"
-			(at 332.74 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Shunt regulator SOT-23 (TI DBZ pinout: 1 K, 2 REF, 3 A)"
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "-"
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "TL431 SOT-23 (1 K, 2 REF, 3 A)"
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "LS +rail regulator option"
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "d6ddceb0-269e-5952-a165-b54da21e6ddd")
-		)
-		(pin "1"
-			(uuid "0c739ac0-e2b1-5f99-84a2-72b3bb74b786")
-		)
-		(pin "3"
-			(uuid "c2020558-ebb8-5aac-a0bb-d26a339bb328")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/e314f5b9-c5ff-43a1-a0bf-40885b5bc310"
-					(reference "U4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 330.2 124.46) (xy 326.39 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0393e857-2771-59f4-8092-3c709331f7f8")
-	)
-	(global_label "LS_REF"
-		(shape passive)
-		(at 326.39 124.46 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "eef43355-94c4-5edc-89d9-2ef20f8602dc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 326.39 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 345.44 124.46) (xy 349.25 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2467c1ec-e33c-54e5-b7bc-abf62a11ac19")
-	)
-	(global_label "LS_VP"
-		(shape passive)
-		(at 349.25 124.46 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b0351d7d-6274-5281-b46d-6bae2b991057")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 349.25 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 345.44 127) (xy 349.25 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1bea51b5-7703-5399-9a7e-3803a9c7d9c0")
-	)
-	(global_label "LS_KS"
-		(shape passive)
-		(at 349.25 127 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "5bc56eb3-fc57-5381-9a63-b0c57fbe3bea")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 349.25 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hb_card:R")
-		(at 358.14 114.3 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "1ffb1e68-e26d-5d8f-afba-d1d197674046")
-		(property "Reference" "R25"
-			(at 362.33 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "n.f. 62k"
-			(at 365.08 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 356.362 114.3 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 358.14 114.3 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 358.14 114.3 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "-"
-			(at 358.14 114.3 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" ""
-			(at 358.14 114.3 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "U4 divider"
-			(at 358.14 114.3 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "69397587-77f3-5891-8274-90ff0b31e496")
-		)
-		(pin "2"
-			(uuid "87e855d8-bbf2-5511-a983-92c8c38e0dd5")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/e314f5b9-c5ff-43a1-a0bf-40885b5bc310"
-					(reference "R25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 358.14 110.49) (xy 358.14 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d60a78be-8f52-532a-8615-f2568296c7fb")
-	)
-	(global_label "LS_VP"
-		(shape passive)
-		(at 358.14 107.95 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "eb60845e-50e6-56cd-aa7e-193f64cba4ca")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 358.14 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 358.14 118.11) (xy 358.14 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6cb37e3-0b6c-5191-8759-a083df51805d")
-	)
-	(global_label "LS_REF"
-		(shape passive)
-		(at 358.14 120.65 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "04fe9907-d294-5b63-93ca-352fc83a18fb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 358.14 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hb_card:R")
-		(at 358.14 144.78 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "43901215-c973-5a1e-a7f1-4dd068ea167c")
-		(property "Reference" "R26"
-			(at 362.33 143.51 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "n.f. 10k"
-			(at 365.08 146.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 356.362 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 358.14 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 358.14 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "-"
-			(at 358.14 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" ""
-			(at 358.14 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "U4 divider"
-			(at 358.14 144.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "0186924b-1de5-5701-92cf-a7b0911745eb")
-		)
-		(pin "2"
-			(uuid "f0ac209c-565d-5b9e-87bc-9bdcc571b9d7")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/e314f5b9-c5ff-43a1-a0bf-40885b5bc310"
-					(reference "R26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 358.14 140.97) (xy 358.14 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "82dfbbe0-3e81-512b-836e-b77aed1d90a9")
-	)
-	(global_label "LS_REF"
-		(shape passive)
-		(at 358.14 138.43 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "609f5a37-5e0c-59ab-ac45-89f47a941f2a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 358.14 138.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 358.14 148.59) (xy 358.14 151.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ee9c1689-6bfe-5eaa-8c4e-9123ad32b31d")
-	)
-	(global_label "LS_KS"
-		(shape passive)
-		(at 358.14 151.13 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "61f68042-9a0a-5848-bf8a-8ca65027a2fe")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 358.14 151.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(text "U4 + R25 / R26: footprint only (18.0 V shunt regulator on the + rail)."
+	(text "No TL431 footprint: the HS corner has no room for it, and one on the LS rail alone is no option\n(Fable 2026-11-23). The + rail is set by the turns and clamped by the 18 V zener."
 		(exclude_from_sim no)
 		(at 312.42 165.1 0)
 		(effects
@@ -7883,7 +7249,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "baf064ff-cda0-5bd5-99eb-804b923d4800")
+		(uuid "0393e857-2771-59f4-8092-3c709331f7f8")
 	)
 	(text "Gate-supply transformer T1 (EP7) and its driver"
 		(exclude_from_sim no)
@@ -7894,7 +7260,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8b8d7bad-7c60-56d5-85e9-3d6a7f45c335")
+		(uuid "eef43355-94c4-5edc-89d9-2ef20f8602dc")
 	)
 	(symbol
 		(lib_id "hb_card:IXDN609")
@@ -8018,7 +7384,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5ccef4a2-828b-5d97-8f0b-484b2b966e9b")
+		(uuid "2467c1ec-e33c-54e5-b7bc-abf62a11ac19")
 	)
 	(symbol
 		(lib_id "hb_card:15V")
@@ -8094,7 +7460,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fbd36840-ce22-553f-8d51-a1a8c356c071")
+		(uuid "b0351d7d-6274-5281-b46d-6bae2b991057")
 	)
 	(symbol
 		(lib_id "hb_card:15V")
@@ -8170,7 +7536,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4eca6890-e341-5d17-9f6a-444c0ab7813e")
+		(uuid "1bea51b5-7703-5399-9a7e-3803a9c7d9c0")
 	)
 	(global_label "PWM_TRANS"
 		(shape passive)
@@ -8182,7 +7548,7 @@
 			)
 			(justify right)
 		)
-		(uuid "01b45a48-0d20-5f18-994c-945e30bdea0a")
+		(uuid "5bc56eb3-fc57-5381-9a63-b0c57fbe3bea")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 210.82 0)
 			(effects
@@ -8196,7 +7562,7 @@
 	)
 	(no_connect
 		(at 66.04 213.36)
-		(uuid "42b8abc6-d3e7-5a98-bc1c-e2124a3940e0")
+		(uuid "d60a78be-8f52-532a-8615-f2568296c7fb")
 	)
 	(wire
 		(pts
@@ -8206,7 +7572,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cdc4d223-1247-55c3-bbb2-0e7e7e368b45")
+		(uuid "eb60845e-50e6-56cd-aa7e-193f64cba4ca")
 	)
 	(global_label "TR_P1"
 		(shape passive)
@@ -8218,7 +7584,7 @@
 			)
 			(justify left)
 		)
-		(uuid "cb2e5ef7-f5d2-5c64-82d4-eeec95f98a6a")
+		(uuid "f6cb37e3-0b6c-5191-8759-a083df51805d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 205.74 0)
 			(effects
@@ -8238,7 +7604,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a94a82d6-b5ab-59bf-83af-bf939f668799")
+		(uuid "04fe9907-d294-5b63-93ca-352fc83a18fb")
 	)
 	(global_label "TR_P1"
 		(shape passive)
@@ -8250,7 +7616,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3ec68d97-331c-522e-866c-ba69952c97bd")
+		(uuid "82dfbbe0-3e81-512b-836e-b77aed1d90a9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 208.28 0)
 			(effects
@@ -8270,7 +7636,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "98ef73a6-1b52-5c65-954a-b2c935740b05")
+		(uuid "609f5a37-5e0c-59ab-ac45-89f47a941f2a")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -8346,7 +7712,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3c71e9b1-525e-5ad4-b334-5b84dc57b365")
+		(uuid "ee9c1689-6bfe-5eaa-8c4e-9123ad32b31d")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -8516,7 +7882,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1039dded-0fc2-5c6e-a112-18b4274d1ab6")
+		(uuid "61f68042-9a0a-5848-bf8a-8ca65027a2fe")
 	)
 	(global_label "PWM_TRANS"
 		(shape passive)
@@ -8528,7 +7894,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a31ef63e-c5e0-58be-b3dc-78bf94dad409")
+		(uuid "baf064ff-cda0-5bd5-99eb-804b923d4800")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.48 234.95 0)
 			(effects
@@ -8548,7 +7914,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ee80ce0-bf61-5479-a0ee-b9f50a0ebd8d")
+		(uuid "8b8d7bad-7c60-56d5-85e9-3d6a7f45c335")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -8717,7 +8083,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "54f514fd-7ce6-56c3-a31f-eadb28ae08d1")
+		(uuid "5ccef4a2-828b-5d97-8f0b-484b2b966e9b")
 	)
 	(symbol
 		(lib_id "hb_card:15V")
@@ -8792,7 +8158,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e9bd5344-fd66-5274-9182-d72dcc0e0c9c")
+		(uuid "fbd36840-ce22-553f-8d51-a1a8c356c071")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -8961,7 +8327,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "687fff47-1771-5271-824c-ed551d701435")
+		(uuid "4eca6890-e341-5d17-9f6a-444c0ab7813e")
 	)
 	(symbol
 		(lib_id "hb_card:15V")
@@ -9036,7 +8402,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7c84d87c-83a1-5193-8f9e-c94f1d91cd71")
+		(uuid "01b45a48-0d20-5f18-994c-945e30bdea0a")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -9205,7 +8571,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d335bda4-c0e1-52db-a969-19fe1af6da42")
+		(uuid "42b8abc6-d3e7-5a98-bc1c-e2124a3940e0")
 	)
 	(global_label "TR_P2"
 		(shape passive)
@@ -9217,7 +8583,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5e3a6a61-7af0-5211-a812-cf3f73e569f6")
+		(uuid "cdc4d223-1247-55c3-bbb2-0e7e7e368b45")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 234.95 0)
 			(effects
@@ -9237,7 +8603,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "64ebb558-e954-5f39-a1e2-aa8adab57e63")
+		(uuid "cb2e5ef7-f5d2-5c64-82d4-eeec95f98a6a")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -9426,7 +8792,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b5f75c57-b0ae-5690-9e3f-b97035d407ed")
+		(uuid "a94a82d6-b5ab-59bf-83af-bf939f668799")
 	)
 	(global_label "TR_P1"
 		(shape passive)
@@ -9438,7 +8804,7 @@
 			)
 			(justify right)
 		)
-		(uuid "54d3a3f1-dc80-5fce-95db-2a2176708b6e")
+		(uuid "3ec68d97-331c-522e-866c-ba69952c97bd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 203.2 0)
 			(effects
@@ -9458,7 +8824,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3eb4c7e1-66b5-5a3e-a57e-648d8b7d55f9")
+		(uuid "98ef73a6-1b52-5c65-954a-b2c935740b05")
 	)
 	(global_label "TR_P2"
 		(shape passive)
@@ -9470,7 +8836,7 @@
 			)
 			(justify right)
 		)
-		(uuid "41c84cef-a645-5fde-9385-9a292d8ed116")
+		(uuid "3c71e9b1-525e-5ad4-b334-5b84dc57b365")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 205.74 0)
 			(effects
@@ -9490,7 +8856,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e89108d1-39d6-5a0c-a216-c70a944d2713")
+		(uuid "1039dded-0fc2-5c6e-a112-18b4274d1ab6")
 	)
 	(global_label "HS_TA"
 		(shape passive)
@@ -9502,7 +8868,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3a417b50-d899-59eb-bfd5-7ccc8b5a0799")
+		(uuid "a31ef63e-c5e0-58be-b3dc-78bf94dad409")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 203.2 0)
 			(effects
@@ -9522,7 +8888,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7a664b26-9304-5890-8ba3-b4f7abc65abb")
+		(uuid "0ee80ce0-bf61-5479-a0ee-b9f50a0ebd8d")
 	)
 	(global_label "HS_TB"
 		(shape passive)
@@ -9534,7 +8900,7 @@
 			)
 			(justify left)
 		)
-		(uuid "21cd402c-d819-570c-b7bd-2e75f6437671")
+		(uuid "54f514fd-7ce6-56c3-a31f-eadb28ae08d1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 205.74 0)
 			(effects
@@ -9554,7 +8920,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6fcd4d18-030a-54b6-87a2-4fbd2260db66")
+		(uuid "e9bd5344-fd66-5274-9182-d72dcc0e0c9c")
 	)
 	(global_label "HS_KS"
 		(shape passive)
@@ -9566,7 +8932,7 @@
 			)
 			(justify left)
 		)
-		(uuid "973c5104-ee5c-5666-86f0-cc8d15a6b826")
+		(uuid "687fff47-1771-5271-824c-ed551d701435")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 208.28 0)
 			(effects
@@ -9586,7 +8952,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7661763b-f0b7-55f5-ab00-bc4d69f7fd37")
+		(uuid "7c84d87c-83a1-5193-8f9e-c94f1d91cd71")
 	)
 	(global_label "LS_TA"
 		(shape passive)
@@ -9598,7 +8964,7 @@
 			)
 			(justify left)
 		)
-		(uuid "add4ed69-0a9b-5283-b51d-be7942ba85ff")
+		(uuid "d335bda4-c0e1-52db-a969-19fe1af6da42")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 210.82 0)
 			(effects
@@ -9618,7 +8984,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4d1cb4d7-a2bc-5b3d-a07e-b8db0e3ca76c")
+		(uuid "5e3a6a61-7af0-5211-a812-cf3f73e569f6")
 	)
 	(global_label "LS_TB"
 		(shape passive)
@@ -9630,7 +8996,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ff0921ef-ded1-5287-9cab-4e94028ad0ed")
+		(uuid "64ebb558-e954-5f39-a1e2-aa8adab57e63")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 213.36 0)
 			(effects
@@ -9650,7 +9016,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f9a67074-f55a-5e0d-88df-1e15dd031f09")
+		(uuid "b5f75c57-b0ae-5690-9e3f-b97035d407ed")
 	)
 	(global_label "LS_KS"
 		(shape passive)
@@ -9662,7 +9028,7 @@
 			)
 			(justify left)
 		)
-		(uuid "396288ac-96d3-5ed1-a0bf-fdc883d46642")
+		(uuid "54d3a3f1-dc80-5fce-95db-2a2176708b6e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 203.2 215.9 0)
 			(effects
@@ -9683,7 +9049,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6b162aab-9d56-5c9d-909c-9293fcbda89c")
+		(uuid "3eb4c7e1-66b5-5a3e-a57e-648d8b7d55f9")
 	)
 	(embedded_fonts no)
 )

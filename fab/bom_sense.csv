@@ -33,4 +33,4 @@ qty,refdes,value,footprint,mpn,jlc_code,jlc_part,jlc_stock,jlc_lib,other_source
 2,C56 C57,1u,C_0603_1608Metric,,C3015156,CSA0603X5R105K160JT,1557300,extended,
 1,J5,CTRL,Samtec_SHF-105-01-L-D-TH,Samtec SHF-105-01-L-D-TH,C5883263,SHF-105-01-L-D-TH,,extended,LCSC lists it (stock not shown); Samtec direct stock seen for the -SM version only (11831 on 2026-11-23)
 2,C61 C63,10u 25V,C_0805_2012Metric,10 uF 25 V X5R 0805,C5448891,TCC0805X5R106K250FT,294521,extended,
-,DNP: J4 D10 D20 U4 R25 R26,,,,,,,,
+,DNP: J4 D10 D20,,,,,,,,

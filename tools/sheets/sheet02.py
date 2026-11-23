@@ -5,9 +5,9 @@ transformer driver U5 (IXDN609, PWM_TRANS)."""
 from _common import *  # noqa: F401,F403
 
 sh = sheet("02_gate_drive.kicad_sch")
-REFS = ["U1", "U2", "U4", "U5", "T1",
+REFS = ["U1", "U2", "U5", "T1",
         "R10", "R11", "R12", "R13", "R14", "C20", "C21", "C22", "D10", "D11", "D12", "D13", "D14",
-        "R20", "R21", "R22", "R23", "R24", "R25", "R26", "C30", "C31", "C32", "D20", "D21", "D22", "D23", "D24",
+        "R20", "R21", "R22", "R23", "R24", "C30", "C31", "C32", "D20", "D21", "D22", "D23", "D24",
         "C40", "C41", "C42", "R40"]
 
 
@@ -27,14 +27,8 @@ def driver(Y, s, u, n, pwm):
     row(sh, x0 + g(30), Y - g(10), [(D(3), f"{s}_VP", f"{s}_KS"), (C(1), f"{s}_VP", f"{s}_KS")])
     row(sh, x0 + g(30), Y + g(14), [(D(4), f"{s}_KS", f"{s}_VN"), (C(2), f"{s}_KS", f"{s}_VN")])
     row(sh, x0 + g(62), Y, [(R(4), f"{s}_VP", f"{s}_VN")])
-    if s == "HS":
-        sh.text("No TL431 footprint on the HS rail: no room in the HS area of the card (STATUS.md).\n"
-                "If the LS option U4 proves necessary, the HS rail needs it too (next revision).", x0 + g(76), Y + g(30))
-        return
-    chip(sh, "U4", x0 + g(96), Y, {2: f"{s}_REF", 1: f"{s}_VP", 3: f"{s}_KS"}, n=3)
-    row(sh, x0 + g(112), Y - g(10), [(R(5), f"{s}_VP", f"{s}_REF")])
-    row(sh, x0 + g(112), Y + g(14), [(R(6), f"{s}_REF", f"{s}_KS")])
-    sh.text(f"U4 + {R(5)} / {R(6)}: footprint only (18.0 V shunt regulator on the + rail).", x0 + g(76), Y + g(30))
+    sh.text("No TL431 footprint: the HS corner has no room for it, and one on the LS rail alone is no option\n"
+            "(Fable 2026-11-23). The + rail is set by the turns and clamped by the 18 V zener.", x0 + g(76), Y + g(30))
 
 
 driver(g(40), "HS", "U1", 1, "PWM_HI")

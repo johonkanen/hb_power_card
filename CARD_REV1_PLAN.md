@@ -95,7 +95,7 @@ one BOM per variant.
 
 | Item | Decision |
 |---|---|
-| Outline | 33.0 × 58.0 mm, 1.6 mm. Origin at the bottom-left corner seen from side B. The card bottom edge is 4.0 mm above the baseboard |
+| Outline | 33.0 × 58.0 mm (**61.0 mm since 2026-11-23, §9**), 1.6 mm. Origin at the bottom-left corner seen from side B. The card bottom edge is 4.0 mm above the baseboard |
 | Packages | LS centre 23.2 mm and HS centre 40.2 mm above the card bottom edge, on the card centre line, lead rows horizontal |
 | Clamp | 4 × M2.5 clearance holes (2.7 mm, unplated) at ±12.5 mm from the centre line, at the two press-bar heights of `sketch/gen.py`. Keep 2.5 mm from every copper feature to a 5.5 mm circle around each hole (screw head and spacer, PE). Press-bar strips on side B behind both package centres: 6 mm wide, no parts, no vias under the bar feet |
 | Stackup | 4 layers, JLC04161H-7628, **2 oz outer, 1 oz inner**. Check on JLC's capability page that this stack is offered with 2 oz outer copper; if not, record what is and use it |
@@ -134,6 +134,8 @@ The Si8271 narrow body and the transformer are functional isolation only; under 
 - Worker: terminals Würth **7462810** (press-fit M3, 5 × 5 mm); header Samtec **SHF-105-01-L-D-TH**; transformer on the
   Würth EP7 SMD bobbin; side-B bands as in STATUS.md; no TL431 footprint on the HS rail; a 3.3 V regulator for the
   ADuM7701 logic side; MID keeps 1.5 mm to DC+ / DC−.
+- Fable 2026-11-23: outline **33 × 61 mm** (3 mm added at the top edge; bottom edge, package centres and clamp
+  holes unchanged); D11 on side B at T1; D13 at the gate pins; no TL431 footprint on either rail.
 - §8 for the baseboard: the pinout is unchanged; the terminal part is 7462810 and the header SHF-105-01-L-D-TH.
 
 ## 8. Interface summary for the baseboard
