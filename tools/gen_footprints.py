@@ -97,7 +97,44 @@ def hole():
                      "exclude_from_pos_files exclude_from_bom", b, -3.8, 3.8)
 
 
-SPECS = {"Infineon_PG-HDSOP-16_TOLT": tolt, "ClampHole_M2.5_NPTH_2.7mm": hole}
+# EE10 vertical 4+4 bobbin: PROVISIONAL dimensions until a bobbin is chosen (STATUS.md "To verify")
+EE10 = dict(pitch=2.5, rows=7.5, drill=0.9, pad=1.5, body=(10.5, 11.5))
+# keyed shrouded 2x5 1.27 mm SMD header: PROVISIONAL (pads of KiCad PinHeader_2x05_P1.27mm_Vertical_SMD,
+# shroud 12.7 x 5.1)
+HDR = dict(pad=(2.4, 0.74), padx=1.95, body=(5.1, 12.7))
+
+
+def ee10():
+    """Pins 1-4 on one row (primary 1-2, LS 3-4), 5-8 on the other going back (LS 5, HS 6-8), so
+    the HS secondary 6-7-8 sits at one end of its row, opposite the primary."""
+    e = EE10
+    bw, bh = e["body"]
+    b = rect(-bw / 2, -bh / 2, bw / 2, bh / 2, "F.Fab", 0.1) + rect(-bw / 2 - 0.12, -bh / 2 - 0.12, bw / 2 + 0.12, bh / 2 + 0.12, "F.SilkS", 0.12)
+    b += rect(-bw / 2 - 0.25, -bh / 2 - 0.25, bw / 2 + 0.25, bh / 2 + 0.25, "F.CrtYd", 0.05)
+    for i in range(4):
+        y = (i - 1.5) * e["pitch"]
+        b += tht(i + 1, -e["rows"] / 2, y, e["pad"], e["drill"], "rect" if i == 0 else "circle")
+        b += tht(8 - i, e["rows"] / 2, y, e["pad"], e["drill"])
+    return footprint("Transformer_EE10_V_4+4", f"EE10 vertical bobbin 4+4 pins, pitch {e['pitch']} mm, rows {e['rows']} mm apart "
+                     "(provisional dimensions)", "through_hole", b, -bh / 2 - 1.2, bh / 2 + 1.2)
+
+
+def hdr():
+    """Pin 1 top left, odd pins left, even right (as KiCad's 2-row headers)."""
+    h = HDR
+    bw, bh = h["body"]
+    b = rect(-bw / 2, -bh / 2, bw / 2, bh / 2, "F.Fab", 0.1) + rect(-bw / 2 - 0.25, -bh / 2 - 0.25, bw / 2 + 0.25, bh / 2 + 0.25, "F.CrtYd", 0.05)
+    b += line(-bw / 2, -bh / 2 - 0.12, bw / 2, -bh / 2 - 0.12, "F.SilkS", 0.12) + line(-bw / 2, bh / 2 + 0.12, bw / 2, bh / 2 + 0.12, "F.SilkS", 0.12)
+    b += circle(-h["padx"] - 1.8, -2.54, 0.15, "F.SilkS", 0.3, "yes")
+    for i in range(5):
+        y = (i - 2) * 1.27
+        b += smd(2 * i + 1, -h["padx"], y, *h["pad"], rr=0.1) + smd(2 * i + 2, h["padx"], y, *h["pad"], rr=0.1)
+    return footprint("BoxHeader_2x05_P1.27mm_Vertical_SMD", "Keyed shrouded header 2x5, 1.27 mm, vertical, SMD (provisional dimensions)",
+                     "smd", b, -bh / 2 - 1.2, bh / 2 + 1.2)
+
+
+SPECS = {"Infineon_PG-HDSOP-16_TOLT": tolt, "ClampHole_M2.5_NPTH_2.7mm": hole, "Transformer_EE10_V_4+4": ee10,
+         "BoxHeader_2x05_P1.27mm_Vertical_SMD": hdr}
 
 
 def main():
