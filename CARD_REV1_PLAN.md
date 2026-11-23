@@ -23,6 +23,16 @@ AFE / inverter plain, DAB). It is a draft: nothing is ordered and nothing is pus
    `tools/p2k/bin/kipy`), `tools/drc.py`, `tools/erc.sh`, and sheet 8 for the ADuM7701 circuits of U4 / U5.
 7. `reference/datasheets/infineon-imlt65r020m2h-datasheet-en.pdf` for the TOLT footprint and pinout.
 
+## 2a. Environment (facts that are not in the repo)
+
+- KiCad 10.0.7 exists only as `~/kicad/kicad-10.0.7-x86_64.AppImage`. Do not run it directly (the GUI hangs).
+  This repo has no tooling yet: use `~/dev/ac_psu_kicad-v6/tools/p2k/bin/kipy` (pcbnew Python) and copy the
+  pattern of that repo's `tools/erc.sh`, `tools/drc.py` and render scripts. p2k is the submodule
+  `https://github.com/johonkanen/proteus2kicad.git`; add it here the same way if that is simpler.
+- pcbnew traps met so far are in `~/dev/ac_psu_kicad-v6/STATUS.md` and V6_PLAN.md §3.
+- The clamp-screw heights are not a named constant in `sketch/gen.py`: read them from the press-bar drawing code
+  (bars 6 mm tall starting 3 mm above each package centre line in that drawing) and record the values you use.
+
 ## 3. Working rules
 
 - Work in this worktree (`~/dev/hb_power_card-rev1`, branch `card-rev1`). Commit each step. Do not push, do not
