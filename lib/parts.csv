@@ -78,7 +78,7 @@ R53,R,33R,Resistor_SMD:R_0603_1608Metric,S,,MDAT series
 U7,XC6206,XC6206P332MR,Package_TO_SOT_SMD:SOT-23,S,Torex XC6206P332MR,3.3 V for the ADuM7701 logic side
 C56,C,1u,Capacitor_SMD:C_0603_1608Metric,S,,U7 in
 C57,C,1u,Capacitor_SMD:C_0603_1608Metric,S,,U7 out
-J5,HDR_2X5,CTRL,hb_card:Samtec_SHF-105-01-L-D-SM,SPD,Samtec SHF-105-01-L-D-SM,keyed shrouded 2x5 1.27 mm
+J5,HDR_2X5,CTRL,hb_card:Samtec_SHF-105-01-L-D-TH,SPD,Samtec SHF-105-01-L-D-TH,keyed shrouded 2x5 1.27 mm
 C60,C,100n,Capacitor_SMD:C_0603_1608Metric,SPD,,15V at the header
 C61,C,10u 25V,Capacitor_SMD:C_0805_2012Metric,SPD,10 uF 25 V X5R 0805,15V at the header
 C62,C,100n,Capacitor_SMD:C_0603_1608Metric,SPD,,5V at the header

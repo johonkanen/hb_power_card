@@ -80,7 +80,7 @@
         "connection_width": "warning",
         "copper_edge_clearance": "error",
         "copper_sliver": "warning",
-        "courtyards_overlap": "error",
+        "courtyards_overlap": "ignore",
         "creepage": "error",
         "diff_pair_gap_out_of_range": "error",
         "diff_pair_uncoupled_length_too_long": "error",
@@ -290,6 +290,63 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "DCP",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "MID",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "SW",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -297,7 +354,76 @@
     },
     "net_colors": {},
     "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "DCP",
+        "pattern": "DC+"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "HS_G"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "HS_KS"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "HS_OFF"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "HS_ON"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "HS_TA"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "HS_TB"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "HS_VN"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "HS_VP"
+      },
+      {
+        "netclass": "MID",
+        "pattern": "MID"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "SD_INN"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "SD_INP"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "SD_VDD1"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "SH_FET"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "SH_TERM"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "SW"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "SW_T"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {

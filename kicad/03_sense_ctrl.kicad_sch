@@ -4874,7 +4874,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "hb_card:Samtec_SHF-105-01-L-D-SM"
+		(property "Footprint" "hb_card:Samtec_SHF-105-01-L-D-TH"
 			(at 88.9 210.82 0)
 			(effects
 				(font
@@ -4910,7 +4910,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Samtec SHF-105-01-L-D-SM"
+		(property "MPN" "Samtec SHF-105-01-L-D-TH"
 			(at 88.9 210.82 0)
 			(effects
 				(font

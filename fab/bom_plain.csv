@@ -21,7 +21,7 @@ qty,refdes,value,footprint,mpn,jlc_code,jlc_part,jlc_stock,jlc_lib,other_source
 1,T1,EP7 8t : 2 x (19t + 3t),Transformer_Wuerth_EP7_SMD_8,"Wuerth 070-7148 bobbin + EP7 core set, wound by hand",,,,,bobbin 070-7148; cores 150-2365 / 150-0341 (Wuerth; not checked)
 1,U5,IXDN609SIATR,SOIC-8_3.9x4.9mm_P1.27mm,IXYS IXDN609SIATR,C5242049,IXDN609SIATR,1982,extended,
 1,C42,100n,C_0603_1608Metric,100 nF 50 V X7R 0603,C14663,CC0603KRX7R9BB104,52093314,basic,
-1,J5,CTRL,Samtec_SHF-105-01-L-D-SM,Samtec SHF-105-01-L-D-SM,C5188550,SHF-105-01-L-D-SM,,extended,Samtec direct 11831 (2026-11-23); LCSC lists it; stock not shown
+1,J5,CTRL,Samtec_SHF-105-01-L-D-TH,Samtec SHF-105-01-L-D-TH,C5883263,SHF-105-01-L-D-TH,,extended,LCSC lists it (stock not shown); Samtec direct stock seen for the -SM version only (11831 on 2026-11-23)
 2,C61 C63,10u 25V,C_0805_2012Metric,10 uF 25 V X5R 0805,C5448891,TCC0805X5R106K250FT,294521,extended,
 ,R4 pads,copper link soldered across the shunt pads,,,,,,,
 ,DNP: R4 J4 D10 D20 U4 R25 R26 U6 R50 D50 C50 C51 R51 R52 C52 C53 C54 C55 R53 U7 C56 C57,,,,,,,,

@@ -89,6 +89,9 @@ def main():
                 b = g.GetBoundingBox()
                 ext.append((b.GetLeft(), b.GetTop(), b.GetRight(), b.GetBottom()))
         shapes = [(*p.box, p.net) for p in pads if p.ref == ref and not p.npth]
+        tht = [(*p.box, p.net) for p in pads if p.ref == ref and not p.npth and p.sides == "AB"]
+        if tht:                          # the pins of a through-hole part are on the other side too
+            bodies.append((ref + " (pins)", "A" if side == "B" else "B", tht, "ClampHole pins"))
         if ext:
             l, t, r, bt = min(e[0] for e in ext), min(e[1] for e in ext), max(e[2] for e in ext), max(e[3] for e in ext)
             x0, h0 = C(pcbnew.VECTOR2I(r, bt))
@@ -146,11 +149,11 @@ def main():
                     if b[1] < hc + PL.BAR_W / 2 - 1e-6 and b[3] > hc - PL.BAR_W / 2 + 1e-6:
                         errs.append(f"bar: {ref} h {b[1]:.2f}..{b[3]:.2f} reaches into the bar strip at {hc}")
                         break
-        elif not name.startswith(LOW_A):
+        elif not name.startswith(LOW_A) and not ref.endswith("(pins)"):
             errs.append(f"side A: {ref} ({name}) is not a low part")
     for i, (ra, sa, sha, _) in enumerate(bodies):
         for rb, sb, shb, _ in bodies[i + 1:]:
-            if sa != sb or ra[0] == "H" or rb[0] == "H":
+            if sa != sb or ra[0] == "H" or rb[0] == "H" or ra.split()[0] == rb.split()[0]:
                 continue
             hit = [(a_, b_) for a_ in sha for b_ in shb
                    if min(a_[2], b_[2]) - max(a_[0], b_[0]) > -0.15 and min(a_[3], b_[3]) - max(a_[1], b_[1]) > -0.15
@@ -158,7 +161,7 @@ def main():
             if hit:
                 errs.append(f"parts overlap on side {sa}: {ra} - {rb}")
     unplaced = sorted(fp.GetReference() for fp in board.GetFootprints() if fp.GetReference() not in PL.PLACE)
-    print(f"check_place: {len(bodies)} parts placed, {len(unplaced)} not placed" + (": " + " ".join(unplaced) if unplaced else ""))
+    print(f"check_place: {len([b for b in bodies if not b[0].endswith('(pins)')])} parts placed, {len(unplaced)} not placed" + (": " + " ".join(unplaced) if unplaced else ""))
     for key, (d, p, q) in sorted(worst.items()):
         print(f"check_place: smallest {key[0]}-{key[1]} pad gap {d:.2f} mm ({p.ref}.{p.num} - {q.ref}.{q.num})")
     print(f"check_place: smallest pad distance to a clamp PE circle {wh:.2f} mm")

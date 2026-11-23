@@ -78,7 +78,7 @@ R53,Resistor_SMD:R_0603_1608Metric
 U7,Package_TO_SOT_SMD:SOT-23
 C56,Capacitor_SMD:C_0603_1608Metric
 C57,Capacitor_SMD:C_0603_1608Metric
-J5,hb_card:Samtec_SHF-105-01-L-D-SM
+J5,hb_card:Samtec_SHF-105-01-L-D-TH
 C60,Capacitor_SMD:C_0603_1608Metric
 C61,Capacitor_SMD:C_0805_2012Metric
 C62,Capacitor_SMD:C_0603_1608Metric

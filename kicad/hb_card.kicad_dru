@@ -1,0 +1,59 @@
+(version 1)
+# Insulation groups of the half-bridge card (CARD_REV1_PLAN.md section 6; written by tools/copper.py).
+# Net classes: DCP = DC+, SW = switch node with the HS gate drive and the ADuM7701 input side, MID = bank
+# midpoint, Default = DC- with GND, the CTRL nets, the LS gate drive and the transformer primary.
+# Pad to pad is left to tools/check_place.py (the gap under a part is the package gap).
+(rule "DCP-SW outer"
+  (layer outer)
+  (constraint clearance (min 2.5mm))
+  (condition "((A.NetClass == 'DCP' && B.NetClass == 'SW') || (A.NetClass == 'SW' && B.NetClass == 'DCP')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "DCP-SW inner"
+  (layer inner)
+  (constraint clearance (min 1.0mm))
+  (condition "((A.NetClass == 'DCP' && B.NetClass == 'SW') || (A.NetClass == 'SW' && B.NetClass == 'DCP')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "DCP-MID outer"
+  (layer outer)
+  (constraint clearance (min 1.5mm))
+  (condition "((A.NetClass == 'DCP' && B.NetClass == 'MID') || (A.NetClass == 'MID' && B.NetClass == 'DCP')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "DCP-MID inner"
+  (layer inner)
+  (constraint clearance (min 1.0mm))
+  (condition "((A.NetClass == 'DCP' && B.NetClass == 'MID') || (A.NetClass == 'MID' && B.NetClass == 'DCP')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "DCP-DCN outer"
+  (layer outer)
+  (constraint clearance (min 2.5mm))
+  (condition "((A.NetClass == 'DCP' && B.NetClass == 'Default') || (A.NetClass == 'Default' && B.NetClass == 'DCP')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "DCP-DCN inner"
+  (layer inner)
+  (constraint clearance (min 1.0mm))
+  (condition "((A.NetClass == 'DCP' && B.NetClass == 'Default') || (A.NetClass == 'Default' && B.NetClass == 'DCP')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "SW-MID outer"
+  (layer outer)
+  (constraint clearance (min 2.5mm))
+  (condition "((A.NetClass == 'SW' && B.NetClass == 'MID') || (A.NetClass == 'MID' && B.NetClass == 'SW')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "SW-MID inner"
+  (layer inner)
+  (constraint clearance (min 1.0mm))
+  (condition "((A.NetClass == 'SW' && B.NetClass == 'MID') || (A.NetClass == 'MID' && B.NetClass == 'SW')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "SW-DCN outer"
+  (layer outer)
+  (constraint clearance (min 2.5mm))
+  (condition "((A.NetClass == 'SW' && B.NetClass == 'Default') || (A.NetClass == 'Default' && B.NetClass == 'SW')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "SW-DCN inner"
+  (layer inner)
+  (constraint clearance (min 1.0mm))
+  (condition "((A.NetClass == 'SW' && B.NetClass == 'Default') || (A.NetClass == 'Default' && B.NetClass == 'SW')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "MID-DCN outer"
+  (layer outer)
+  (constraint clearance (min 1.5mm))
+  (condition "((A.NetClass == 'MID' && B.NetClass == 'Default') || (A.NetClass == 'Default' && B.NetClass == 'MID')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "MID-DCN inner"
+  (layer inner)
+  (constraint clearance (min 1.0mm))
+  (condition "((A.NetClass == 'MID' && B.NetClass == 'Default') || (A.NetClass == 'Default' && B.NetClass == 'MID')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "clamp screws are PE"
+  (constraint hole_clearance (min 3.90mm))
+  (condition "A.Pad_Type == 'NPTH, mechanical'"))
+(rule "power copper to the card edge"
+  (constraint edge_clearance (min 1.0mm))
+  (condition "A.NetName == 'DC+' || A.NetName == 'DC-' || A.NetName == 'SW' || A.NetName == 'SW_T' || A.NetName == 'MID'"))

@@ -7,7 +7,7 @@ Generated here (dimensions and their sources in SPECS below):
   Infineon_PG-HDSOP-16_TOLT            datasheet IMLT65R020M2H rev 2.0, figures 1 and 2
   ClampHole_M2.5_NPTH_2.7mm            CARD_REV1_PLAN.md section 5
   Transformer_Wuerth_EP7_SMD_8         Wuerth 070-7148 datasheet
-  Samtec_SHF-105-01-L-D-SM             Samtec prints
+  Samtec_SHF-105-01-L-D-TH             Samtec prints
   Wuerth_REDCUBE-PressFit_7462810_M3   Wuerth 7462810 datasheet
 Copied from ~/dev/ac_psu_kicad lib/ac_psu.pretty and kept as they are (IMPORTED):
   R_Shunt_FKK5R0020FE, SOIC-8W_7.5x5.85mm_P1.27mm_ADuM7701
@@ -95,7 +95,7 @@ def hole():
     b = npth(0, 0, 2.7) + circle(0, 0, 2.75, "Cmts.User", 0.1) + circle(0, 0, 2.75, "F.CrtYd", 0.05)
     b += circle(0, 0, 2.75, "B.CrtYd", 0.05)
     return footprint("ClampHole_M2.5_NPTH_2.7mm", "Clamp screw hole M2.5, 2.7 mm unplated; 5.5 mm circle = screw head / spacer (PE)",
-                     "exclude_from_pos_files exclude_from_bom", b, -3.8, 3.8)
+                     "", b, -3.8, 3.8)
 
 
 def ep7():
@@ -114,36 +114,37 @@ def ep7():
 
 
 def hdr():
-    """Samtec SHF-105-01-L-D-SM (prints shf-1xx-01-x-d-xx-xx-xx-mkt rev AB, footprint rev A): pads 0.74 wide,
-    6.86 over the pads, 1.27 between them (2.795 long, rows at +-2.0325), pitch 1.27; body 12.70 x 5.59,
-    5.46 high. Pin 1 top left, odd pins left, even right; polarisation notch in the left wall."""
+    """Samtec SHF-105-01-L-D-TH (print shf-1xx-01-x-d-xx-xx-xx-mkt rev AB): body 12.70 x 5.59, 5.33 high, pins 0.41 mm
+    square on a 1.27 x 1.27 grid, tail 1.91 below the body. Hole 0.74 (read from the right-angle layout sheet; the
+    vertical sheet was not seen: To verify), pad 1.05. Pin 1 top left, odd pins left, even right; notch in the
+    left wall. Through-hole because an SMD header between the terminals cannot fan out (STATUS.md)."""
     bw, bh = 5.59, 12.70
-    b = rect(-bw / 2, -bh / 2, bw / 2, bh / 2, "F.Fab", 0.1) + rect(-3.7, -bh / 2 - 0.25, 3.7, bh / 2 + 0.25, "F.CrtYd", 0.05)
-    b += line(-bw / 2, -bh / 2 - 0.12, bw / 2, -bh / 2 - 0.12, "F.SilkS", 0.12) + line(-bw / 2, bh / 2 + 0.12, bw / 2, bh / 2 + 0.12, "F.SilkS", 0.12)
+    b = rect(-bw / 2, -bh / 2, bw / 2, bh / 2, "F.Fab", 0.1) + rect(-bw / 2 - 0.25, -bh / 2 - 0.25, bw / 2 + 0.25, bh / 2 + 0.25, "F.CrtYd", 0.05)
+    b += rect(-bw / 2 - 0.12, -bh / 2 - 0.12, bw / 2 + 0.12, bh / 2 + 0.12, "F.SilkS", 0.12)
     b += line(-bw / 2, -1.27, -bw / 2 + 0.6, -1.27, "F.Fab", 0.1) + line(-bw / 2, 1.27, -bw / 2 + 0.6, 1.27, "F.Fab", 0.1)
-    b += circle(-3.9, -2.54, 0.15, "F.SilkS", 0.3, "yes")
+    b += circle(-3.3, -2.54, 0.15, "F.SilkS", 0.3, "yes")
     for i in range(5):
         y = (i - 2) * 1.27
-        b += smd(2 * i + 1, -2.0325, y, 2.795, 0.74, rr=0.1) + smd(2 * i + 2, 2.0325, y, 2.795, 0.74, rr=0.1)
-    return footprint("Samtec_SHF-105-01-L-D-SM", "Samtec SHF-105-01-L-D-SM keyed shrouded header 2x5, 1.27 mm, vertical, SMD",
-                     "smd", b, -bh / 2 - 1.2, bh / 2 + 1.2)
+        b += tht(2 * i + 1, -0.635, y, 1.05, 0.74, "rect" if i == 0 else "circle") + tht(2 * i + 2, 0.635, y, 1.05, 0.74)
+    return footprint("Samtec_SHF-105-01-L-D-TH", "Samtec SHF-105-01-L-D-TH keyed shrouded header 2x5, 1.27 mm, vertical, through-hole",
+                     "through_hole", b, -bh / 2 - 1.2, bh / 2 + 1.2)
 
 
 def term():
     """Wuerth REDCUBE press-fit WP-BUFU 7462810, M3 blind thread (datasheet): body 5.0 x 5.0, 7.0 high, 4 pins
     on a 2.54 x 2.54 grid, 3.5 long; drill 1.60, finished hole 1.475 +-0.05 (chemical surface; 1.45 HAL).
-    Pad 2.1 mm (chosen: 0.31 annular ring on the finished hole). 70 A."""
+    Pad 2.0 mm (chosen: 0.26 annular ring on the finished hole). 70 A."""
     b = rect(-2.5, -2.5, 2.5, 2.5, "F.Fab", 0.1) + rect(-2.62, -2.62, 2.62, 2.62, "F.SilkS", 0.12)
     b += rect(-2.75, -2.75, 2.75, 2.75, "F.CrtYd", 0.05) + circle(0, 0, 1.5, "F.Fab", 0.1)
     for sx in (-1.27, 1.27):
         for sy in (-1.27, 1.27):
-            b += tht(1, sx, sy, 2.1, 1.475)
+            b += tht(1, sx, sy, 2.0, 1.475)
     return footprint("Wuerth_REDCUBE-PressFit_7462810_M3", "Wuerth REDCUBE press-fit WP-BUFU 7462810, M3, 4 pins on 2.54 mm, "
                      "finished hole 1.475 mm (press-fit: tell the fab)", "through_hole", b, -3.6, 3.6)
 
 
 SPECS = {"Infineon_PG-HDSOP-16_TOLT": tolt, "ClampHole_M2.5_NPTH_2.7mm": hole, "Transformer_Wuerth_EP7_SMD_8": ep7,
-         "Samtec_SHF-105-01-L-D-SM": hdr, "Wuerth_REDCUBE-PressFit_7462810_M3": term}
+         "Samtec_SHF-105-01-L-D-TH": hdr, "Wuerth_REDCUBE-PressFit_7462810_M3": term}
 
 
 def main():

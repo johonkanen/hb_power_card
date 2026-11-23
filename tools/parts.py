@@ -35,7 +35,7 @@ TERM = f"{LIB}:Wuerth_REDCUBE-PressFit_7462810_M3"
 ADUM = f"{LIB}:SOIC-8W_7.5x5.85mm_P1.27mm_ADuM7701"
 SHUNT = f"{LIB}:R_Shunt_FKK5R0020FE"
 EP7 = f"{LIB}:Transformer_Wuerth_EP7_SMD_8"
-HDR = f"{LIB}:Samtec_SHF-105-01-L-D-SM"
+HDR = f"{LIB}:Samtec_SHF-105-01-L-D-TH"
 HOLE = f"{LIB}:ClampHole_M2.5_NPTH_2.7mm"
 
 ALL = "SPD"
@@ -113,7 +113,7 @@ PARTS = [
     ("U7", "XC6206", "XC6206P332MR", SOT23, "S", "Torex XC6206P332MR", "3.3 V for the ADuM7701 logic side"),
     ("C56", "C", "1u", C0603, "S", "", "U7 in"),
     ("C57", "C", "1u", C0603, "S", "", "U7 out"),
-    ("J5", "HDR_2X5", "CTRL", HDR, ALL, "Samtec SHF-105-01-L-D-SM", "keyed shrouded 2x5 1.27 mm"),
+    ("J5", "HDR_2X5", "CTRL", HDR, ALL, "Samtec SHF-105-01-L-D-TH", "keyed shrouded 2x5 1.27 mm"),
     ("C60", "C", "100n", C0603, ALL, "", "15V at the header"),
     ("C61", "C", "10u 25V", C0805, ALL, "10 uF 25 V X5R 0805", "15V at the header"),
     ("C62", "C", "100n", C0603, ALL, "", "5V at the header"),

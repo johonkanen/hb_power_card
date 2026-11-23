@@ -116,6 +116,13 @@ def main():
         fp.SetSheetfile(cm["sheetfile"])
         if cm["dnp"]:
             fp.SetDNP(True)
+        for k, v in cm["fields"].items():
+            if k in ("Fit", "MPN", "Note"):
+                fp.SetField(k, v)
+                fp.GetField(k).SetVisible(False)
+        fp.Value().SetVisible(False)
+        fp.GetField(pcbnew.FIELD_T_DESCRIPTION).SetText(cm["fields"].get("Description", ""))
+        fp.GetField(pcbnew.FIELD_T_DATASHEET).SetText(cm["fields"].get("Datasheet", ""))
         board.Add(fp)
         if ref in PL.PLACE:
             x, h, rot, side = PL.PLACE[ref]

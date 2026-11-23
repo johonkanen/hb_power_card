@@ -25,4 +25,6 @@ SCH_NOTE = ("Half-bridge power card rev 1 (draft). One PCB, three populations: S
 ERC_FATAL_WARNINGS = {"no_connect_connected"}
 
 # DRC error types that remain by design: {type: reason}
-DRC_ACCEPTED = {}
+DRC_ACCEPTED = {
+    "pth_inside_courtyard": "terminal pins beside the header shroud and the TOLT lead row (checked by tools/check_place.py)",
+}
