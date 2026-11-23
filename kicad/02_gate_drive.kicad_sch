@@ -2970,7 +2970,7 @@
 				)
 			)
 		)
-		(property "Value" "3R3"
+		(property "Value" "10R"
 			(at 132.08 56.39 270)
 			(effects
 				(font
@@ -3023,7 +3023,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "HS gate off (start value)"
+		(property "Note" "HS gate off (start value; 10R from the loop simulation, 15R next)"
 			(at 132.08 58.42 0)
 			(effects
 				(font
@@ -5530,7 +5530,7 @@
 				)
 			)
 		)
-		(property "Value" "3R3"
+		(property "Value" "10R"
 			(at 132.08 132.59 270)
 			(effects
 				(font
@@ -5583,7 +5583,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "LS gate off (start value)"
+		(property "Note" "LS gate off (start value; 10R from the loop simulation, 15R next)"
 			(at 132.08 134.62 0)
 			(effects
 				(font

@@ -2,6 +2,19 @@
 
 Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on top.
 
+
+## 2026-11-23 (late night, 3): gate turn-off resistors 10R (Claude Opus 5.5)
+
+Decision "Fable 2026-11-23" (planning session) from the loop simulation (entry below): **R12 and R22 (R_off) 10R**,
+were 3R3; R_on (R11, R21) stays 10R. Reason: at 50 A / 450 V with the likely 6.4 nH commutation loop V_DS peaks at
+about 560 V with 3R3 and about 522 V with 10R; 5 of the 6.4 nH are the two TOLT packages, so the layout cannot buy
+more. 15R is the next step if the prototype measures the high loop value (10 nH). The RC damper is not needed on
+these numbers (bus resonance Q 3-4, a few volts). BOM value change only, no layout change; board rebuilt, ERC 0,
+`tools/check_all.sh` ALL CHECKS PASSED.
+
+To verify:
+- Double-pulse measurement of V_DS at 25 A and 50 A before the inverter runs at full peak current.
+
 ## 2026-11-23 (late night, 3): SPICE study extended: worst case, loop from the layout, R_off sweep, bus resonance (Claude Opus 5.5, helper)
 
 Only `sim/` and this file changed. `python3 sim/loop.py` runs everything (about 40 ngspice runs, one at a time) and writes one table

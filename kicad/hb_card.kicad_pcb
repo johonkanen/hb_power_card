@@ -2763,7 +2763,7 @@
 				)
 			)
 		)
-		(property "Value" "3R3"
+		(property "Value" "10R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2833,7 +2833,7 @@
 				)
 			)
 		)
-		(property "Note" "LS gate off (start value)"
+		(property "Note" "LS gate off (start value; 10R from the loop simulation, 15R next)"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10265,7 +10265,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "3R3"
+		(property "Value" "10R"
 			(at 0 -1.65 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -10341,7 +10341,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "HS gate off (start value)"
+		(property "Note" "HS gate off (start value; 10R from the loop simulation, 15R next)"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)

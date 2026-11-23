@@ -29,7 +29,7 @@ U1,SI8271,SI8271DB-IS,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,SD,Skyworks SI8271DB-I
 R10,R,10k,Resistor_SMD:R_0603_1608Metric,SD,,PWM_HI pull-down
 C20,C,100n,Capacitor_SMD:C_0603_1608Metric,SD,,U1 VDDI
 R11,R,10R,Resistor_SMD:R_0805_2012Metric,SD,,HS gate on (start value)
-R12,R,3R3,Resistor_SMD:R_0805_2012Metric,SD,,HS gate off (start value)
+R12,R,10R,Resistor_SMD:R_0805_2012Metric,SD,,"HS gate off (start value; 10R from the loop simulation, 15R next)"
 R13,R,10k,Resistor_SMD:R_0603_1608Metric,SD,,HS gate to Kelvin source
 D10,D_TVS,n.f.,Diode_SMD:D_0603_1608Metric,,,HS gate clamp footprint
 D11,D_Schottky,PMEG6010CEJ,Diode_SMD:D_SOD-323,SD,Nexperia PMEG6010CEJ,"HS +rail rectifier, 60 V"
@@ -42,7 +42,7 @@ U2,SI8271,SI8271DB-IS,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,SD,Skyworks SI8271DB-I
 R20,R,10k,Resistor_SMD:R_0603_1608Metric,SD,,PWM_LO pull-down
 C30,C,100n,Capacitor_SMD:C_0603_1608Metric,SD,,U2 VDDI
 R21,R,10R,Resistor_SMD:R_0603_1608Metric,SD,,LS gate on (start value)
-R22,R,3R3,Resistor_SMD:R_0603_1608Metric,SD,,LS gate off (start value)
+R22,R,10R,Resistor_SMD:R_0603_1608Metric,SD,,"LS gate off (start value; 10R from the loop simulation, 15R next)"
 R23,R,10k,Resistor_SMD:R_0603_1608Metric,SD,,LS gate to Kelvin source
 D20,D_TVS,n.f.,Diode_SMD:D_0603_1608Metric,,,LS gate clamp footprint
 D21,D_Schottky,PMEG6010CEJ,Diode_SMD:D_SOD-323,SD,Nexperia PMEG6010CEJ,LS +rail rectifier
