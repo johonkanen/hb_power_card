@@ -34,21 +34,24 @@ NX, NY = int(round(PL.W / G)) + 1, int(round(PL.H / G)) + 1
 LAYERS = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
 VIA_D, VIA_DRILL, VIA_COST, DIAG = 0.6, 0.3, 40.0, 1.41421
 LOOP = (12.0, 18.2, 21.4, 50.5)          # no In1 slot here: the return path of the commutation loop
-CHANNEL = (8.2, 17.5, 12.9, 51.5)        # signal channel of the DC- group on In1 / In2: no via of another group
-WIDE = {"GND": 0.3, "5V": 0.3, "15V": 0.3, "3V3": 0.25, "TR_P1": 0.3, "TR_P2": 0.3, "SD_VDD1": 0.25}
+CHANNEL = (8.2, 17.5, 12.05, 52.5)        # signal channel of the DC- group on In1 / In2: no via of another group
+# the nets of the lane bus (copper_data.LANES) are 0.2 mm everywhere: a wider track cannot enter its 0.4 mm lane
+WIDE = {"GND": 0.2, "5V": 0.2, "15V": 0.2, "3V3": 0.2, "TR_P1": 0.3, "TR_P2": 0.3, "SD_VDD1": 0.25,
+        "LS_TA": 0.2, "LS_TB": 0.2, "LS_KS": 0.2, "LS_VP": 0.2, "LS_VN": 0.2, "LS_REF": 0.2, "HS_VN": 0.2, "HS_VP": 0.2}
 ORDER = ["HS_G", "HS_KS", "HS_ON", "HS_OFF", "HS_VP", "HS_VN", "HS_TA", "HS_TB",
          "SH_FET", "SH_TERM", "SD_INP", "SD_INN", "SD_VDD1",
-         "PWM_HI", "PWM_LO", "PWM_TRANS", "MCLK", "MDAT_U", "MDAT", "LS_TA", "LS_TB", "LS_KS", "TR_P1", "TR_P2",
+         "LS_G", "LS_ON", "LS_OFF", "LS_VP", "LS_VN", "LS_REF", "LS_KS", "LS_TA", "LS_TB",
+         "PWM_LO", "PWM_HI", "PWM_TRANS", "MCLK", "MDAT_U", "MDAT", "TR_P1", "TR_P2",
          "5V", "15V", "3V3", "GND",
-         "LS_G", "LS_ON", "LS_OFF", "LS_VP", "LS_VN", "LS_REF",
          "DC+", "DC-", "MID"]
 PLANE = {"DC-": 1, "DC+": 2}             # net -> plane layer index
 
 
 def width(net):
+    """0.2 mm everywhere (the part rows leave 0.6 - 0.7 mm between pads); the gate nets 0.3 mm."""
     if net in WIDE:
         return WIDE[net]
-    return 0.3 if net.startswith(("HS_", "LS_")) else 0.2
+    return 0.3 if net in ("HS_G", "HS_ON", "HS_OFF", "LS_G", "LS_ON", "LS_OFF") else 0.2
 
 
 class Ob:

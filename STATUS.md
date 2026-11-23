@@ -5,7 +5,7 @@ Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on t
 ## 2026-11-23 (later): placed on both sides, power copper done, signal routing open (Claude Fable 5.2)
 
 **Not finished.** Steps 1–4 are done; step 5 (copper) is partly done: the board is placed and checked, planes, pours
-and power vias are in, the signal router has closed 150 of 189 connections. Steps 6–7 are not started.
+and power vias are in, the signal router has closed 153 of 189 connections. Steps 6–7 are not started.
 
 ### State of the board (`kicad/hb_card.kicad_pcb`, rebuilt by `tools/build_board.py` → `copper.py` → `route.sh` → `fill.sh`)
 
@@ -13,14 +13,27 @@ and power vias are in, the signal router has closed 150 of 189 connections. Step
 |---|---|
 | ERC | 0 errors, 0 warnings |
 | `tools/check_place.py` (insulation groups pad to pad, clamp circles, edges, bar strips, overlaps, side-A parts) | OK, 83 parts placed |
-| KiCad DRC after refill (`tools/fill.sh`) | 4 clearance errors, **39 unconnected**, parity 0; 163 silk warnings (not looked at) |
+| KiCad DRC after refill (`tools/fill.sh`) | 2–4 clearance errors (router grid against pad corners), **37 unconnected**, parity 0; 163 silk warnings (not looked at) |
 | Courtyard overlaps | switched off in the project (dense placement; `check_place.py` checks bodies and pads instead) |
 
-Open nets after the last run (`reports/route.log`): GND (7 pieces), 15V, 5V, 3V3, LS_VP, LS_VN, LS_OFF, TR_P2, DC- at R5,
-and others. Two causes found so far: (1) the DC- group has one way past the press bars, a 1.6 mm channel on In1 /
-In2 west of the TOLT stack; it is now drawn as an eight-lane bus (`tools/copper_data.py` LANES), but GND and 15V do
-not reach their lanes yet; (2) parts whose pads face each other with 0.2–0.3 mm between rows leave no way out for a
-0.3 mm track: needs more placement work in the LS driver area and at U7.
+Last run: 153 of 189 connections routed, 37 unconnected after refill (`reports/route.log`). What stops the rest:
+
+1. **The HS driver corner of side A does not route as placed.** U1, D11–D14, C21, C22, R11, R12 and R14 stand in three
+   rows 0.25 mm apart in an 8.7 × 4.7 mm corner; the rows are walls for a 0.2 mm track, and the 2.5 mm keep-out of
+   U1's input pins covers the rest. The transformer pads on side B need five vias into that corner (HS_TA, HS_TB,
+   HS_KS, and HS_G, HS_VP going down); between the LS_TA pad on side B, U1's input pins on side A and the signal
+   channel there is room for about four. Open here: HS_KS, HS_VP, HS_VN, HS_ON, HS_OFF, HS_TA, HS_TB, HS_G to Q1.
+2. **One way past the press bars.** The DC− group passes the bars only in a 1.6 mm channel west of the TOLT stack
+   (clamp circle on one side, gate vias and the power loop on the other). It is drawn as an eight-lane bus on In1
+   and In2 (`tools/copper_data.py` LANES: PWM_HI, 5V, GND, 15V / PWM_TRANS, LS_TA, LS_TB, LS_KS). The lanes work;
+   their top ends meet the same crowded corner.
+3. **LS driver corner and header:** GND (several pieces), 3V3, 5V at C56 / C63 / U7, LS_VP at U2, LS_KS at C32,
+   MDAT at R53: single pads shut in by neighbours 0.2–0.3 mm away. Placement work, not a structural problem.
+4. The ADuM7701 logic side (MDAT_U, 3V3, GND at U6 / C55) is reached only around the east clamp circle on In1.
+
+What would unblock item 1 (not decided): move D13, D14 and R14 to the gate pins (beside R13 / D10), or drop the
+clamp zeners of the HS rail, or relax the 2.5 mm rule inside the HS corner between U1's input pins and the HS
+parts (it is the driver's own 4 mm package gap that insulates there), or move U1 to side B over the HS bar.
 
 ### Decisions since the fit question
 
