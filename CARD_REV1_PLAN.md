@@ -169,3 +169,8 @@ The high-side driver corner did not route in three passes (29 connections open a
 **Next pass:** re-place the middle and top bands for this, keep what already routes in the bottom band, then route
 with the drawn-first order (gate pairs, rails, GND copper, then the router). After 0 unconnected and DRC clean:
 damper footprint if it fits untouched, loop estimates, SPICE netlist (§9 of STATUS and the planning messages).
+
+### 10a. As drawn (worker, 2026-11-23)
+
+Card 33 x 58 mm. MID hole pad 4.6 mm. R21 / R22 0603. T1 pins: 4 LS_TA, 5 LS_TB. LS driver turned with its outputs
+towards Q2's gate. HS rail capacitors and clamps on side A behind U1. Details and reasons: STATUS.md, top entry.

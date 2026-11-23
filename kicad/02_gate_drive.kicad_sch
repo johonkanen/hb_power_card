@@ -1902,7 +1902,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 76.2 50.8 0)
 			(effects
 				(font
@@ -2402,7 +2402,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 30.48 78.74 0)
 			(effects
 				(font
@@ -2603,7 +2603,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 48.26 78.74 0)
 			(effects
 				(font
@@ -2847,7 +2847,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 132.08 45.72 0)
 			(effects
 				(font
@@ -3005,7 +3005,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 132.08 58.42 0)
 			(effects
 				(font
@@ -3163,7 +3163,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 165.1 50.8 0)
 			(effects
 				(font
@@ -3479,7 +3479,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 215.9 43.18 0)
 			(effects
 				(font
@@ -3637,7 +3637,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 215.9 60.96 0)
 			(effects
 				(font
@@ -3795,7 +3795,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 254 38.1 0)
 			(effects
 				(font
@@ -3953,7 +3953,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 271.78 38.1 0)
 			(effects
 				(font
@@ -4111,7 +4111,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 254 68.58 0)
 			(effects
 				(font
@@ -4269,7 +4269,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 271.78 68.58 0)
 			(effects
 				(font
@@ -4462,7 +4462,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 76.2 127 0)
 			(effects
 				(font
@@ -4962,7 +4962,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 30.48 154.94 0)
 			(effects
 				(font
@@ -5163,7 +5163,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 48.26 154.94 0)
 			(effects
 				(font
@@ -5380,7 +5380,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 132.08 123.698 0)
 			(effects
 				(font
@@ -5407,7 +5407,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 132.08 121.92 0)
 			(effects
 				(font
@@ -5538,7 +5538,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 132.08 136.398 0)
 			(effects
 				(font
@@ -5565,7 +5565,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 132.08 134.62 0)
 			(effects
 				(font
@@ -5723,7 +5723,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 165.1 127 0)
 			(effects
 				(font
@@ -6039,7 +6039,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 215.9 119.38 0)
 			(effects
 				(font
@@ -6197,7 +6197,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 215.9 137.16 0)
 			(effects
 				(font
@@ -6355,7 +6355,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 254 114.3 0)
 			(effects
 				(font
@@ -6513,7 +6513,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 271.78 114.3 0)
 			(effects
 				(font
@@ -6671,7 +6671,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 254 144.78 0)
 			(effects
 				(font
@@ -6829,7 +6829,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 271.78 144.78 0)
 			(effects
 				(font
@@ -7022,7 +7022,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 76.2 210.82 0)
 			(effects
 				(font
@@ -7538,7 +7538,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 30.48 241.3 0)
 			(effects
 				(font
@@ -7739,7 +7739,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 48.26 241.3 0)
 			(effects
 				(font
@@ -7983,7 +7983,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 66.04 241.3 0)
 			(effects
 				(font
@@ -8227,7 +8227,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 127 241.3 0)
 			(effects
 				(font
@@ -8430,7 +8430,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 190.5 210.82 0)
 			(effects
 				(font
@@ -8660,7 +8660,7 @@
 		)
 		(uuid "1039dded-0fc2-5c6e-a112-18b4274d1ab6")
 	)
-	(global_label "LS_TA"
+	(global_label "LS_TB"
 		(shape passive)
 		(at 203.2 210.82 0)
 		(fields_autoplaced yes)
@@ -8692,7 +8692,7 @@
 		)
 		(uuid "0ee80ce0-bf61-5479-a0ee-b9f50a0ebd8d")
 	)
-	(global_label "LS_TB"
+	(global_label "LS_TA"
 		(shape passive)
 		(at 203.2 213.36 0)
 		(fields_autoplaced yes)

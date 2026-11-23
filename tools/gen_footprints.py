@@ -9,8 +9,6 @@ Generated here (dimensions and their sources in SPECS below):
   Transformer_Wuerth_EP7_SMD_8         Wuerth 070-7148 datasheet
   Samtec_SHF-105-01-L-D-TH             Samtec prints
   Wuerth_REDCUBE-PressFit_7462810_M3   Wuerth 7462810 datasheet
-Copied from ~/dev/ac_psu_kicad lib/ac_psu.pretty and kept as they are (IMPORTED):
-  R_Shunt_FKK5R0020FE, SOIC-8W_7.5x5.85mm_P1.27mm_ADuM7701
 Every other footprint is a KiCad library footprint (tools/parts.py).
 """
 import os
@@ -18,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRETTY = os.path.join(ROOT, "lib", "hb_card.pretty")
-IMPORTED = ["R_Shunt_FKK5R0020FE", "SOIC-8W_7.5x5.85mm_P1.27mm_ADuM7701"]
+IMPORTED = []
 
 
 def n(v):
@@ -101,14 +99,15 @@ def hole():
 def ep7():
     """Wuerth EP7 SMD bobbin 070-7148 (datasheet land pattern): 8 terminals, 4 per side at 2.50 mm, pads
     1.17 x 1.91, 6.22 mm between the pad rows inside, 10.04 outside; body 9.78 x 9.5 max, 10.54 high.
-    Row y = -4.065 (upper in the drawing): pins 1-4 left to right; row y = +4.065: pins 5-8 left to right
-    (numbering chosen for this card: 1-4 primary and LS start / tap, 5 LS end, 6-8 HS)."""
+    Row y = -4.065 (upper in the drawing): pins 1-4 left to right; row y = +4.065: pins 5, 8, 7, 6 left to right
+    (numbering chosen for this card: 1-4 primary and LS, 5 LS; HS start 8, tap 7, Kelvin source 6 at the row end,
+    beside the gap the gate pair leaves through)."""
     b = rect(-4.89, -4.75, 4.89, 4.75, "F.Fab", 0.1) + rect(-5.15, -5.3, 5.15, 5.3, "F.CrtYd", 0.05)
     b += line(-5.0, -3.0, -5.0, 3.0, "F.SilkS", 0.12) + line(5.0, -3.0, 5.0, 3.0, "F.SilkS", 0.12)
     b += circle(-5.0, -5.4, 0.15, "F.SilkS", 0.3, "yes")
     for i in range(4):
         x = (i - 1.5) * 2.5
-        b += smd(i + 1, x, -4.065, 1.17, 1.91, rr=0.15) + smd(i + 5, x, 4.065, 1.17, 1.91, rr=0.15)
+        b += smd(i + 1, x, -4.065, 1.17, 1.91, rr=0.15) + smd((5, 8, 7, 6)[i], x, 4.065, 1.17, 1.91, rr=0.15)
     return footprint("Transformer_Wuerth_EP7_SMD_8", "Wuerth EP7 SMD bobbin 070-7148, 8 terminals, pitch 2.5 mm, land pattern of the "
                      "datasheet (pads 1.17 x 1.91, 10.04 over the pads)", "smd", b, -6.3, 6.3)
 
@@ -143,8 +142,15 @@ def term():
                      "finished hole 1.475 mm (press-fit: tell the fab)", "through_hole", b, -3.6, 3.6)
 
 
+def midhole():
+    """Solder hole for the MID fly lead of the DAB transformer (plan section 10): 2.6 mm finished. Pad 4.6 mm, not the 5.0 mm
+    of the plan: between J1 and J2 (12.3 mm apart) a 5.0 mm pad leaves 1.4 mm to J2 where 1.5 mm is wanted."""
+    b = circle(0, 0, 2.3, "F.Fab", 0.1) + circle(0, 0, 2.55, "F.CrtYd", 0.05) + tht(1, 0, 0, 4.6, 2.6)
+    return footprint("WireHole_D4.6mm_Drill2.6mm", "Plated wire hole 2.6 mm, pad 4.6 mm (MID fly lead, DAB cards)", "through_hole", b, -3.6, 3.6)
+
+
 SPECS = {"Infineon_PG-HDSOP-16_TOLT": tolt, "ClampHole_M2.5_NPTH_2.7mm": hole, "Transformer_Wuerth_EP7_SMD_8": ep7,
-         "Samtec_SHF-105-01-L-D-TH": hdr, "Wuerth_REDCUBE-PressFit_7462810_M3": term}
+         "Samtec_SHF-105-01-L-D-TH": hdr, "Wuerth_REDCUBE-PressFit_7462810_M3": term, "WireHole_D4.6mm_Drill2.6mm": midhole}
 
 
 def main():

@@ -397,31 +397,7 @@
       },
       {
         "netclass": "SW",
-        "pattern": "SD_INN"
-      },
-      {
-        "netclass": "SW",
-        "pattern": "SD_INP"
-      },
-      {
-        "netclass": "SW",
-        "pattern": "SD_VDD1"
-      },
-      {
-        "netclass": "SW",
-        "pattern": "SH_FET"
-      },
-      {
-        "netclass": "SW",
-        "pattern": "SH_TERM"
-      },
-      {
-        "netclass": "SW",
         "pattern": "SW"
-      },
-      {
-        "netclass": "SW",
-        "pattern": "SW_T"
       }
     ]
   },

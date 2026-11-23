@@ -4,8 +4,8 @@
   python3 tools/parts.py [--check]   writes lib/parts.csv and lib/footprint_map.csv
 
 Columns: ref, symbol, value, footprint, fit, mpn, note.
-fit = the population variants that fit the part: S (Sense: AFE leg 1, inverter leg B),
-P (Plain: AFE leg 2, inverter leg A), D (DAB primary / secondary); "" = footprint only (DNP in
+fit = the population variants that fit the part: S (Standard: the AFE and inverter legs), D (DAB primary /
+secondary); "" = footprint only (DNP in
 every variant). CARD_REV1_PLAN.md section 4 "Populations".
 """
 import csv
@@ -32,13 +32,12 @@ SOT23 = "Package_TO_SOT_SMD:SOT-23"
 SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 TOLT = f"{LIB}:Infineon_PG-HDSOP-16_TOLT"
 TERM = f"{LIB}:Wuerth_REDCUBE-PressFit_7462810_M3"
-ADUM = f"{LIB}:SOIC-8W_7.5x5.85mm_P1.27mm_ADuM7701"
-SHUNT = f"{LIB}:R_Shunt_FKK5R0020FE"
+MIDHOLE = f"{LIB}:WireHole_D4.6mm_Drill2.6mm"
 EP7 = f"{LIB}:Transformer_Wuerth_EP7_SMD_8"
 HDR = f"{LIB}:Samtec_SHF-105-01-L-D-TH"
 HOLE = f"{LIB}:ClampHole_M2.5_NPTH_2.7mm"
 
-ALL = "SPD"
+ALL = "SD"
 MLCC630 = ("100n 630V", C1210, ALL, "630 V X7R 1210 100 nF", "commutation loop, DC+ to DC-")
 BANK = ("2.2u 450V", C2220, "TDK C5750X6S2W225K250KA")
 
@@ -49,14 +48,13 @@ PARTS = [
     *[(f"C{i}", "C", *MLCC630) for i in range(1, 7)],
     *[(f"C{i}", "C", BANK[0], BANK[1], ALL, BANK[2], "bank, DC+ to MID") for i in range(7, 10)],
     *[(f"C{i}", "C", BANK[0], BANK[1], ALL, BANK[2], "bank, MID to DC-") for i in range(11, 14)],
-    ("R1", "R", "1M", R1206, "SP", "1 MOhm 1206 200 V", "MID balance, DC+ to MID"),
-    ("R2", "R", "1M", R1206, "SP", "1 MOhm 1206 200 V", "MID balance, MID to DC-"),
-    ("R4", "FKK5R0020FE-TR", "2m", SHUNT, "S", "FKK5R0020FE-TR", "SW shunt; Plain and DAB: copper link soldered across the pads"),
+    ("R1", "R", "1M", R1206, "S", "1 MOhm 1206 200 V", "MID balance, DC+ to MID"),
+    ("R2", "R", "1M", R1206, "S", "1 MOhm 1206 200 V", "MID balance, MID to DC-"),
     ("R5", "R", "0R", R0805, ALL, "0 Ohm 0805", "the one point where GND joins DC-"),
     ("J1", "TERM", "DC+", TERM, ALL, "Wuerth 7462810", "M3 press-fit, 70 A; cut the pins to 0.5 mm above side A after fitting"),
     ("J2", "TERM", "DC-", TERM, ALL, "Wuerth 7462810", "M3 press-fit, 70 A"),
     ("J3", "TERM", "SW", TERM, ALL, "Wuerth 7462810", "M3 press-fit, 70 A"),
-    ("J4", "TERM", "MID", TERM, "D", "Wuerth 7462810", "M3 press-fit, 70 A"),
+    ("J4", "TERM", "MID lead", MIDHOLE, "D", "", "plated hole for the transformer's MID fly lead, soldered (DAB cards)"),
     *[(f"H{i}", "HOLE", "M2.5 clamp", HOLE, ALL, "", "clamp screw, PE") for i in range(1, 5)],
     # ---- sheet 2: gate drive and gate supply (HS = 1x, LS = 2x, transformer driver = 4x)
     ("U1", "SI8271", "SI8271DB-IS", SOIC8, ALL, "Skyworks SI8271DB-ISR", "HS driver"),
@@ -75,8 +73,8 @@ PARTS = [
     ("U2", "SI8271", "SI8271DB-IS", SOIC8, ALL, "Skyworks SI8271DB-ISR", "LS driver"),
     ("R20", "R", "10k", R0603, ALL, "", "PWM_LO pull-down"),
     ("C30", "C", "100n", C0603, ALL, "", "U2 VDDI"),
-    ("R21", "R", "10R", R0805, ALL, "", "LS gate on (start value)"),
-    ("R22", "R", "3R3", R0805, ALL, "", "LS gate off (start value)"),
+    ("R21", "R", "10R", R0603, ALL, "", "LS gate on (start value)"),
+    ("R22", "R", "3R3", R0603, ALL, "", "LS gate off (start value)"),
     ("R23", "R", "10k", R0603, ALL, "", "LS gate to Kelvin source"),
     ("D20", "D_TVS", "n.f.", "Diode_SMD:D_0603_1608Metric", "", "", "LS gate clamp footprint"),
     ("D21", "D_Schottky", "PMEG6010CEJ", SOD323, ALL, "Nexperia PMEG6010CEJ", "LS +rail rectifier"),
@@ -93,21 +91,6 @@ PARTS = [
     ("R40", "R", "10k", R0603, ALL, "", "PWM_TRANS pull-down"),
     ("C42", "C", "100n", C0603, ALL, "100 nF 50 V X7R 0603", "primary DC block"),
     # ---- sheet 3: current sense and CTRL header
-    ("U6", "ADUM7701-8BRIZ", "ADUM7701-8BRIZ", ADUM, "S", "ADUM7701-8BRIZ-RL7", "sigma-delta modulator on the SW shunt"),
-    ("R50", "R", "820R", R1206, "S", "820 Ohm 1206 0.25 W", "VDD1 dropper from the HS +18 V rail"),
-    ("D50", "D_Zener", "MM3Z5V1", SOD323, "S", "MM3Z5V1T1G", "VDD1 5.1 V"),
-    ("C50", "C", "100n", C0603, "S", "", "VDD1"),
-    ("C51", "C", "100n", C0603, "S", "", "VDD1"),
-    ("R51", "R", "12R4", R0603, "S", "", "VIN+ filter"),
-    ("R52", "R", "12R4", R0603, "S", "", "VIN- filter"),
-    ("C52", "C", "220p", C0603, "S", "", "VIN+ filter"),
-    ("C53", "C", "220p", C0603, "S", "", "VIN- filter"),
-    ("C54", "C", "100n C0G", C1206, "S", "100 nF C0G 1206", "shunt inductance compensation (baseboard v4 fix)"),
-    ("C55", "C", "100n", C0603, "S", "", "VDD2"),
-    ("R53", "R", "33R", R0603, "S", "", "MDAT series"),
-    ("U7", "XC6206", "XC6206P332MR", SOT23, "S", "Torex XC6206P332MR", "3.3 V for the ADuM7701 logic side"),
-    ("C56", "C", "1u", C0603, "S", "", "U7 in"),
-    ("C57", "C", "1u", C0603, "S", "", "U7 out"),
     ("J5", "HDR_2X5", "CTRL", HDR, ALL, "Samtec SHF-105-01-L-D-TH", "keyed shrouded 2x5 1.27 mm"),
     ("C60", "C", "100n", C0603, ALL, "", "15V at the header"),
     ("C61", "C", "10u 25V", C0805, ALL, "10 uF 25 V X5R 0805", "15V at the header"),
@@ -143,7 +126,7 @@ def _csv(rows, header, comment):
 def outputs():
     parts = _csv([(r, s, v, f, fit_, m, n) for r, s, v, f, fit_, m, n in PARTS],
                  ["refdes", "symbol", "value", "footprint", "fit", "mpn", "note"],
-                 "Generated by tools/parts.py - do not edit. fit = variants that fit the part (S Sense, P Plain, D DAB)")
+                 "Generated by tools/parts.py - do not edit. fit = variants that fit the part (S Standard, D DAB)")
     fmap = _csv([(p[0], p[3]) for p in PARTS], ["refdes", "footprint"], "Generated by tools/parts.py - do not edit.")
     return {os.path.join(ROOT, "lib", "parts.csv"): parts, os.path.join(ROOT, "lib", "footprint_map.csv"): fmap}
 

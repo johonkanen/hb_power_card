@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BOM per population variant, with the stock snapshot (stdlib only).
 
-  python3 fab/bom.py [--check]    writes fab/bom_sense.csv, fab/bom_plain.csv, fab/bom_dab.csv
+  python3 fab/bom.py [--check]    writes fab/bom_standard.csv, fab/bom_dab.csv
 
 Parts come from tools/parts.py (fit column), stock from the newest fab/stock_*.csv. One line per
 (value, footprint, mpn); parts not fitted in the variant are listed at the end as DNP.
@@ -16,10 +16,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import parts  # noqa: E402
 
-VARIANTS = {"S": ("sense", "AFE leg 1, inverter leg B"), "P": ("plain", "AFE leg 2, inverter leg A"),
-            "D": ("dab", "DAB primary, DAB secondary")}
-EXTRA = {"P": [("R4 pads", "copper link soldered across the shunt pads")],
-         "D": [("R4 pads", "copper link soldered across the shunt pads")]}
+VARIANTS = {"S": ("standard", "AFE leg 1, AFE leg 2, inverter leg A, inverter leg B"), "D": ("dab", "DAB primary, DAB secondary")}
+EXTRA = {}
 
 
 def stock():

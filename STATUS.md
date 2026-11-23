@@ -2,6 +2,72 @@
 
 Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on top.
 
+## 2026-11-23 (late night): card routed: 0 unconnected, 0 DRC errors, all checks pass (Claude Fable 5.2)
+
+Plan section 10 applied (sense off the card, MID lead soldered, HS driver in the middle band). The entries below
+describe the card before that change.
+
+**State:** 62 parts, 33 x 58 mm (back from 61). ERC 0 errors. `tools/check_all.sh`: ALL CHECKS PASSED: placement
+and insulation OK, DRC 0 errors, 0 unconnected, parity 0 (88 warnings: silkscreen, 3 dangling track ends,
+2 hole-to-hole). 154 connections routed by `tools/route.py`, 312 track segments, 34 signal vias. Renders:
+`reports/render/card_sideA.png`, `card_sideB.png`, `card_In1.png`, `card_In2.png`.
+
+**What changed**
+- Schematic: R4, U6, U7, R50-R53, D50, C50-C57 and nets MCLK / MDAT / 3V3 removed; SW copper goes straight to J3;
+  header pins 8 and 10 not connected. Two populations: Standard and DAB (`fab/bom_standard.csv`, `fab/bom_dab.csv`).
+- J4 is a plated hole for the MID lead (2.6 mm finished, DAB only) on the bank's MID copper at (26.85, 9.45).
+- HS driver U1 on side B beside Q1's gate pin (5.0, 30.9), R11 / R12, D11 / D12 beside it; C21, C22, D13, D14,
+  R13, D10 behind it on side A. Only the three wires of T1's HS secondary cross the HS bar (side B, drawn).
+- LS driver U2 turned: outputs face Q2's gate, inputs face the header. VN parts (C32, D22, D24) west of it, VP
+  parts (C31, D21, D23) east of it, R21 / R22 between the output pins and the gate pad.
+- Signal channel past the press bars is drawn as a bus with planned exits (`tools/copper_data.py`): In1 GND,
+  LS_TB, LS_KS, LS_TA; In2 5V, PWM_HI, 15V, PWM_TRANS, GND. U1's input vias stand west of its input pins (x 0.8).
+- T1 winding pins: LS_TA on pin 4, LS_TB on pin 5 (swapped), lower pad row numbered 5, 8, 7, 6.
+
+**Gate loops (track length, from the board)**
+
+| Loop | Path | Length | Vias in the path |
+|---|---|---|---|
+| LS on | U2 pin 7 - R21 - gate pad; KS pad - C31 - VP pin | about 8 mm | 0 |
+| HS on | U1 pin 7 - R11 - via - gate pin; KS pin - via - C21 (side A) - via - VP pin | about 21 mm | 3 |
+
+The HS loop is about 2.5 times the LS loop: its rail capacitors are on the other side of the board, because side B
+between U1 and the gate has no room for them inside the 2.5 mm rule. Rough inductance (0.5 nH per mm of loop
+path, 0.5 nH per via; not simulated): LS about 4 nH, HS about 12 nH.
+
+**Options tried in this pass**
+
+| Option | Result | Kept |
+|---|---|---|
+| Section 10 placement, lanes as before (4 + 4, all ends at one height) | 15 failed | no |
+| HS cluster drawn (gate pair, rails, three T1 wires) | 10 failed | yes |
+| Lane bus redrawn with planned exits, U1 vias at x 0.8 | 6 failed | yes |
+| Router: drawn pieces and pour fragments counted honestly; track must end inside the pad | found 4 hidden opens | yes |
+| D22 / D24 moved apart, LS nets before the header nets | 4 failed | superseded |
+| U2 turned (outputs to the gate), VN group west, VP group east, lane feet to match, T1 pins 4 / 5 swapped | 1 failed | yes |
+| GND - DC- tie R5 west of the bank; header capacitors C60-C63 away from the west edge; EN - VDDI link under U2 | 0 failed | yes |
+| Routing order PWM_HI, PWM_TRANS, 5V, PWM_LO, GND, 15V (PWM_HI had taken a 100 mm detour) | 0 failed, PWM_HI 46 mm | yes |
+
+**Decisions taken by the worker**
+- MID hole pad 4.6 mm, not 5.0: between J1 and J2 a 5.0 mm pad leaves 1.4 mm to J2 (1.5 wanted). Accepted by the
+  planning session.
+- R21 / R22 in 0603 (were 0805): two side by side fit under the gate pad. Accepted by the planning session.
+- T1: clearance rule 1.3 mm between HS_TA and LS_TB (DRC rule "T1 pin row"): pins 5 and 8 are neighbours on the
+  bobbin, the pads are 1.3 mm apart, so a track leaving pad 8 cannot keep 2.5 mm to pad 5.
+- No signal via under the bank (x 7.4 ... 27, h below 15.85): the bank pads on side B leave no place with 2.5 mm to
+  DC+ and 1.5 mm to MID. Everything at the foot that needs a via has it west of x 5.6.
+- In2 GND pour gives way to the DC- group's tracks; the router uses only the part of the pour that stays in one
+  piece with a GND pad.
+
+**To verify**
+- HS gate loop length (table above): is 21 mm with three vias acceptable, or should C21 / C22 move to side B at
+  the cost of card height?
+- T1 winding spec with the pin order of this board (primary 1-2; LS: 4 TA, 5 TB, 3 centre; HS: 8 TA, 7 TB,
+  6 centre) and 1.3 mm between the LS and HS winding ends at the pads.
+- U1 input vias 0.5 mm from the card edge (x 0.8, copper to 0.5).
+- A DC- group via stands in the bus region east of the lanes; the three dangling track ends of the DRC report.
+- Gate resistor dissipation in 0603 at the switching frequency.
+
 ## 2026-11-23 (night): second round of decisions, partly applied; HS nets not drawn (Claude Fable 5.2)
 
 Applied from "Fable 2026-11-23, round 2": R14 / R24 (bleeders) deleted; D13 back in the corner beside C21; C22 west

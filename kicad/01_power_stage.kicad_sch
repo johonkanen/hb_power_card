@@ -152,204 +152,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "hb_card:FKK5R0020FE-TR"
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "R"
-				(at -2.032 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "FKK5R0020FE-TR"
-				(at 0 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "4-terminal shunt 2 mOhm; force 3 / 4, sense 1 (at the pin 3 end) / 2 (at the pin 4 end), as R48 on the AC PSU baseboard"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "R res shunt resistor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "R_*Shunt*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "FKK5R0020FE-TR_0_1"
-				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -2.54) (xy 1.27 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 2.54) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "FKK5R0020FE-TR_1_1"
-				(pin passive line
-					(at 0 5.08 270)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 2.54 180)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 -2.54 180)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -5.08 90)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "hb_card:TERM"
 			(pin_numbers
 				(hide yes)
@@ -1048,7 +850,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 63.5 50.8 0)
 			(effects
 				(font
@@ -1278,7 +1080,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 63.5 88.9 0)
 			(effects
 				(font
@@ -1465,7 +1267,7 @@
 		)
 		(uuid "7764700c-aa24-5a60-a2f9-eac0fea35a43")
 	)
-	(text "SW shunt R4 (Sense variant)"
+	(text "Terminals (M3 REDCUBE press-fit, side B) and clamp holes"
 		(exclude_from_sim no)
 		(at 139.7 25.4 0)
 		(effects
@@ -1476,261 +1278,20 @@
 		)
 		(uuid "509ad3a9-e693-502d-b068-73eb5dbefdd0")
 	)
-	(symbol
-		(lib_id "hb_card:FKK5R0020FE-TR")
-		(at 177.8 58.42 0)
-		(unit 1)
+	(text "The current sense (shunt, ADuM7701) is on the baseboard since 2026-11-23 (plan section 10):\nthe switch-node copper goes straight to the SW terminal J3."
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "46ca1bfd-8060-5651-bd33-a770455bf753")
-		(property "Reference" "R4"
-			(at 173.99 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
+		(at 139.7 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
-		)
-		(property "Value" "2m"
-			(at 173.99 59.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "hb_card:R_Shunt_FKK5R0020FE"
-			(at 176.022 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "4-terminal shunt 2 mOhm; force 3 / 4, sense 1 (at the pin 3 end) / 2 (at the pin 4 end), as R48 on the AC PSU baseboard"
-			(at 177.8 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Fit" "S"
-			(at 177.8 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "FKK5R0020FE-TR"
-			(at 177.8 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Note" "SW shunt; Plain and DAB: copper link soldered across the pads"
-			(at 177.8 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "3"
-			(uuid "67446972-0e03-5fc2-949d-6b8a57b8794e")
-		)
-		(pin "1"
-			(uuid "722899c7-dbcb-5ab2-bcfd-d399d8c266d7")
-		)
-		(pin "2"
-			(uuid "c1945e41-c8fd-5c37-b4e8-8454515e4b83")
-		)
-		(pin "4"
-			(uuid "b69bc54a-959f-57bd-bba9-a43c00cec175")
-		)
-		(instances
-			(project "hb_card"
-				(path "/2f23f09f-be97-444d-95cb-9bedd9d2480e/5e274d13-a414-4d26-9818-9294f520d5d8"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 177.8 53.34) (xy 177.8 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
+			(justify left bottom)
 		)
 		(uuid "cdeb5e6d-45c5-5595-b536-3ab93f657669")
 	)
-	(global_label "SW"
-		(shape passive)
-		(at 177.8 49.53 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "4d0439e5-9bdc-5ba5-8ec8-a981acc9662d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 177.8 49.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 177.8 63.5) (xy 177.8 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5dbfc68d-e97e-5618-b711-67234ffb9267")
-	)
-	(global_label "SW_T"
-		(shape passive)
-		(at 177.8 67.31 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d4c68533-c67c-54a7-b512-c35e83052ccd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 177.8 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 180.34 55.88) (xy 185.42 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c056c8f6-f0c5-5fed-b07b-99d1a629ae1c")
-	)
-	(global_label "SH_FET"
-		(shape passive)
-		(at 185.42 55.88 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "3fcf4314-02f2-5813-8c45-4558db788285")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 185.42 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 180.34 60.96) (xy 185.42 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0c218dd5-0ddd-549e-8501-f71406873cfa")
-	)
-	(global_label "SH_TERM"
-		(shape passive)
-		(at 185.42 60.96 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ffd77237-e1b8-5e2e-9dbb-c21fe66082c1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 185.42 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(text "Plain and DAB variants: a copper link is soldered across the pads instead.\nForce 3 (switch-node copper) - 4 (SW terminal). Sense 1 = SH_FET (ADuM7701 GND1, VIN-),\n2 = SH_TERM (VIN+): positive reading = current into the card at the SW terminal."
-		(exclude_from_sim no)
-		(at 139.7 81.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f6b97805-6770-5ba1-a57f-5f6d4db783ac")
-	)
-	(text "Terminals (M3 REDCUBE press-fit, side B) and clamp holes"
-		(exclude_from_sim no)
-		(at 254 25.4 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
-		)
-		(uuid "7fb388c5-be90-5c36-8765-6b5805223892")
-	)
 	(symbol
 		(lib_id "hb_card:TERM")
-		(at 261.62 45.72 180)
+		(at 147.32 45.72 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1738,7 +1299,7 @@
 		(dnp no)
 		(uuid "07245f00-ca25-5100-922a-422a51781ebd")
 		(property "Reference" "J1"
-			(at 264.16 48.26 0)
+			(at 149.86 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1747,7 +1308,7 @@
 			)
 		)
 		(property "Value" "DC+"
-			(at 264.16 50.8 0)
+			(at 149.86 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1756,7 +1317,7 @@
 			)
 		)
 		(property "Footprint" "hb_card:Wuerth_REDCUBE-PressFit_7462810_M3"
-			(at 256.54 45.72 0)
+			(at 142.24 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1765,7 +1326,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 256.54 45.72 0)
+			(at 142.24 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1774,7 +1335,7 @@
 			)
 		)
 		(property "Description" "M3 screw terminal, Wuerth REDCUBE press-fit 7462810"
-			(at 261.62 45.72 0)
+			(at 147.32 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1782,8 +1343,8 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
-			(at 261.62 45.72 0)
+		(property "Fit" "SD"
+			(at 147.32 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1792,7 +1353,7 @@
 			)
 		)
 		(property "MPN" "Wuerth 7462810"
-			(at 261.62 45.72 0)
+			(at 147.32 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1801,7 +1362,7 @@
 			)
 		)
 		(property "Note" "M3 press-fit, 70 A; cut the pins to 0.5 mm above side A after fitting"
-			(at 261.62 45.72 0)
+			(at 147.32 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1823,17 +1384,17 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 45.72) (xy 261.62 41.91)
+			(xy 147.32 45.72) (xy 147.32 41.91)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f1ecaa77-8aa4-548a-92c9-343a2b3d806f")
+		(uuid "4d0439e5-9bdc-5ba5-8ec8-a981acc9662d")
 	)
 	(global_label "DC+"
 		(shape passive)
-		(at 261.62 41.91 90)
+		(at 147.32 41.91 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1841,9 +1402,9 @@
 			)
 			(justify left)
 		)
-		(uuid "e15e1767-ac18-5f6e-b597-5b8b27cb878d")
+		(uuid "5dbfc68d-e97e-5618-b711-67234ffb9267")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.62 41.91 0)
+			(at 147.32 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1855,7 +1416,7 @@
 	)
 	(symbol
 		(lib_id "hb_card:TERM")
-		(at 281.94 45.72 180)
+		(at 167.64 45.72 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1863,7 +1424,7 @@
 		(dnp no)
 		(uuid "7649bc56-ea72-51fe-bcc9-8f44467a98ee")
 		(property "Reference" "J2"
-			(at 284.48 48.26 0)
+			(at 170.18 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1872,7 +1433,7 @@
 			)
 		)
 		(property "Value" "DC-"
-			(at 284.48 50.8 0)
+			(at 170.18 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1881,7 +1442,7 @@
 			)
 		)
 		(property "Footprint" "hb_card:Wuerth_REDCUBE-PressFit_7462810_M3"
-			(at 276.86 45.72 0)
+			(at 162.56 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1890,7 +1451,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 276.86 45.72 0)
+			(at 162.56 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1899,7 +1460,7 @@
 			)
 		)
 		(property "Description" "M3 screw terminal, Wuerth REDCUBE press-fit 7462810"
-			(at 281.94 45.72 0)
+			(at 167.64 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1907,8 +1468,8 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
-			(at 281.94 45.72 0)
+		(property "Fit" "SD"
+			(at 167.64 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1917,7 +1478,7 @@
 			)
 		)
 		(property "MPN" "Wuerth 7462810"
-			(at 281.94 45.72 0)
+			(at 167.64 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1926,7 +1487,7 @@
 			)
 		)
 		(property "Note" "M3 press-fit, 70 A"
-			(at 281.94 45.72 0)
+			(at 167.64 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1948,17 +1509,17 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 45.72) (xy 281.94 41.91)
+			(xy 167.64 45.72) (xy 167.64 41.91)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "eba608ee-48a1-5bde-a25f-d58243cd3f2c")
+		(uuid "d4c68533-c67c-54a7-b512-c35e83052ccd")
 	)
 	(global_label "DC-"
 		(shape passive)
-		(at 281.94 41.91 90)
+		(at 167.64 41.91 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1966,9 +1527,9 @@
 			)
 			(justify left)
 		)
-		(uuid "dc67c617-a253-550b-9b1d-d248bf97becd")
+		(uuid "c056c8f6-f0c5-5fed-b07b-99d1a629ae1c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 281.94 41.91 0)
+			(at 167.64 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1980,7 +1541,7 @@
 	)
 	(symbol
 		(lib_id "hb_card:TERM")
-		(at 302.26 45.72 180)
+		(at 187.96 45.72 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1988,7 +1549,7 @@
 		(dnp no)
 		(uuid "586e4d63-f926-580d-b119-0e4c56571631")
 		(property "Reference" "J3"
-			(at 304.8 48.26 0)
+			(at 190.5 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1997,7 +1558,7 @@
 			)
 		)
 		(property "Value" "SW"
-			(at 304.8 50.8 0)
+			(at 190.5 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2006,7 +1567,7 @@
 			)
 		)
 		(property "Footprint" "hb_card:Wuerth_REDCUBE-PressFit_7462810_M3"
-			(at 297.18 45.72 0)
+			(at 182.88 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2015,7 +1576,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 297.18 45.72 0)
+			(at 182.88 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2024,7 +1585,7 @@
 			)
 		)
 		(property "Description" "M3 screw terminal, Wuerth REDCUBE press-fit 7462810"
-			(at 302.26 45.72 0)
+			(at 187.96 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2032,8 +1593,8 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
-			(at 302.26 45.72 0)
+		(property "Fit" "SD"
+			(at 187.96 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2042,7 +1603,7 @@
 			)
 		)
 		(property "MPN" "Wuerth 7462810"
-			(at 302.26 45.72 0)
+			(at 187.96 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2051,7 +1612,7 @@
 			)
 		)
 		(property "Note" "M3 press-fit, 70 A"
-			(at 302.26 45.72 0)
+			(at 187.96 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2073,17 +1634,17 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 45.72) (xy 302.26 41.91)
+			(xy 187.96 45.72) (xy 187.96 41.91)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "42443da7-4a53-573b-a7d4-5db9c8df4cef")
+		(uuid "3fcf4314-02f2-5813-8c45-4558db788285")
 	)
-	(global_label "SW_T"
+	(global_label "SW"
 		(shape passive)
-		(at 302.26 41.91 90)
+		(at 187.96 41.91 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2091,9 +1652,9 @@
 			)
 			(justify left)
 		)
-		(uuid "82df157d-951e-5de3-be37-6ba79de911f1")
+		(uuid "0c218dd5-0ddd-549e-8501-f71406873cfa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 302.26 41.91 0)
+			(at 187.96 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2105,7 +1666,7 @@
 	)
 	(symbol
 		(lib_id "hb_card:TERM")
-		(at 322.58 45.72 180)
+		(at 208.28 45.72 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2113,7 +1674,7 @@
 		(dnp no)
 		(uuid "3486ce8e-8dd0-5438-b232-285585bb055d")
 		(property "Reference" "J4"
-			(at 325.12 48.26 0)
+			(at 210.82 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2121,8 +1682,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MID"
-			(at 325.12 50.8 0)
+		(property "Value" "MID lead"
+			(at 210.82 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2130,8 +1691,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "hb_card:Wuerth_REDCUBE-PressFit_7462810_M3"
-			(at 317.5 45.72 0)
+		(property "Footprint" "hb_card:WireHole_D4.6mm_Drill2.6mm"
+			(at 203.2 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2140,7 +1701,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.5 45.72 0)
+			(at 203.2 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2149,7 +1710,7 @@
 			)
 		)
 		(property "Description" "M3 screw terminal, Wuerth REDCUBE press-fit 7462810"
-			(at 322.58 45.72 0)
+			(at 208.28 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2158,7 +1719,7 @@
 			)
 		)
 		(property "Fit" "D"
-			(at 322.58 45.72 0)
+			(at 208.28 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2166,8 +1727,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Wuerth 7462810"
-			(at 322.58 45.72 0)
+		(property "MPN" ""
+			(at 208.28 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2175,8 +1736,8 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "M3 press-fit, 70 A"
-			(at 322.58 45.72 0)
+		(property "Note" "plated hole for the transformer's MID fly lead, soldered (DAB cards)"
+			(at 208.28 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2198,17 +1759,17 @@
 	)
 	(wire
 		(pts
-			(xy 322.58 45.72) (xy 322.58 41.91)
+			(xy 208.28 45.72) (xy 208.28 41.91)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "55b1015b-df59-5a6e-982c-1d1e4bc1ba2c")
+		(uuid "ffd77237-e1b8-5e2e-9dbb-c21fe66082c1")
 	)
 	(global_label "MID"
 		(shape passive)
-		(at 322.58 41.91 90)
+		(at 208.28 41.91 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2216,9 +1777,9 @@
 			)
 			(justify left)
 		)
-		(uuid "a0f1ac35-a3ed-5b0a-ae68-c98db1557909")
+		(uuid "f6b97805-6770-5ba1-a57f-5f6d4db783ac")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 322.58 41.91 0)
+			(at 208.28 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2230,7 +1791,7 @@
 	)
 	(symbol
 		(lib_id "hb_card:HOLE")
-		(at 261.62 71.12 0)
+		(at 147.32 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2238,7 +1799,7 @@
 		(dnp no)
 		(uuid "efb5fdbb-f007-5b65-8166-dd82a4aad6a7")
 		(property "Reference" "H1"
-			(at 261.62 66.04 0)
+			(at 147.32 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2246,7 +1807,7 @@
 			)
 		)
 		(property "Value" "M2.5 clamp"
-			(at 261.62 67.945 0)
+			(at 147.32 67.945 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2254,7 +1815,7 @@
 			)
 		)
 		(property "Footprint" "hb_card:ClampHole_M2.5_NPTH_2.7mm"
-			(at 261.62 71.12 0)
+			(at 147.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2263,7 +1824,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 261.62 71.12 0)
+			(at 147.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2272,7 +1833,7 @@
 			)
 		)
 		(property "Description" "Clamp screw hole, M2.5 clearance, unplated"
-			(at 261.62 71.12 0)
+			(at 147.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2280,8 +1841,8 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
-			(at 261.62 71.12 0)
+		(property "Fit" "SD"
+			(at 147.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2290,7 +1851,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 261.62 71.12 0)
+			(at 147.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2299,7 +1860,7 @@
 			)
 		)
 		(property "Note" "clamp screw, PE"
-			(at 261.62 71.12 0)
+			(at 147.32 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2318,7 +1879,7 @@
 	)
 	(symbol
 		(lib_id "hb_card:HOLE")
-		(at 281.94 71.12 0)
+		(at 167.64 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2326,7 +1887,7 @@
 		(dnp no)
 		(uuid "4905ebf1-48c5-5445-9adb-89abb6f075a5")
 		(property "Reference" "H2"
-			(at 281.94 66.04 0)
+			(at 167.64 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2334,7 +1895,7 @@
 			)
 		)
 		(property "Value" "M2.5 clamp"
-			(at 281.94 67.945 0)
+			(at 167.64 67.945 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2342,7 +1903,7 @@
 			)
 		)
 		(property "Footprint" "hb_card:ClampHole_M2.5_NPTH_2.7mm"
-			(at 281.94 71.12 0)
+			(at 167.64 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2351,7 +1912,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 281.94 71.12 0)
+			(at 167.64 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2360,7 +1921,7 @@
 			)
 		)
 		(property "Description" "Clamp screw hole, M2.5 clearance, unplated"
-			(at 281.94 71.12 0)
+			(at 167.64 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2368,8 +1929,8 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
-			(at 281.94 71.12 0)
+		(property "Fit" "SD"
+			(at 167.64 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2378,7 +1939,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 281.94 71.12 0)
+			(at 167.64 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2387,7 +1948,7 @@
 			)
 		)
 		(property "Note" "clamp screw, PE"
-			(at 281.94 71.12 0)
+			(at 167.64 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2406,7 +1967,7 @@
 	)
 	(symbol
 		(lib_id "hb_card:HOLE")
-		(at 302.26 71.12 0)
+		(at 187.96 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2414,7 +1975,7 @@
 		(dnp no)
 		(uuid "925ed308-7e6b-5ce9-9a2c-20d611ea1c04")
 		(property "Reference" "H3"
-			(at 302.26 66.04 0)
+			(at 187.96 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2422,7 +1983,7 @@
 			)
 		)
 		(property "Value" "M2.5 clamp"
-			(at 302.26 67.945 0)
+			(at 187.96 67.945 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2430,7 +1991,7 @@
 			)
 		)
 		(property "Footprint" "hb_card:ClampHole_M2.5_NPTH_2.7mm"
-			(at 302.26 71.12 0)
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2439,7 +2000,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 302.26 71.12 0)
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2448,7 +2009,7 @@
 			)
 		)
 		(property "Description" "Clamp screw hole, M2.5 clearance, unplated"
-			(at 302.26 71.12 0)
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2456,8 +2017,8 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
-			(at 302.26 71.12 0)
+		(property "Fit" "SD"
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2466,7 +2027,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 302.26 71.12 0)
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2475,7 +2036,7 @@
 			)
 		)
 		(property "Note" "clamp screw, PE"
-			(at 302.26 71.12 0)
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2494,7 +2055,7 @@
 	)
 	(symbol
 		(lib_id "hb_card:HOLE")
-		(at 322.58 71.12 0)
+		(at 208.28 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2502,7 +2063,7 @@
 		(dnp no)
 		(uuid "e88f7c56-c78b-5876-9426-b7617dfc9f2e")
 		(property "Reference" "H4"
-			(at 322.58 66.04 0)
+			(at 208.28 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2510,7 +2071,7 @@
 			)
 		)
 		(property "Value" "M2.5 clamp"
-			(at 322.58 67.945 0)
+			(at 208.28 67.945 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2518,7 +2079,7 @@
 			)
 		)
 		(property "Footprint" "hb_card:ClampHole_M2.5_NPTH_2.7mm"
-			(at 322.58 71.12 0)
+			(at 208.28 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2527,7 +2088,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 322.58 71.12 0)
+			(at 208.28 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2536,7 +2097,7 @@
 			)
 		)
 		(property "Description" "Clamp screw hole, M2.5 clearance, unplated"
-			(at 322.58 71.12 0)
+			(at 208.28 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2544,8 +2105,8 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
-			(at 322.58 71.12 0)
+		(property "Fit" "SD"
+			(at 208.28 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2554,7 +2115,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 322.58 71.12 0)
+			(at 208.28 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2563,7 +2124,7 @@
 			)
 		)
 		(property "Note" "clamp screw, PE"
-			(at 322.58 71.12 0)
+			(at 208.28 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2580,16 +2141,16 @@
 			)
 		)
 	)
-	(text "J4 MID: DAB variant only. H1-H4: 2.7 mm unplated, the screws and spacers are at PE:\n2.5 mm from all copper to a 5.5 mm circle (tools/check_clearance.py)."
+	(text "J4 MID: a plated hole for the transformer lead, soldered, DAB variant only (plan section 10). H1-H4: 2.7 mm unplated, the screws and spacers are at PE:\n2.5 mm from all copper to a 5.5 mm circle (tools/check_place.py, DRC rule)."
 		(exclude_from_sim no)
-		(at 254 83.82 0)
+		(at 139.7 83.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "2ba222e6-17a3-5db7-af5d-a9923dd880b9")
+		(uuid "7fb388c5-be90-5c36-8765-6b5805223892")
 	)
 	(text "Commutation-loop decoupling, 6 x 100 nF 630 V 1210 behind the stack"
 		(exclude_from_sim no)
@@ -2600,7 +2161,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "edc6f48b-7413-5fef-84aa-fb0d735e395f")
+		(uuid "f1ecaa77-8aa4-548a-92c9-343a2b3d806f")
 	)
 	(symbol
 		(lib_id "hb_card:C")
@@ -2654,7 +2215,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 38.1 152.4 0)
 			(effects
 				(font
@@ -2704,7 +2265,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1a16fca9-455c-57e9-8848-6c9d63c98fc3")
+		(uuid "e15e1767-ac18-5f6e-b597-5b8b27cb878d")
 	)
 	(global_label "DC+"
 		(shape passive)
@@ -2716,7 +2277,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5f92e121-e4d8-5a16-b3bf-2577528df533")
+		(uuid "eba608ee-48a1-5bde-a25f-d58243cd3f2c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 38.1 146.05 0)
 			(effects
@@ -2736,7 +2297,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "87b827f2-228a-528a-82f3-876ed7965c95")
+		(uuid "dc67c617-a253-550b-9b1d-d248bf97becd")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -2748,7 +2309,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f156edcb-de04-54ab-907e-28e501abd897")
+		(uuid "42443da7-4a53-573b-a7d4-5db9c8df4cef")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 38.1 158.75 0)
 			(effects
@@ -2812,7 +2373,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 55.88 152.4 0)
 			(effects
 				(font
@@ -2862,7 +2423,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "af6d6d31-5f1e-52b2-97f3-9783c8a1b0fd")
+		(uuid "82df157d-951e-5de3-be37-6ba79de911f1")
 	)
 	(global_label "DC+"
 		(shape passive)
@@ -2874,7 +2435,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4c936f31-e22a-5e5b-bbdc-b90b87abf26b")
+		(uuid "55b1015b-df59-5a6e-982c-1d1e4bc1ba2c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 55.88 146.05 0)
 			(effects
@@ -2894,7 +2455,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "29a6c4b7-03c6-5109-92a6-8ac8ee9aac2c")
+		(uuid "a0f1ac35-a3ed-5b0a-ae68-c98db1557909")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -2906,7 +2467,7 @@
 			)
 			(justify right)
 		)
-		(uuid "90bbe3b6-b6c0-56b6-a4f5-1ac97f387729")
+		(uuid "2ba222e6-17a3-5db7-af5d-a9923dd880b9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 55.88 158.75 0)
 			(effects
@@ -2970,7 +2531,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 73.66 152.4 0)
 			(effects
 				(font
@@ -3020,7 +2581,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "45b4a45d-6e9f-5d4a-a336-7ff69c3d0768")
+		(uuid "edc6f48b-7413-5fef-84aa-fb0d735e395f")
 	)
 	(global_label "DC+"
 		(shape passive)
@@ -3032,7 +2593,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f2a4c69f-64d0-554c-b969-44e4385b73c7")
+		(uuid "1a16fca9-455c-57e9-8848-6c9d63c98fc3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 73.66 146.05 0)
 			(effects
@@ -3052,7 +2613,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f3cb97dd-80ff-5ef6-80e4-5ef004e6320c")
+		(uuid "5f92e121-e4d8-5a16-b3bf-2577528df533")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -3064,7 +2625,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e8d0a4c5-c43b-50c0-85e4-fa2447a1317b")
+		(uuid "87b827f2-228a-528a-82f3-876ed7965c95")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 73.66 158.75 0)
 			(effects
@@ -3128,7 +2689,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 91.44 152.4 0)
 			(effects
 				(font
@@ -3178,7 +2739,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c637ec99-9891-5eae-ab46-93049e8db4e6")
+		(uuid "f156edcb-de04-54ab-907e-28e501abd897")
 	)
 	(global_label "DC+"
 		(shape passive)
@@ -3190,7 +2751,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5c14cc8e-18ef-52c5-a13d-c22dce649425")
+		(uuid "af6d6d31-5f1e-52b2-97f3-9783c8a1b0fd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 146.05 0)
 			(effects
@@ -3210,7 +2771,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8f2525ad-e510-57cb-8c96-de70881186ad")
+		(uuid "4c936f31-e22a-5e5b-bbdc-b90b87abf26b")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -3222,7 +2783,7 @@
 			)
 			(justify right)
 		)
-		(uuid "be245f92-7df3-53f0-ba11-4bd357815234")
+		(uuid "29a6c4b7-03c6-5109-92a6-8ac8ee9aac2c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 158.75 0)
 			(effects
@@ -3286,7 +2847,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 109.22 152.4 0)
 			(effects
 				(font
@@ -3336,7 +2897,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1f2c8e61-4807-535a-8be4-efa7fd94b7fb")
+		(uuid "90bbe3b6-b6c0-56b6-a4f5-1ac97f387729")
 	)
 	(global_label "DC+"
 		(shape passive)
@@ -3348,7 +2909,7 @@
 			)
 			(justify left)
 		)
-		(uuid "bbc3414a-c4a6-52d7-9df8-1108d3dce562")
+		(uuid "45b4a45d-6e9f-5d4a-a336-7ff69c3d0768")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 109.22 146.05 0)
 			(effects
@@ -3368,7 +2929,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "da02952b-046b-59c0-9eec-f525a0cb2dec")
+		(uuid "f2a4c69f-64d0-554c-b969-44e4385b73c7")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -3380,7 +2941,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e0c4ea36-a7d3-5fe8-b1c1-e15b3b4ddce7")
+		(uuid "f3cb97dd-80ff-5ef6-80e4-5ef004e6320c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 109.22 158.75 0)
 			(effects
@@ -3444,7 +3005,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 127 152.4 0)
 			(effects
 				(font
@@ -3494,7 +3055,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e96da54e-9570-53e9-8ffc-0043ac8cc7ca")
+		(uuid "e8d0a4c5-c43b-50c0-85e4-fa2447a1317b")
 	)
 	(global_label "DC+"
 		(shape passive)
@@ -3506,7 +3067,7 @@
 			)
 			(justify left)
 		)
-		(uuid "98f8a2a8-d952-5352-81bc-c7587ceadf81")
+		(uuid "c637ec99-9891-5eae-ab46-93049e8db4e6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 146.05 0)
 			(effects
@@ -3526,7 +3087,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "248f05f7-cced-575e-af73-3cacc8d12579")
+		(uuid "5c14cc8e-18ef-52c5-a13d-c22dce649425")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -3538,7 +3099,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5e2a9107-6f1c-5d27-9a95-8c0158c2eb40")
+		(uuid "8f2525ad-e510-57cb-8c96-de70881186ad")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 158.75 0)
 			(effects
@@ -3559,7 +3120,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8ef0af5b-83c5-5137-bd48-fe406c5866b6")
+		(uuid "be245f92-7df3-53f0-ba11-4bd357815234")
 	)
 	(symbol
 		(lib_id "hb_card:C")
@@ -3613,7 +3174,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 38.1 198.12 0)
 			(effects
 				(font
@@ -3663,7 +3224,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5ba8f023-9ef9-57ac-b0a7-4ebc37fb73a2")
+		(uuid "1f2c8e61-4807-535a-8be4-efa7fd94b7fb")
 	)
 	(global_label "DC+"
 		(shape passive)
@@ -3675,7 +3236,7 @@
 			)
 			(justify left)
 		)
-		(uuid "810493ac-8f6e-560c-bb96-b54f96c14581")
+		(uuid "bbc3414a-c4a6-52d7-9df8-1108d3dce562")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 38.1 191.77 0)
 			(effects
@@ -3695,7 +3256,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "723c56a8-5526-5761-9a13-bf680c24000a")
+		(uuid "da02952b-046b-59c0-9eec-f525a0cb2dec")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -3707,7 +3268,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1e2b2bb9-8243-53a5-bb57-f1013133481d")
+		(uuid "e0c4ea36-a7d3-5fe8-b1c1-e15b3b4ddce7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 38.1 204.47 0)
 			(effects
@@ -3771,7 +3332,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 55.88 198.12 0)
 			(effects
 				(font
@@ -3821,7 +3382,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ce82f2aa-e63d-51d2-9b61-5e88e5c02138")
+		(uuid "e96da54e-9570-53e9-8ffc-0043ac8cc7ca")
 	)
 	(global_label "DC+"
 		(shape passive)
@@ -3833,7 +3394,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b88c5d1a-c928-537c-b061-301332c2f8f6")
+		(uuid "98f8a2a8-d952-5352-81bc-c7587ceadf81")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 55.88 191.77 0)
 			(effects
@@ -3853,7 +3414,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "46daee79-ea7e-5e0d-8679-4946baac28fb")
+		(uuid "248f05f7-cced-575e-af73-3cacc8d12579")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -3865,7 +3426,7 @@
 			)
 			(justify right)
 		)
-		(uuid "23e0254f-3f5a-5b76-aafc-faf442334152")
+		(uuid "5e2a9107-6f1c-5d27-9a95-8c0158c2eb40")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 55.88 204.47 0)
 			(effects
@@ -3929,7 +3490,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 73.66 198.12 0)
 			(effects
 				(font
@@ -3979,7 +3540,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8a6cce22-7ab8-5bbd-81f6-a7e07d899834")
+		(uuid "8ef0af5b-83c5-5137-bd48-fe406c5866b6")
 	)
 	(global_label "DC+"
 		(shape passive)
@@ -3991,7 +3552,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b2bb6e4e-81f9-5128-b968-572c2808cd0f")
+		(uuid "5ba8f023-9ef9-57ac-b0a7-4ebc37fb73a2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 73.66 191.77 0)
 			(effects
@@ -4011,7 +3572,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3a98ddc2-d5f7-5545-af60-2f67183b6138")
+		(uuid "810493ac-8f6e-560c-bb96-b54f96c14581")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -4023,7 +3584,7 @@
 			)
 			(justify right)
 		)
-		(uuid "2fa129c1-f85e-5ce9-ba6c-f0103f99a19a")
+		(uuid "723c56a8-5526-5761-9a13-bf680c24000a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 73.66 204.47 0)
 			(effects
@@ -4087,7 +3648,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 38.1 228.6 0)
 			(effects
 				(font
@@ -4137,7 +3698,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e3263fcd-7295-59c3-b8d9-9ddbeafed33d")
+		(uuid "1e2b2bb9-8243-53a5-bb57-f1013133481d")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -4149,7 +3710,7 @@
 			)
 			(justify left)
 		)
-		(uuid "07dee58a-ffbe-5ba8-a0ae-9cf81d470fd8")
+		(uuid "ce82f2aa-e63d-51d2-9b61-5e88e5c02138")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 38.1 222.25 0)
 			(effects
@@ -4169,7 +3730,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "055ffccf-c6f2-5b23-9cfc-067a3a5605a8")
+		(uuid "b88c5d1a-c928-537c-b061-301332c2f8f6")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -4181,7 +3742,7 @@
 			)
 			(justify right)
 		)
-		(uuid "50e96137-2076-539d-92ae-806996fb6a95")
+		(uuid "46daee79-ea7e-5e0d-8679-4946baac28fb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 38.1 234.95 0)
 			(effects
@@ -4245,7 +3806,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 55.88 228.6 0)
 			(effects
 				(font
@@ -4295,7 +3856,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3beb627f-0b3e-5198-9ce8-516cf89885d3")
+		(uuid "23e0254f-3f5a-5b76-aafc-faf442334152")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -4307,7 +3868,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5315a5a4-a1e1-5ed4-b5df-2024bda1c87d")
+		(uuid "8a6cce22-7ab8-5bbd-81f6-a7e07d899834")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 55.88 222.25 0)
 			(effects
@@ -4327,7 +3888,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d5d18d3b-7211-5627-be87-a0ca16d5e321")
+		(uuid "b2bb6e4e-81f9-5128-b968-572c2808cd0f")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -4339,7 +3900,7 @@
 			)
 			(justify right)
 		)
-		(uuid "84d98be5-b350-5975-90d8-fac58fa5c7a0")
+		(uuid "3a98ddc2-d5f7-5545-af60-2f67183b6138")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 55.88 234.95 0)
 			(effects
@@ -4403,7 +3964,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 73.66 228.6 0)
 			(effects
 				(font
@@ -4453,7 +4014,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6a1acd93-d488-54e3-b2ac-1d97c1542998")
+		(uuid "2fa129c1-f85e-5ce9-ba6c-f0103f99a19a")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -4465,7 +4026,7 @@
 			)
 			(justify left)
 		)
-		(uuid "cf05d293-8476-5920-9d35-08f6bb4de27a")
+		(uuid "e3263fcd-7295-59c3-b8d9-9ddbeafed33d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 73.66 222.25 0)
 			(effects
@@ -4485,7 +4046,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5d482cf6-da7f-531e-9d1f-223e827062f1")
+		(uuid "07dee58a-ffbe-5ba8-a0ae-9cf81d470fd8")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -4497,7 +4058,7 @@
 			)
 			(justify right)
 		)
-		(uuid "0bdd0cc8-42fe-5b80-87a4-6e0d103b3707")
+		(uuid "055ffccf-c6f2-5b23-9cfc-067a3a5605a8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 73.66 234.95 0)
 			(effects
@@ -4561,7 +4122,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SP"
+		(property "Fit" "S"
 			(at 127 198.12 0)
 			(effects
 				(font
@@ -4611,7 +4172,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4a5f516a-09a0-5917-84eb-0958d4c30f62")
+		(uuid "50e96137-2076-539d-92ae-806996fb6a95")
 	)
 	(global_label "DC+"
 		(shape passive)
@@ -4623,7 +4184,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a031b373-29f5-5a24-8850-0b7afd626b83")
+		(uuid "3beb627f-0b3e-5198-9ce8-516cf89885d3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 191.77 0)
 			(effects
@@ -4643,7 +4204,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d6ae10fe-960c-558a-beba-3863c5932aa2")
+		(uuid "5315a5a4-a1e1-5ed4-b5df-2024bda1c87d")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -4655,7 +4216,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7e45c9be-e7d1-50c6-bba2-2e2098b226ac")
+		(uuid "d5d18d3b-7211-5627-be87-a0ca16d5e321")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 204.47 0)
 			(effects
@@ -4719,7 +4280,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SP"
+		(property "Fit" "S"
 			(at 127 228.6 0)
 			(effects
 				(font
@@ -4769,7 +4330,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0a238ede-72b6-51a3-a6c2-1943a783ee6c")
+		(uuid "84d98be5-b350-5975-90d8-fac58fa5c7a0")
 	)
 	(global_label "MID"
 		(shape passive)
@@ -4781,7 +4342,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c87f8657-ebcb-5b6c-a7a2-6ac9157ace73")
+		(uuid "6a1acd93-d488-54e3-b2ac-1d97c1542998")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 222.25 0)
 			(effects
@@ -4801,7 +4362,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8d168e76-19b2-5e80-982a-3229c4b19926")
+		(uuid "cf05d293-8476-5920-9d35-08f6bb4de27a")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -4813,7 +4374,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d8a29a8b-66c5-5833-bdb0-ebb2f9913213")
+		(uuid "5d482cf6-da7f-531e-9d1f-223e827062f1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 234.95 0)
 			(effects
@@ -4834,7 +4395,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8495310b-9457-53e7-b1f6-2897066dfd0a")
+		(uuid "0bdd0cc8-42fe-5b80-87a4-6e0d103b3707")
 	)
 	(text "GND joins DC- at one point"
 		(exclude_from_sim no)
@@ -4845,7 +4406,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "42dcfca7-8b85-54a3-8aa5-9d6156d04529")
+		(uuid "4a5f516a-09a0-5917-84eb-0958d4c30f62")
 	)
 	(symbol
 		(lib_id "hb_card:R")
@@ -4899,7 +4460,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SPD"
+		(property "Fit" "SD"
 			(at 271.78 198.12 0)
 			(effects
 				(font
@@ -4949,7 +4510,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3636986b-8772-5054-a380-d43638ebaa5e")
+		(uuid "a031b373-29f5-5a24-8850-0b7afd626b83")
 	)
 	(symbol
 		(lib_id "hb_card:GND")
@@ -5025,7 +4586,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5e37d4f0-60b0-59b7-85a8-7c33d5789ecd")
+		(uuid "d6ae10fe-960c-558a-beba-3863c5932aa2")
 	)
 	(global_label "DC-"
 		(shape passive)
@@ -5037,7 +4598,7 @@
 			)
 			(justify left)
 		)
-		(uuid "1c192e25-0d97-586d-b6cf-28bc4f4b0861")
+		(uuid "7e45c9be-e7d1-50c6-bba2-2e2098b226ac")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 278.13 198.12 0)
 			(effects
@@ -5058,7 +4619,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4b54bf62-cafe-5d4e-94a7-64f7fcfea93a")
+		(uuid "0a238ede-72b6-51a3-a6c2-1943a783ee6c")
 	)
 	(embedded_fonts no)
 )

@@ -16,7 +16,7 @@ from p2k.symgen import *  # noqa: E402,F401,F403
 from p2k.symgen import run  # noqa: E402
 
 GROUNDS = ["GND"]
-SUPPLIES = ["5V", "15V", "3V3"]
+SUPPLIES = ["5V", "15V"]
 
 
 def build():

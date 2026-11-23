@@ -51,6 +51,9 @@
   (layer inner)
   (constraint clearance (min 1.0mm))
   (condition "((A.NetClass == 'MID' && B.NetClass == 'Default') || (A.NetClass == 'Default' && B.NetClass == 'MID')) && !(A.Type == 'Pad' && B.Type == 'Pad')"))
+(rule "T1 pin row"
+  (constraint clearance (min 1.3mm))
+  (condition "(A.NetName == 'HS_TA' && B.NetName == 'LS_TB') || (A.NetName == 'LS_TB' && B.NetName == 'HS_TA')"))
 (rule "clamp screws are PE"
   (constraint hole_clearance (min 3.90mm))
   (condition "A.Pad_Type == 'NPTH, mechanical'"))

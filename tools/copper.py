@@ -52,6 +52,10 @@ def rules():
                 out.append(f'(rule "{a}-{b} {where}"\n  (layer {where})\n  (constraint clearance (min {g}mm))\n'
                            f'  (condition "((A.NetClass == \'{ca}\' && B.NetClass == \'{cb}\') || (A.NetClass == \'{cb}\' && '
                            f'B.NetClass == \'{ca}\')) && !(A.Type == \'Pad\' && B.Type == \'Pad\')"))')
+    # T1: the LS winding end on pin 5 and the HS winding end on pin 8 are neighbours on the bobbin, 1.3 mm between the
+    # pads. A track leaving pad 8 cannot be further from pad 5 than the pad itself is (later rules win in KiCad).
+    out.append('(rule "T1 pin row"\n  (constraint clearance (min 1.3mm))\n'
+               '  (condition "(A.NetName == \'HS_TA\' && B.NetName == \'LS_TB\') || (A.NetName == \'LS_TB\' && B.NetName == \'HS_TA\')"))')
     pe = PL.PE_GAP + (PL.HOLE_PE_D - 2.7) / 2
     return DRU.format(rules="\n".join(out), pe=f"{pe:.2f}")
 
@@ -78,7 +82,7 @@ def main():
         for k, (x0, h0, x1, h1) in enumerate(rects):
             z = pcbnew.ZONE(board)
             z.SetLayer(board.GetLayerID(layer))
-            z.SetNet(netinfo[net])
+            z.SetNet(board.FindNet(net))
             z.SetZoneName(name if len(rects) == 1 else f"{name} {k + 1}")
             o = z.Outline()
             o.NewOutline()
@@ -99,7 +103,7 @@ def main():
         v.SetWidth(pcbnew.F_Cu, mm(d))
         v.SetDrill(mm(drill))
         v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
-        v.SetNet(netinfo[net])
+        v.SetNet(board.FindNet(net))
         board.Add(v)
     for net, x, h in CD.SIGNAL_VIAS:
         v = pcbnew.PCB_VIA(board)
@@ -108,7 +112,7 @@ def main():
         v.SetWidth(pcbnew.F_Cu, mm(0.6))
         v.SetDrill(mm(0.3))
         v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
-        v.SetNet(netinfo[net])
+        v.SetNet(board.FindNet(net))
         board.Add(v)
     for net, layer, w, x0, h0, x1, h1 in CD.TRACKS:
         t = pcbnew.PCB_TRACK(board)
@@ -116,7 +120,7 @@ def main():
         t.SetEnd(K(x1, h1))
         t.SetWidth(mm(w))
         t.SetLayer(board.GetLayerID(layer))
-        t.SetNet(netinfo[net])
+        t.SetNet(board.FindNet(net))
         board.Add(t)
     pcbnew.SaveBoard(BOARD, board)
     open(os.path.join(ROOT, "kicad", "hb_card.kicad_dru"), "w").write(rules())

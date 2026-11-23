@@ -39,7 +39,7 @@ chip(sh, "U5", g(60), g(166), {1: "15V", 8: "15V", 2: "PWM_TRANS", 3: None, 7: "
 row(sh, g(24), g(190), [("R40", "PWM_TRANS", "GND"), ("C40", "15V", "GND"), ("C41", "15V", "GND")])
 two(sh, "C42", g(100), g(190), "TR_P2", "GND")
 chip(sh, "T1", g(150), g(166), {1: "TR_P1", 2: "TR_P2", 8: "HS_TA", 7: "HS_TB", 6: "HS_KS",
-                                5: "LS_TA", 4: "LS_TB", 3: "LS_KS"}, n=4)
+                                5: "LS_TB", 4: "LS_TA", 3: "LS_KS"}, n=4)
 sh.text("T1, wound by hand on a Wuerth EP7 SMD bobbin 070-7148 (8 terminals) (dot = start):\n"
         "  primary 8t: 1 (dot) - 2, driven by U5 through the DC block C42\n"
         "  HS secondary: 19t 8 (dot) - 7, 3t 7 (dot) - 6;  LS secondary: 19t 5 (dot) - 4, 3t 4 (dot) - 3\n"

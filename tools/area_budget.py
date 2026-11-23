@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import parts  # noqa: E402
 
 STD = os.path.join(os.environ["KICAD_MOUNT"], "share", "kicad", "footprints")
-W, H = 33.0, 61.0
+W, H = 33.0, 58.0
 BARS = ((20.2, 26.2), (37.2, 43.2))
 HOLES = [(4.0, 23.2), (29.0, 23.2), (4.0, 40.2), (29.0, 40.2)]
 R_KEEP = 2.75 + 2.5

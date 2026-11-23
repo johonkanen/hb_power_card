@@ -34,15 +34,13 @@ NX, NY = int(round(PL.W / G)) + 1, int(round(PL.H / G)) + 1
 LAYERS = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
 VIA_D, VIA_DRILL, VIA_COST, DIAG = 0.6, 0.3, 40.0, 1.41421
 LOOP = (12.0, 18.2, 21.4, 50.5)          # no In1 slot here: the return path of the commutation loop
-CHANNEL = (8.2, 17.5, 12.05, 58.7)        # signal channel of the DC- group on In1 / In2: no via of another group
+CHANNEL = (8.2, 17.5, 12.05, 54.5)        # signal channel of the DC- group on In1 / In2: no via of another group
 # the nets of the lane bus (copper_data.LANES) are 0.2 mm everywhere: a wider track cannot enter its 0.4 mm lane
-WIDE = {"GND": 0.2, "5V": 0.2, "15V": 0.2, "3V3": 0.2, "TR_P1": 0.3, "TR_P2": 0.3, "SD_VDD1": 0.25,
+WIDE = {"GND": 0.2, "5V": 0.2, "15V": 0.2, "3V3": 0.2, "TR_P1": 0.3, "TR_P2": 0.3, 
         "LS_TA": 0.2, "LS_TB": 0.2, "LS_KS": 0.2, "LS_VP": 0.2, "LS_VN": 0.2, "LS_REF": 0.2, "HS_VN": 0.2, "HS_VP": 0.2}
-ORDER = ["HS_G", "HS_KS", "HS_ON", "HS_OFF", "HS_VP", "HS_VN", "HS_TA", "HS_TB",
-         "SH_FET", "SH_TERM", "SD_INP", "SD_INN", "SD_VDD1",
-         "GND", "3V3", "5V", "15V",
-         "LS_G", "LS_KS", "LS_ON", "LS_OFF", "LS_TA", "LS_TB", "TR_P1", "TR_P2", "LS_VP", "LS_VN",
-         "PWM_LO", "PWM_HI", "PWM_TRANS", "MCLK", "MDAT_U", "MDAT",
+ORDER = ["HS_KS", "HS_TA", "HS_TB", "HS_G", "HS_ON", "HS_OFF", "HS_VP", "HS_VN",
+         "LS_G", "LS_ON", "LS_OFF", "LS_VP", "LS_VN", "LS_KS", "LS_TA", "LS_TB", "TR_P1", "TR_P2",
+         "PWM_HI", "PWM_TRANS", "5V", "PWM_LO", "GND", "15V",
          "DC+", "DC-", "MID"]
 PLANE = {"DC-": 1, "DC+": 2}             # net -> plane layer index
 
@@ -80,6 +78,15 @@ def fill(a, ob, d):
             a[i0:i1 + 1, j0:j1 + 1] = True
 
 
+def pc(ob, L):
+    """Cells of a pad, or of a drawn piece of copper, on layer L."""
+    if hasattr(ob, "masks"):
+        return ob.masks[L]
+    a = np.zeros((NX, NY), bool)       # a track must end inside the pad, not on its edge
+    fill(a, ob, -0.06)
+    return a if a.any() else cells(ob)
+
+
 def cells(ob):
     a = np.zeros((NX, NY), bool)
     fill(a, ob, 0.0)
@@ -102,10 +109,13 @@ class Router:
         self.pre = {}                    # net -> [(layer, x, h)] cells of drawn tracks (part of the net's tree)
         for net, layer, w, x0, h0, x1, h1 in CD.TRACKS:
             L = LAYERS.index(layer)
-            n = int(round(max(abs(x1 - x0), abs(h1 - h0)) / G))
+            n = max(1, int(round(max(abs(x1 - x0), abs(h1 - h0)) / G)))
             for k in range(n + 1):
                 x, h = x0 + (x1 - x0) * k / n, h0 + (h1 - h0) * k / n
                 self.obs.append(Ob(net, [L], circle=(x, h, w / 2)))
+                self.pre.setdefault(net, []).append((L, int(round(x / G)), int(round(h / G))))
+        for net, x, h in CD.SIGNAL_VIAS:     # a drawn via joins all layers of its net
+            for L in range(4):
                 self.pre.setdefault(net, []).append((L, int(round(x / G)), int(round(h / G))))
         for name, layer, net, rects, _ in CD.ZONES:
             for r in rects:
@@ -128,9 +138,13 @@ class Router:
                     continue
                 if ob.zone and L == 1 and ob.net == "DC-" and g == "DCN":
                     continue             # DC- group tracks lie in the plane (slots)
+                if ob.zone and L == 2 and ob.net == "GND" and g == "DCN":
+                    continue             # the GND pour on In2 gives way to the DC- group's tracks
                 if ob.zone and via and (L in (1, 2) or ob.group == g):
                     continue             # a via through a plane or a pour of its own group: the zone fill makes room
-                if ob.group is None or ob.group == g:
+                if {net, ob.net} == {"LS_TB", "HS_TA"}:
+                    d = 1.3              # T1 pins 5 and 8 are neighbours (DRC rule "T1 pin row")
+                elif ob.group is None or ob.group == g:
                     d = 0.2
                 else:
                     d = PL.gap(g, ob.group, outer=L in (0, 3))
@@ -142,6 +156,55 @@ class Router:
                     fill(a, Ob(None, [1], rect=LOOP), 0.0)
             out.append(a)
         return out
+
+    def pieces(self, net):
+        """The drawn tracks and vias of a net as connected pieces: lists of (layer, i, j)."""
+        cellset = set(self.pre.get(net, []))
+        vias = {(int(round(x / G)), int(round(h / G))) for n, x, h in CD.SIGNAL_VIAS if n == net}
+        out = []
+        while cellset:
+            stack = [cellset.pop()]
+            piece = []
+            while stack:
+                L, i, j = stack.pop()
+                piece.append((L, i, j))
+                near = [(L, i + di, j + dj) for di in (-1, 0, 1) for dj in (-1, 0, 1) if di or dj]
+                if (i, j) in vias:
+                    near += [(m, i, j) for m in range(4) if m != L]
+                for c in near:
+                    if c in cellset:
+                        cellset.remove(c)
+                        stack.append(c)
+            out.append(piece)
+        return sorted(out, key=lambda p: -len(p))
+
+    @staticmethod
+    def main_part(free, padmasks):
+        """The connected part of a pour's free cells that holds the most pad cells (4-connected)."""
+        best, bestn = np.zeros_like(free), -1
+        left = free.copy()
+        seeds = np.zeros_like(free)
+        for m in padmasks:
+            seeds |= m
+        while True:
+            idx = np.argwhere(left & seeds)
+            if not len(idx):
+                break
+            comp = np.zeros_like(free)
+            comp[idx[0][0], idx[0][1]] = True
+            while True:
+                grow = comp.copy()
+                grow[1:, :] |= comp[:-1, :]; grow[:-1, :] |= comp[1:, :]
+                grow[:, 1:] |= comp[:, :-1]; grow[:, :-1] |= comp[:, 1:]
+                grow &= left
+                if (grow == comp).all():
+                    break
+                comp = grow
+            n = int((comp & seeds).sum())
+            if n > bestn:
+                best, bestn = comp, n
+            left &= ~comp
+        return best
 
     def route(self, net):
         w = width(net)
@@ -169,20 +232,33 @@ class Router:
         for ob in self.obs:
             if ob.net == net and ob.zone:
                 for L in ob.layers:
-                    tree[L] |= cells(ob) & ~blk[L] if L not in (1, 2) else cells(ob)
-        for L, i, j in self.pre.get(net, []):
-            tree[L][i, j] = True
+                    if net in PLANE and L == PLANE[net]:
+                        tree[L] |= cells(ob)
+                    else:
+                        # a pour: only the part that other copper has left in one piece with a pad of the net
+                        tree[L] |= self.main_part(cells(ob) & ~blk[L], [cells(o) for _, _, o in pads if L in o.layers])
         has_zone = any(t.any() for t in tree)
         todo = sorted(pads, key=lambda p: (p[0], p[1]))
+        # drawn copper: every piece that is not in one piece with the tree is a thing to connect, like a pad
+        for k, piece in enumerate(self.pieces(net)):
+            if any(tree[L][i, j] for L, i, j in piece):
+                for L, i, j in piece:
+                    tree[L][i, j] = True
+            else:
+                po = Ob(net, sorted({L for L, _, _ in piece}), circle=(0, 0, 0))
+                po.masks = {L: np.zeros((NX, NY), bool) for L in po.layers}
+                for L, i, j in piece:
+                    po.masks[L][i, j] = True
+                todo.append(("drawn", str(k + 1), po))
         if not has_zone:
             first = todo.pop(0)
             for L in first[2].layers:
-                tree[L] |= cells(first[2])
+                tree[L] |= pc(first[2], L)
         done = fail = 0
         while todo:
             best = None
             for k, (ref, num, ob) in enumerate(todo):
-                src = [(L, cells(ob)) for L in sorted(ob.layers)]
+                src = [(L, pc(ob, L)) for L in sorted(ob.layers)]
                 if any((tree[L] & c).any() for L, c in src):
                     best = (0.0, k, None)
                     break
@@ -196,15 +272,17 @@ class Router:
                 # still get joined; every extra tree is one open connection
                 fail += 1
                 print(f"route: {net}: no path between the routed part and " + " ".join(f"{r}.{n}" for r, n, _ in todo))
+                if os.environ.get("ROUTE_WHY"):
+                    self.why(net, w, todo[0], tree, blk, viaok)
                 tree = [np.zeros((NX, NY), bool) for _ in range(4)]
                 first = todo.pop(0)
                 for L in first[2].layers:
-                    tree[L] |= cells(first[2])
+                    tree[L] |= pc(first[2], L)
                 continue
             _, k, path = best
             ref, num, ob = todo.pop(k)
             for L in ob.layers:
-                tree[L] |= cells(ob)
+                tree[L] |= pc(ob, L)
             if path:
                 self.commit(net, w, path, tree)
             done += 1
@@ -250,6 +328,76 @@ class Router:
                             heapq.heappush(heap, (nd, nl, i, j))
         return None
 
+    def why(self, net, w, pad, tree, blk, viaok):
+        """Diagnosis of a failed connection: the cheapest path when a blocked cell costs 40 instead of being closed,
+        and for each blocked stretch on it where it is and which nets block it."""
+        ref, num, ob = pad
+        soft = [np.where(b, 40.0, 0.0) for b in blk]
+        dist, prev, heap = {}, {}, []
+        for L in sorted(ob.layers):
+            for i, j in zip(*np.nonzero(cells(ob))):
+                dist[(L, i, j)] = 0.0
+                heap.append((0.0, L, int(i), int(j)))
+        heapq.heapify(heap)
+        end = None
+        while heap:
+            d, L, i, j = heapq.heappop(heap)
+            if d > dist.get((L, i, j), 1e18):
+                continue
+            if tree[L][i, j]:
+                end = (L, i, j)
+                break
+            for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                ni, nj = i + di, j + dj
+                if 0 <= ni < NX and 0 <= nj < NY:
+                    nd = d + 1.0 + soft[L][ni, nj]
+                    if nd < dist.get((L, ni, nj), 1e18):
+                        dist[(L, ni, nj)] = nd
+                        prev[(L, ni, nj)] = (L, i, j)
+                        heapq.heappush(heap, (nd, L, ni, nj))
+            for nl in range(4):
+                if nl != L:
+                    nd = d + VIA_COST + (0.0 if viaok[i, j] else 60.0) + soft[nl][i, j]
+                    if nd < dist.get((nl, i, j), 1e18):
+                        dist[(nl, i, j)] = nd
+                        prev[(nl, i, j)] = (L, i, j)
+                        heapq.heappush(heap, (nd, nl, i, j))
+        if end is None:
+            print(f"route:   why {ref}.{num}: no tree to reach")
+            return
+        path = [end]
+        while path[-1] in prev:
+            path.append(prev[path[-1]])
+        path.reverse()
+        g = PL.group(net)
+        runs, cur = [], None
+        for k, (L, i, j) in enumerate(path):
+            via_bad = k and path[k - 1][0] != L and not viaok[i, j]
+            if blk[L][i, j] or via_bad:
+                if cur and cur[0] == L and not via_bad:
+                    cur[2] = (i, j)
+                else:
+                    cur = [L, (i, j), (i, j), bool(via_bad)]
+                    runs.append(cur)
+            else:
+                cur = None
+        for L, a, b, via_bad in runs[:6]:
+            x, h = (a[0] + b[0]) / 2 * G, (a[1] + b[1]) / 2 * G
+            who = set()
+            for o in self.obs:
+                if L not in o.layers or o.net == net:
+                    continue
+                d = 0.2 if (o.group is None or o.group == g) else PL.gap(g, o.group, outer=L in (0, 3))
+                if o.rect:
+                    dx = max(o.rect[0] - x, 0, x - o.rect[2]); dy = max(o.rect[1] - h, 0, h - o.rect[3])
+                    dd = math.hypot(dx, dy)
+                else:
+                    dd = math.hypot(x - o.circle[0], h - o.circle[1]) - o.circle[2]
+                if dd < d + w / 2 + 0.15:
+                    who.add(f"{o.net}{' zone' if o.zone else ''}")
+            print(f"route:   why {ref}.{num}: {'via not allowed' if via_bad else 'blocked'} on {LAYERS[L]} "
+                  f"({a[0] * G:.1f}, {a[1] * G:.1f})-({b[0] * G:.1f}, {b[1] * G:.1f}) by {sorted(who) or '(edge / PE / rule)'}")
+
     def commit(self, net, w, path, tree):
         segs, a = [], path[0]
         last_dir = None
@@ -285,7 +433,7 @@ class Router:
 def main():
     r = Router(json.load(open(GEOM)))
     nets = sys.argv[1:] or ORDER
-    missing = sorted(set(r.pads) - set(ORDER) - {"SW", "SW_T"})
+    missing = sorted(set(r.pads) - set(ORDER) - {"SW"})
     assert not missing, f"nets without a routing order: {missing}"
     tot = bad = 0
     for net in nets:
