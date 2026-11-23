@@ -2,6 +2,34 @@
 
 Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on top.
 
+## 2026-11-23 (night): second round of decisions, partly applied; HS nets not drawn (Claude Fable 5.2)
+
+Applied from "Fable 2026-11-23, round 2": R14 / R24 (bleeders) deleted; D13 back in the corner beside C21; C22 west
+of the column; GND pour on In2 west of the DC+ plane below the LS bar with the GND lane tied into it by a via;
+routing order GND, 3V3 / 5V / 15V, LS gate nets, transformer nets, rest. Result: 153 of 179 connections,
+**29 unconnected**, parity 0 (`reports/route.log`). GND and 5V now close completely.
+
+**Not done: drawing HS_G / HS_KS / HS_VP / HS_VN by script.** Working the geometry out on paper gave a topological
+block, not a DRC detail:
+
+- The gate pair has to run on side B past the H3 clamp circle (side A has 0.15 mm there) and return to side A at
+  the gate pins: two crossings (approved).
+- **HS_VP must cross the gate pair, and no place allows it.** HS_VP is needed in the corner (U1 pin 8, C21, D13),
+  at D11 on side B and at R50 east of the stack. Its three ends lie on both sides of the pair's side-B run. A
+  crossing needs HS_VP on another layer than the pair at that point:
+  - on side A below h 45.45: closed (clamp circle against the 2.5 mm from the HS drain pads);
+  - by a via in x 8.1 ... 12.1: excluded, the lane bus of the DC- group lies there on In1 and In2 (1.0 mm);
+  - by a via east of x 12.1 above the HS bar: within 2.8 mm of the MLCC DC- pads and pour on side B (x 13.95 on);
+  - on side A above h 51.1 and then down the east side: no side-B site east of the pair, same reason.
+- U1's output pins: with the inputs west (as placed) only the east side is open and only above h 51.1; HS_VN then
+  cannot reach C22 / D12 / D14 west of the R11 / R12 column. With the inputs east the outputs get four lanes on the
+  west side, which is better, but HS_VP's crossing problem stays.
+
+Ways out, all outside what was allowed so far: feed R50 (ADuM7701 supply) from somewhere else than HS_VP in the
+corner, e.g. a second small rectifier at the gate end or R50 at D11 on side B with SD_VDD1 going east under the HS
+bar (it starts east of the pair, so nothing crosses); or move the lane bus so that a via site opens beside the
+pair; or shorten the MLCC row by one part at its west end.
+
 ## 2026-11-23 (evening): decisions of the planning session applied; HS corner still open (Claude Fable 5.2)
 
 Decisions "Fable 2026-11-23" (planning session `ac-psu-kicad-eb`, design authority by the plan header):

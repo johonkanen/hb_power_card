@@ -40,9 +40,9 @@ WIDE = {"GND": 0.2, "5V": 0.2, "15V": 0.2, "3V3": 0.2, "TR_P1": 0.3, "TR_P2": 0.
         "LS_TA": 0.2, "LS_TB": 0.2, "LS_KS": 0.2, "LS_VP": 0.2, "LS_VN": 0.2, "LS_REF": 0.2, "HS_VN": 0.2, "HS_VP": 0.2}
 ORDER = ["HS_G", "HS_KS", "HS_ON", "HS_OFF", "HS_VP", "HS_VN", "HS_TA", "HS_TB",
          "SH_FET", "SH_TERM", "SD_INP", "SD_INN", "SD_VDD1",
-         "LS_G", "LS_ON", "LS_OFF", "LS_VP", "LS_VN", "LS_KS", "LS_TA", "LS_TB",
-         "PWM_LO", "PWM_HI", "PWM_TRANS", "MCLK", "MDAT_U", "MDAT", "TR_P1", "TR_P2",
-         "5V", "15V", "3V3", "GND",
+         "GND", "3V3", "5V", "15V",
+         "LS_G", "LS_KS", "LS_ON", "LS_OFF", "LS_TA", "LS_TB", "TR_P1", "TR_P2", "LS_VP", "LS_VN",
+         "PWM_LO", "PWM_HI", "PWM_TRANS", "MCLK", "MDAT_U", "MDAT",
          "DC+", "DC-", "MID"]
 PLANE = {"DC-": 1, "DC+": 2}             # net -> plane layer index
 

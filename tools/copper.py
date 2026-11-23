@@ -101,6 +101,15 @@ def main():
         v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
         v.SetNet(netinfo[net])
         board.Add(v)
+    for net, x, h in CD.SIGNAL_VIAS:
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(K(x, h))
+        v.SetViaType(pcbnew.VIATYPE_THROUGH)
+        v.SetWidth(pcbnew.F_Cu, mm(0.6))
+        v.SetDrill(mm(0.3))
+        v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+        v.SetNet(netinfo[net])
+        board.Add(v)
     for net, layer, w, x0, h0, x1, h1 in CD.TRACKS:
         t = pcbnew.PCB_TRACK(board)
         t.SetStart(K(x0, h0))

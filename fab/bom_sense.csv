@@ -10,7 +10,7 @@ qty,refdes,value,footprint,mpn,jlc_code,jlc_part,jlc_stock,jlc_lib,other_source
 1,J2,DC-,Wuerth_REDCUBE-PressFit_7462810_M3,Wuerth 7462810,,,,,press-fit M3; not searched at JLC; buy at a distributor (not checked)
 1,J3,SW,Wuerth_REDCUBE-PressFit_7462810_M3,Wuerth 7462810,,,,,press-fit M3; not searched at JLC; buy at a distributor (not checked)
 2,U1 U2,SI8271DB-IS,SOIC-8_3.9x4.9mm_P1.27mm,Skyworks SI8271DB-ISR,C461855,SI8271DB-ISR,3357,extended,
-7,R10 R13 R14 R20 R23 R24 R40,10k,R_0603_1608Metric,,C25804,0603WAF1002T5E,42112847,basic,
+5,R10 R13 R20 R23 R40,10k,R_0603_1608Metric,,C25804,0603WAF1002T5E,42112847,basic,
 8,C20 C30 C41 C50 C51 C55 C60 C62,100n,C_0603_1608Metric,,C14663,CC0603KRX7R9BB104,52093314,basic,
 2,R11 R21,10R,R_0805_2012Metric,,C17415,0805W8F100JT5E,4583360,basic,
 2,R12 R22,3R3,R_0805_2012Metric,,C139890,RS-05L3R30FT,26261,extended,

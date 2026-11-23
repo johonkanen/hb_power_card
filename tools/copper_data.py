@@ -59,8 +59,13 @@ VIAS = (
 LANE_X = (9.5, 9.9, 10.3, 10.7)
 LANE_H = (16.8, 57.6)
 # In2 has the DC+ plane east of x 12.9: its lanes serve what ends in the west (U1 inputs, T1 by the top-left corner)
-LANES = {"In1.Cu": ("PWM_HI", "GND", "15V", "PWM_TRANS"), "In2.Cu": ("5V", "LS_TA", "LS_TB", "LS_KS")}
+LANES = {"In1.Cu": ("GND", "PWM_HI", "15V", "PWM_TRANS"), "In2.Cu": ("5V", "LS_TA", "LS_TB", "LS_KS")}
 TRACKS = [(net, layer, 0.2, x, LANE_H[0], x, LANE_H[1]) for layer, nets in LANES.items() for net, x in zip(nets, LANE_X)]
+# GND is a signal reference only: it gets a pour on In2 west of the DC+ plane below the LS bar (header, LS driver
+# inputs, 3.3 V regulator; one via per pad). The GND lane leaves its foot westwards to a via into that pour.
+ZONES.append(("In2 GND", "In2.Cu", "GND", [(E, E, 11.9, 20.0)], 0))
+TRACKS += [("GND", "In1.Cu", 0.2, LANE_X[0], LANE_H[0], LANE_X[0], 16.4), ("GND", "In1.Cu", 0.2, LANE_X[0], 16.4, 7.6, 16.4)]
+SIGNAL_VIAS = [("GND", 7.6, 16.4)]       # 0.6 / 0.3
 # no via under the press-bar feet
 FEET = [(W / 2 - PL.FOOT_W / 2, hc - PL.FOOT_H / 2, W / 2 + PL.FOOT_W / 2, hc + PL.FOOT_H / 2) for hc in (PL.LS_C, PL.HS_C)]
 POWER_VIA = (0.8, 0.4)

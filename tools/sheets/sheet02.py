@@ -6,8 +6,8 @@ from _common import *  # noqa: F401,F403
 
 sh = sheet("02_gate_drive.kicad_sch")
 REFS = ["U1", "U2", "U5", "T1",
-        "R10", "R11", "R12", "R13", "R14", "C20", "C21", "C22", "D10", "D11", "D12", "D13", "D14",
-        "R20", "R21", "R22", "R23", "R24", "C30", "C31", "C32", "D20", "D21", "D22", "D23", "D24",
+        "R10", "R11", "R12", "R13", "C20", "C21", "C22", "D10", "D11", "D12", "D13", "D14",
+        "R20", "R21", "R22", "R23", "C30", "C31", "C32", "D20", "D21", "D22", "D23", "D24",
         "C40", "C41", "C42", "R40"]
 
 
@@ -26,7 +26,7 @@ def driver(Y, s, u, n, pwm):
     two(sh, D(2), x0, Y + g(8), f"{s}_TB", f"{s}_VN", a=1, horizontal=True)
     row(sh, x0 + g(30), Y - g(10), [(D(3), f"{s}_VP", f"{s}_KS"), (C(1), f"{s}_VP", f"{s}_KS")])
     row(sh, x0 + g(30), Y + g(14), [(D(4), f"{s}_KS", f"{s}_VN"), (C(2), f"{s}_KS", f"{s}_VN")])
-    row(sh, x0 + g(62), Y, [(R(4), f"{s}_VP", f"{s}_VN")])
+    sh.text("No bleeder across the rails (Fable 2026-11-23): the clamp zeners and the\ndriver supply current discharge them.", x0 + g(56), Y + g(2))
     sh.text("No TL431 footprint: the HS corner has no room for it, and one on the LS rail alone is no option\n"
             "(Fable 2026-11-23). The + rail is set by the turns and clamped by the 18 V zener.", x0 + g(76), Y + g(30))
 
