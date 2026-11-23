@@ -143,3 +143,29 @@ The Si8271 narrow body and the transformer are functional isolation only; under 
 - Per card: one 2×5 1.27 mm header with the pinout of §4, two M3 terminals (DC+, DC−).
 - SW (and MID on the DAB cards) leave the card on wires.
 - If any of this changes while the card is drawn, change it here first, then in V6_PLAN.md.
+
+## 10. Current sense leaves the card; MID lead is soldered (user 2026-11-23)
+
+The high-side driver corner did not route in three passes (29 connections open at 40eebc3). The user decided:
+
+**Current sense moves to the baseboard.**
+- Removed from the card: shunt R4, ADuM7701 U6, its input filter, the VDD1 feed (R50, D50 and their capacitors), the
+  3.3 V regulator U7, R53, and the nets MCLK / MDAT. The switch-node copper goes straight to the SW terminal J3.
+- CTRL header pins 8 and 10 are not connected on the card (reserved). The pinout of §4 is otherwise unchanged.
+- **Two populations only:** Standard (AFE and inverter legs) and DAB. The Sense variant is gone.
+- **The HS driver U1 moves into the middle band, beside Q1's gate pin**, with its rail capacitors, clamps and gate
+  resistors. Side B is preferred now that the shunt and U6 are gone; side A is allowed. Its inputs (PWM_HI, 5V, GND)
+  come up from the header and no longer pass the HS bar. Only the transformer secondary (HS_TA / HS_TB, or the
+  rectified rails, whichever is easier) crosses the HS bar from T1.
+- Aim for an HS gate loop about as short as the LS one. Report both lengths.
+- Card height: 33 × 61 mm stays allowed; go back to 58 only if it costs nothing.
+
+**MID on the DAB cards is a soldered lead.**
+- J4 (M3 terminal) is removed. In its place: one plated hole for the transformer's MID fly lead, 2.6 mm finished
+  hole, 5 mm pad, net MID, on the MID copper of the bank, at least 5 mm from the centres of J1 and J2 so their lugs
+  stay free. Fitted (soldered) on DAB cards only.
+- The split capacitors stay on the DAB card. SW keeps its M3 terminal on every card.
+
+**Next pass:** re-place the middle and top bands for this, keep what already routes in the bottom band, then route
+with the drawn-first order (gate pairs, rails, GND copper, then the router). After 0 unconnected and DRC clean:
+damper footprint if it fits untouched, loop estimates, SPICE netlist (§9 of STATUS and the planning messages).
