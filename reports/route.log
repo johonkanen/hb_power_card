@@ -1,9 +1,10 @@
 route: HS_G: no path between the routed part and Q1.G
 route: HS_G       3 connections, 1 FAILED
 route: HS_KS: no path between the routed part and C22.1 D10.2 D14.1 Q1.KS R13.2 T1.6
+route: HS_KS: no path between the routed part and D10.2 Q1.KS T1.6
 route: HS_KS: no path between the routed part and Q1.KS T1.6
 route: HS_KS: no path between the routed part and T1.6
-route: HS_KS      4 connections, 3 FAILED
+route: HS_KS      3 connections, 4 FAILED
 route: HS_ON: no path between the routed part and U1.7
 route: HS_ON      0 connections, 1 FAILED
 route: HS_OFF: no path between the routed part and U1.6
@@ -24,42 +25,46 @@ route: SD_INN     3 connections
 route: SD_VDD1: no path between the routed part and C51.1 U6.1
 route: SD_VDD1: no path between the routed part and U6.1
 route: SD_VDD1    2 connections, 2 FAILED
-route: PWM_HI: no path between the routed part and R10.1 U1.1
-route: PWM_HI     1 connections, 1 FAILED
+route: PWM_HI     3 connections
 route: PWM_LO     2 connections
-route: PWM_TRANS: no path between the routed part and R40.1 U5.2
-route: PWM_TRANS  1 connections, 1 FAILED
+route: PWM_TRANS  3 connections
 route: MCLK       1 connections
 route: MDAT_U: no path between the routed part and U6.6
 route: MDAT_U     0 connections, 1 FAILED
 route: MDAT       1 connections
+route: LS_TA: no path between the routed part and D21.2 T1.5
 route: LS_TA: no path between the routed part and T1.5
-route: LS_TA      0 connections, 1 FAILED
-route: LS_TB: no path between the routed part and T1.4
-route: LS_TB      0 connections, 1 FAILED
+route: LS_TA      0 connections, 2 FAILED
+route: LS_TB: no path between the routed part and D22.1 T1.4
+route: LS_TB      1 connections, 1 FAILED
+route: LS_KS: no path between the routed part and C31.2 C32.1 D20.2 D23.2 D24.1 Q2.KS R23.2 R26.2 T1.3 U4.3
 route: LS_KS: no path between the routed part and T1.3
-route: LS_KS      8 connections, 1 FAILED
+route: LS_KS      8 connections, 2 FAILED
 route: TR_P1      2 connections
-route: TR_P2: no path between the routed part and T1.2
-route: TR_P2      0 connections, 1 FAILED
-route: 5V: no path between the routed part and C30.1 C56.1 C62.1 C63.1 J5.7 U2.2 U2.4 U7.3
-route: 5V         9 connections, 1 FAILED
+route: TR_P2      1 connections
+route: 5V: no path between the routed part and C20.1 C30.1 C56.1 C62.1 C63.1 J5.7 U1.2 U1.4 U2.2 U2.4 U7.3
+route: 5V: no path between the routed part and C30.1 C56.1 C62.1 C63.1 J5.7 U1.2 U2.2 U2.4 U7.3
+route: 5V: no path between the routed part and U1.2
+route: 5V         8 connections, 3 FAILED
+route: 15V: no path between the routed part and C40.1 C41.1 C60.1 C61.1 J5.6 U5.1 U5.8
 route: 15V: no path between the routed part and C60.1 C61.1 J5.6
 route: 15V: no path between the routed part and C61.1
-route: 15V        4 connections, 2 FAILED
+route: 15V        4 connections, 3 FAILED
 route: 3V3: no path between the routed part and U6.8
 route: 3V3        2 connections, 1 FAILED
-route: GND: no path between the routed part and C30.2 C55.2 C56.2 C57.2 C60.2 C61.2 C62.2 C63.2 J5.2 J5.4 J5.9 R20.2 R5.1 U2.3 U6.5 U7.1
-route: GND: no path between the routed part and C55.2 R5.1 U6.5 U7.1
-route: GND: no path between the routed part and R5.1 U7.1
+route: GND: no path between the routed part and C20.2 C30.2 C40.2 C41.2 C42.2 C55.2 C56.2 C57.2 C60.2 C61.2 C62.2 C63.2 J5.2 J5.4 J5.9 R10.2 R20.2 R40.2 R5.1 U1.3 U2.3 U5.4 U5.5 U6.5 U7.1
+route: GND: no path between the routed part and C30.2 C55.2 C56.2 C57.2 C60.2 C61.2 C62.2 C63.2 J5.2 J5.4 J5.9 R20.2 R5.1 U1.3 U2.3 U6.5 U7.1
+route: GND: no path between the routed part and C55.2 C56.2 C57.2 U1.3 U6.5 U7.1
+route: GND: no path between the routed part and C56.2 C57.2 U1.3 U7.1
+route: GND: no path between the routed part and C57.2 U1.3 U7.1
+route: GND: no path between the routed part and U1.3 U7.1
 route: GND: no path between the routed part and U7.1
-route: GND        20 connections, 4 FAILED
+route: GND        18 connections, 7 FAILED
 route: LS_G       4 connections
 route: LS_ON      1 connections
 route: LS_OFF     1 connections
-route: LS_VP: no path between the routed part and D21.1 D23.1 R25.1 U4.1
-route: LS_VP: no path between the routed part and R25.1
-route: LS_VP      4 connections, 2 FAILED
+route: LS_VP: no path between the routed part and D21.1 D23.1 U4.1
+route: LS_VP      5 connections, 1 FAILED
 route: LS_VN: no path between the routed part and D22.2 D24.2 R24.2 U2.5
 route: LS_VN: no path between the routed part and R24.2 U2.5
 route: LS_VN: no path between the routed part and U2.5
@@ -69,4 +74,4 @@ route: DC+        22 connections
 route: DC-: no path between the routed part and R5.2
 route: DC-        20 connections, 1 FAILED
 route: MID        12 connections
-route: 147 connections routed, 34 failed, 456 segments, 39 vias
+route: 150 connections routed, 39 failed, 533 segments, 45 vias

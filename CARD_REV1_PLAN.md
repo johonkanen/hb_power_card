@@ -128,6 +128,14 @@ The Si8271 narrow body and the transformer are functional isolation only; under 
 6. DRC 0 errors, 0 unconnected, parity 0. Commutation-loop inductance estimate from the final geometry.
 7. STATUS.md with the review list for the user: renders, the "To verify" items, what the prototype must measure.
 
+## 9. Changes made while the card was drawn (2026-11-23; STATUS.md has the reasons)
+
+- User: low parts go on side A; bank 6 × 2220, no RC damper footprint.
+- Worker: terminals Würth **7462810** (press-fit M3, 5 × 5 mm); header Samtec **SHF-105-01-L-D-TH**; transformer on the
+  Würth EP7 SMD bobbin; side-B bands as in STATUS.md; no TL431 footprint on the HS rail; a 3.3 V regulator for the
+  ADuM7701 logic side; MID keeps 1.5 mm to DC+ / DC−.
+- §8 for the baseboard: the pinout is unchanged; the terminal part is 7462810 and the header SHF-105-01-L-D-TH.
+
 ## 8. Interface summary for the baseboard
 
 - Per card: one 2×5 1.27 mm header with the pinout of §4, two M3 terminals (DC+, DC−).

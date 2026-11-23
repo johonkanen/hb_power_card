@@ -33,7 +33,8 @@ G = 0.1
 NX, NY = int(round(PL.W / G)) + 1, int(round(PL.H / G)) + 1
 LAYERS = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
 VIA_D, VIA_DRILL, VIA_COST, DIAG = 0.6, 0.3, 40.0, 1.41421
-LOOP = (12.0, 13.5, 21.4, 50.5)          # no In1 slot here: the return path of the commutation loop
+LOOP = (12.0, 18.2, 21.4, 50.5)          # no In1 slot here: the return path of the commutation loop
+CHANNEL = (8.2, 17.5, 12.9, 51.5)        # signal channel of the DC- group on In1 / In2: no via of another group
 WIDE = {"GND": 0.3, "5V": 0.3, "15V": 0.3, "3V3": 0.25, "TR_P1": 0.3, "TR_P2": 0.3, "SD_VDD1": 0.25}
 ORDER = ["HS_G", "HS_KS", "HS_ON", "HS_OFF", "HS_VP", "HS_VN", "HS_TA", "HS_TB",
          "SH_FET", "SH_TERM", "SD_INP", "SD_INN", "SD_VDD1",
@@ -67,7 +68,7 @@ def fill(a, ob, d):
             return
         xs = (np.arange(i0, i1 + 1) * G - cx)[:, None]
         hs = (np.arange(j0, j1 + 1) * G - ch)[None, :]
-        a[i0:i1 + 1, j0:j1 + 1] |= xs * xs + hs * hs <= r * r + 1e-9
+        a[i0:i1 + 1, j0:j1 + 1] |= xs * xs + hs * hs < r * r - 1e-6     # exactly the clearance away is allowed
     else:
         x0, h0, x1, h1 = ob.rect
         i0, i1 = max(0, int(math.ceil((x0 - d) / G - 1e-9))), min(NX - 1, int(math.floor((x1 + d) / G + 1e-9)))
@@ -95,6 +96,14 @@ class Router:
                 self.pads.setdefault(p["net"], []).append((p["ref"], p["num"], ob))
         for v in geom["vias"]:
             self.obs.append(Ob(v["net"], [0, 1, 2, 3], circle=(v["x"], v["h"], v["r"])))
+        self.pre = {}                    # net -> [(layer, x, h)] cells of drawn tracks (part of the net's tree)
+        for net, layer, w, x0, h0, x1, h1 in CD.TRACKS:
+            L = LAYERS.index(layer)
+            n = int(round(max(abs(x1 - x0), abs(h1 - h0)) / G))
+            for k in range(n + 1):
+                x, h = x0 + (x1 - x0) * k / n, h0 + (h1 - h0) * k / n
+                self.obs.append(Ob(net, [L], circle=(x, h, w / 2)))
+                self.pre.setdefault(net, []).append((L, int(round(x / G)), int(round(h / G))))
         for name, layer, net, rects, _ in CD.ZONES:
             for r in rects:
                 self.obs.append(Ob(net, [LAYERS.index(layer)], rect=r, zone=True))
@@ -150,12 +159,16 @@ class Router:
         for _, _, ob in pads:
             if getattr(ob, "smd", False):
                 viaok &= ~cells(ob)      # no via in an own SMD pad
+        if PL.group(net) != "DCN":
+            viaok &= ~cells(Ob(None, [0], rect=CHANNEL))
         # tree = copper of the net already there: its zones, plane, and the first pad
         tree = [np.zeros((NX, NY), bool) for _ in range(4)]
         for ob in self.obs:
             if ob.net == net and ob.zone:
                 for L in ob.layers:
                     tree[L] |= cells(ob) & ~blk[L] if L not in (1, 2) else cells(ob)
+        for L, i, j in self.pre.get(net, []):
+            tree[L][i, j] = True
         has_zone = any(t.any() for t in tree)
         todo = sorted(pads, key=lambda p: (p[0], p[1]))
         if not has_zone:

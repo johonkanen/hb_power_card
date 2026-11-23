@@ -53,6 +53,13 @@ VIAS = (
     # DC-: bank DC- pads into the In1 plane
     + row("DC-", 16.3, 5.8, 7.8)
 )
+# The signal channel west of the TOLT stack (x 9.35 ... 11, between the clamp circles and the gate vias): the only
+# way past the two press bars for the DC- group. Drawn as a bus, four lanes on In1 (slots in the DC- plane) and
+# four on In2 (which has no plane there); the router joins the pads to the lane ends.
+LANE_X = (9.5, 9.9, 10.3, 10.7)
+LANE_H = (16.8, 53.4)
+LANES = {"In1.Cu": ("PWM_HI", "5V", "GND", "15V"), "In2.Cu": ("PWM_TRANS", "LS_TA", "LS_TB", "LS_KS")}
+TRACKS = [(net, layer, 0.2, x, LANE_H[0], x, LANE_H[1]) for layer, nets in LANES.items() for net, x in zip(nets, LANE_X)]
 # no via under the press-bar feet
 FEET = [(W / 2 - PL.FOOT_W / 2, hc - PL.FOOT_H / 2, W / 2 + PL.FOOT_W / 2, hc + PL.FOOT_H / 2) for hc in (PL.LS_C, PL.HS_C)]
 POWER_VIA = (0.8, 0.4)

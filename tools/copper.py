@@ -101,10 +101,18 @@ def main():
         v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
         v.SetNet(netinfo[net])
         board.Add(v)
+    for net, layer, w, x0, h0, x1, h1 in CD.TRACKS:
+        t = pcbnew.PCB_TRACK(board)
+        t.SetStart(K(x0, h0))
+        t.SetEnd(K(x1, h1))
+        t.SetWidth(mm(w))
+        t.SetLayer(board.GetLayerID(layer))
+        t.SetNet(netinfo[net])
+        board.Add(t)
     pcbnew.SaveBoard(BOARD, board)
     open(os.path.join(ROOT, "kicad", "hb_card.kicad_dru"), "w").write(rules())
     project(nets)
-    print(f"copper: {len(CD.ZONES)} zones, {len(CD.VIAS)} power vias, rules and net classes written")
+    print(f"copper: {len(CD.ZONES)} zones, {len(CD.VIAS)} power vias, {len(CD.TRACKS)} lane tracks, rules and net classes written")
 
 
 main()

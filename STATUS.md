@@ -2,9 +2,70 @@
 
 Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on top.
 
+## 2026-11-23 (later): placed on both sides, power copper done, signal routing open (Claude Fable 5.2)
+
+**Not finished.** Steps 1–4 are done; step 5 (copper) is partly done: the board is placed and checked, planes, pours
+and power vias are in, the signal router has closed 150 of 189 connections. Steps 6–7 are not started.
+
+### State of the board (`kicad/hb_card.kicad_pcb`, rebuilt by `tools/build_board.py` → `copper.py` → `route.sh` → `fill.sh`)
+
+| Check | Result |
+|---|---|
+| ERC | 0 errors, 0 warnings |
+| `tools/check_place.py` (insulation groups pad to pad, clamp circles, edges, bar strips, overlaps, side-A parts) | OK, 83 parts placed |
+| KiCad DRC after refill (`tools/fill.sh`) | 4 clearance errors, **39 unconnected**, parity 0; 163 silk warnings (not looked at) |
+| Courtyard overlaps | switched off in the project (dense placement; `check_place.py` checks bodies and pads instead) |
+
+Open nets after the last run (`reports/route.log`): GND (7 pieces), 15V, 5V, 3V3, LS_VP, LS_VN, LS_OFF, TR_P2, DC- at R5,
+and others. Two causes found so far: (1) the DC- group has one way past the press bars, a 1.6 mm channel on In1 /
+In2 west of the TOLT stack; it is now drawn as an eight-lane bus (`tools/copper_data.py` LANES), but GND and 15V do
+not reach their lanes yet; (2) parts whose pads face each other with 0.2–0.3 mm between rows leave no way out for a
+0.3 mm track: needs more placement work in the LS driver area and at U7.
+
+### Decisions since the fit question
+
+| Decision | By | Reason |
+|---|---|---|
+| Low parts on side A, under the insulating pad | **user 2026-11-23** | side B alone needed 128 % of its free area |
+| Bank 6 × 2220 (3 + 3), no RC damper footprint | **user 2026-11-23** | area |
+| Terminals **Würth 7462810** (WP-BUFU press-fit, M3 blind, 5 × 5 mm body, 4 pins on 2.54 mm, 70 A, 7.0 mm high) instead of 74650173 | worker (plan §4 allows another M3 REDCUBE) | 74650173 is 9.1 mm over its pads: three do not fit the card width. Pad 2.0 mm on a 1.475 mm finished hole |
+| Transformer on the **Würth EP7 SMD bobbin 070-7148** (8 terminals, 9.8 × 9.5 mm, 10.5 mm high) instead of an EE10 | worker | No EE10 footprint exists to reuse (the gate card has a toroid on wire pads). Through-hole pins of another group cannot stand within 2.5 mm of the HS drain row on side A; an SMD bobbin has no pins on side A |
+| Header **Samtec SHF-105-01-L-D-TH** (keyed, shrouded, through-hole) | worker | The SMD version cannot fan out between the terminals; through-hole pins reach In1 and side A directly |
+| Bottom band: header at the west edge, bank in the middle, terminal column DC+ / MID / DC− at the east edge | worker | With the terminals between header and card the nine CTRL nets had no way out on any layer |
+| Middle band: SW terminal J3 west, shunt behind the switch-node rows, ADuM7701 east; MID terminal J4 is in the bottom band | worker | Only one terminal fits beside the shunt and U6 between the bars. MID is 20 mm from SW, not 10 |
+| HS driver U1 in the top-left corner of side A with its rail parts; gate resistors at the driver; R13 / D10 at the gate pins | worker | No other place for the SW-group parts; gate pair runs about 15 mm |
+| **No TL431 footprint on the HS rail** (LS has U4 / R25 / R26) | worker | No room in the HS corner. If the option is needed, both rails need it |
+| 18 V zeners in SOD-323 (MMSZ5248BS, 200 mW) | worker | Area in the HS corner; they only clamp |
+| MID to DC+ / DC−: 1.5 mm outside (2.5 mm to SW) | worker | MID is at half the bus voltage; the plan's table does not list it |
+| 1 MΩ balance resistors R1 / R2 on side A | worker | No room on side B beside the bank |
+| Insulation rules as KiCad rules per net class (DCP, SW, MID, Default) in `kicad/hb_card.kicad_dru`; pad to pad left to `check_place.py` | worker | The gap under a part is the package gap (plan §6) |
+| Zones are filled by `kicad-cli pcb drc --refill-zones --save-board` | worker | The pcbnew Python fill ignores the custom rules |
+| Own grid router `tools/route.py` (0.1 mm grid, group clearances) instead of KRT | worker | KRT has one clearance for all nets |
+| In2 is the DC+ plane east of x 12.9 only; no SW island under the HS driver | worker | West of it In2 is the second layer of the signal channel |
+
+### To verify (added)
+
+- **Ring lugs on DAB cards:** J1 / J4 / J2 are 6.1 mm and 6.2 mm apart centre to centre; an 8 mm lug does not fit
+  on J4 between the other two. Sense and Plain cards do not fit J4 (J1–J2 12.3 mm: fits). Needs a narrow lug, a
+  different MID position, or the wires leaving east.
+- **Side A carries about 60 low parts and the pins of five through-hole parts** 2.55 mm from the PE heatsink face.
+  7462810 pins are 3.5 mm long: about 1.9 mm stand out of a 1.6 mm board, next to 2.3 mm TOLTs. The pad has to cover
+  them or the pins are cut. Part heights on side A are checked by footprint name only, not by datasheet.
+- **Press-fit holes:** 1.475 ± 0.05 mm finished (1.60 drill, 25–60 µm copper). Not checked whether JLC holds that;
+  if not, the terminals are soldered.
+- Datasheet facts now read (agent, manufacturer PDFs): Si8271DB = 12 V UVLO (UVLO+ 11 / 12.2 / 13.5 V), driver supply
+  4.2–30 V, pins as drawn. IXDN609SI pins 1 VCC, 2 IN, 3 NC, 4 / 5 GND, 6 / 7 OUT, 8 VCC (read for the SI package with
+  exposed pad; the SIA package of the BOM part was not found: verify). **Not read:** ADuM7701 pin table (analog.com
+  timed out; search excerpts give I_DD1 8.2 typ / 10 mA max, VDD1 4.5–5.5 V), XC6206 and TL431 pinouts.
+- JLC: JLC04161H-7628 as published is 1 oz outer / 0.5 oz inner. 2 oz outer and 1 oz inner are orderable options
+  but the layer build is not published; 2 oz minimum track / space 0.16–0.2 mm (pages differ).
+- SHF-105-01-L-D-TH hole 0.74 mm was read from the right-angle sheet only. Stock at DigiKey / Mouser not checked.
+- EP7 bobbin: core set, turns and the functional insulation between the windings.
+- Step 6 (loop inductance estimate) and the plan's review list are not done.
+
 ## 2026-11-23: steps 1–3 done; step 4 stopped: the side-B parts do not fit the card (Claude Fable 5.2)
 
-**Stopped at step 4 (placement) with a question for the user.** Plan §3: stop if a decision of §4–§5 turns out to
+**Stopped at step 4 (placement) with a question for the user (answered the same day, see above).** Plan §3: stop if a decision of §4–§5 turns out to
 be impossible. The side-B content of §4 does not fit the side-B area that §5 leaves.
 
 ### The fit problem
