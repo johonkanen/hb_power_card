@@ -2,6 +2,66 @@
 
 Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on top.
 
+## 2026-11-23 (late night, 2): clean-ups, damper check, SPICE model of the loops (Claude Fable 5.2)
+
+State: `tools/check_all.sh` ALL CHECKS PASSED; DRC 0 errors, 0 unconnected, parity 0; the 89 warnings are
+silkscreen only (no dangling track or via, no hole-to-hole left). 154 connections, 278 segments, 31 signal vias.
+
+**Clean-ups asked by the planning session**
+- The 3 dangling ends were one-cell router stubs on the drawn T1 tracks (drawn off the grid) and the HS_VP via
+  without its side-A link; the 2 hole-to-hole warnings were the last via of a DC- row 1.0 mm from a J2 pin. The
+  tracks are redrawn on the grid, the via has its link, the row is one via shorter.
+- HS gate and Kelvin-source links on side A are drawn now (the router had taken 40 mm for HS_KS): gate pad straight
+  west to R13 and D10; KS pad through the 0.6 mm between Q1's gate row and Q2's drain row (0.2 mm track) to D10 and
+  the KS row of C21 / C22. D10 is turned for this.
+- HS gate loop now: about 20 mm, 2 vias (was 21 mm, 3 vias); LS 8 mm, no via.
+
+**100 nF on side B across U1's output supply: not placed.** There is room for one 0402 north of U1 pin 8
+(about (6.9, 34.1)), but U1 has no KS pin and the Kelvin source exists only on side A near U1, so the capacitor's
+KS pad would need a via of its own from side A; the fast current would still cross the board twice and the loop
+would not get shorter. Nothing was moved.
+
+**Damper footprint (RC from DC+ to DC-): does not fit without moving parts.**
+- Side B (the 630 V 1812 is a 2 mm part): the only free strip is h 15.6 ... 20.0, x 8 ... 25, between the bank and
+  the LS bar. It is DC- copper. The damper needs DC+ there: a DC+ via from In2 wants a 5.6 mm hole (2.5 mm rule) in
+  a 4.4 mm strip that carries the bank's DC- current.
+- At the MLCC row all six 1210 positions are taken and the row fills the card width.
+- Side A under the bank takes no via of the DC- group at all (bank pads on side B), and DC+ is not on side A there.
+- If a damper is wanted later: give up one of the six 100 nF positions for the damper capacitor and put the
+  resistor in series on side A behind it; that changes the MLCC row and is not done.
+
+**SPICE model** (`sim/loop.py` writes `sim/loop_ls.cir`, `sim/loop_hs.cir`, runs ngspice 47, table in
+`sim/results.txt`). Baseboard bulk, DC wire pair (2 x 18 nH), bank (1.8 uF, 1.5 nH), plane pair, MLCC row
+(0.36 uF), commutation loop 2 x 2 nH, both gate loops (HS 11 nH, LS 4 nH, R_on 10R, R_off 3R3, driver 2.7 / 1.0
+Ohm, 10 k), 20 A at 400 V, one switch hard-switching and the other held at -3 V. **Every value is an estimate
+and the transistor is a generic VDMOS scaled from the 40 mOhm part (C_iss 2 nF, R_G,int 1.8 Ohm, C_oss about
+130 pF at 400 V), not Infineon's model.**
+
+| Case | V_GS at the pins, active switch | V_GS at the pins, held-off switch | V_DS max | Bus at the MLCC row |
+|---|---|---|---|---|
+| as drawn, LS or HS switching | -3.2 ... +18.0 V | -5.1 ... -1.3 V | 440 V | 395 ... 404 V |
+| HS gate loop 4 nH instead of 11 nH | same | -5.0 ... -1.5 V | 440 V | same |
+| commutation loop 2 x 5 nH | -3.3 ... +18.0 V | -5.1 ... -0.5 V | 535 V | 395 ... 405 V |
+| wire pair 2 x 50 nH | same as drawn | same | 440 V | 394 ... 404 V |
+
+Reading: against the static limits -7 / +23 V the gate pins keep about 1.9 V on the negative side and 5 V on the
+positive side in this model. The 11 nH of the HS gate loop makes no visible difference with 10R / 3R3 in series.
+What moves the numbers is the commutation loop: 10 nH instead of 4 nH brings V_DS to 535 V and the held-off gate
+to -0.5 V (Miller lift from -3 V). The wire pair only shows at the bank (a few volts). In the LS case the load
+hangs on a source of its own (ngspice gave kilovolt spikes on the bus nodes with the load on the card's DC+ node),
+so the bus figures come from the HS case.
+
+**To verify (added)**
+- T1 pins 5 / 8: 1.3 mm between the LS winding end (DC- potential) and the HS winding end (SW potential). Working
+  voltage across it is the bus voltage plus the secondary swing: about 400 V + 25 V, at the switching edges. The
+  pad gap is set by the EP7 bobbin (2.5 mm pin pitch). Option if a later bobbin has more pins: leave one pin free
+  between the two secondaries.
+- DAB assembly: the MID hole centre is 6.8 mm from the J1 centre (DC+) and 6.4 mm from the J2 centre (DC-), the
+  plan asked for 5 mm or more. The DC+ and DC- lugs lie about 7 mm above the board and overlap the lead in plan
+  view: the MID lead needs sleeving from about 2 mm above the board upwards.
+- SPICE: replace the estimates (wire length in the unit, bank and MLCC capacitance under bias, the Infineon model
+  of the IMLT65R020M2H) before any conclusion on overshoot; the generic model has no measured switching speed.
+
 ## 2026-11-23 (late night): card routed: 0 unconnected, 0 DRC errors, all checks pass (Claude Fable 5.2)
 
 Plan section 10 applied (sense off the card, MID lead soldered, HS driver in the middle band). The entries below

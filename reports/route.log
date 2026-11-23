@@ -1,7 +1,7 @@
 route: HS_KS      9 connections
 route: HS_TA      2 connections
-route: HS_TB      3 connections
-route: HS_G       5 connections
+route: HS_TB      2 connections
+route: HS_G       6 connections
 route: HS_ON      1 connections
 route: HS_OFF     1 connections
 route: HS_VP      4 connections
@@ -25,4 +25,4 @@ route: 15V        7 connections
 route: DC+        22 connections
 route: DC-        21 connections
 route: MID        9 connections
-route: 154 connections routed, 0 failed, 256 segments, 19 vias
+route: 154 connections routed, 0 failed, 211 segments, 16 vias

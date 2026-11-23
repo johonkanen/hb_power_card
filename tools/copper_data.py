@@ -49,7 +49,7 @@ VIAS = (
     # DC-: LS source row into the In1 plane and to side B (above the source pads, below the feet)
     + row("DC-", 18.7, 14.5, 20.5) + row("DC-", 19.7, 14.5, 20.5)
     # DC-: bank DC- pads into the In1 plane
-    + row("DC-", 16.3, 21.5, 26.5)
+    + row("DC-", 16.3, 21.5, 25.5)
 )
 # The signal channel west of the TOLT stack (x 9.35 ... 11.1, between the clamp circles and the gate vias): the only
 # way past the two press bars for the DC- group. It is drawn, not routed: a via does not fit inside a 0.4 mm bus,
@@ -85,14 +85,14 @@ SIGNAL_VIAS = [("GND", 7.4, 17.2),       # 0.6 / 0.3
                ("LS_TB", 1.3, 49.3), ("LS_KS", 7.4, 53.2), ("LS_TA", 9.4, 54.0),
                ("15V", 11.6, 57.2), ("PWM_TRANS", 11.6, 55.9), ("GND", 11.6, 53.4)]
 # The HS secondary of T1 crosses the HS bar on side B as three drawn lanes between the H3 clamp circle and the
-# MLCC DC+ keep-out: HS_TA x 9.375 to D11, HS_TB x 10.0 to D12, HS_KS x 11.2 to a via at Q1's Kelvin-source pin.
+# MLCC DC+ keep-out: HS_TA x 9.4 to D11, HS_TB x 10.0 to D12, HS_KS x 11.2 to a via at Q1's Kelvin-source pin.
 # T1's lower pad row is numbered 5, 8, 7, 6 for this, so the three tracks nest without crossing.
 SIGNAL_VIAS += [("HS_KS", 13.5, 36.3), ("HS_G", 12.5, 35.3), ("HS_VP", 7.9, 35.9), ("HS_VN", 7.5, 27.9)]
 
 TRACKS += (
-    _path("HS_TA", "B.Cu", 0.2, [(5.3, 47.0), (6.2, 47.0), (6.2, 46.1), (9.375, 43.6), (9.375, 37.6), (9.1, 37.3), (9.1, 36.9)])
-    + _path("HS_TB", "B.Cu", 0.2, [(7.45, 46.7), (7.45, 46.1), (10.0, 44.3), (10.0, 37.7), (10.65, 37.3), (10.65, 36.9)])
-    + _path("HS_KS", "B.Cu", 0.25, [(9.95, 46.7), (9.95, 46.1), (11.2, 45.1), (11.2, 36.3), (13.5, 36.3)])
+    _path("HS_TA", "B.Cu", 0.2, [(5.3, 47.0), (6.2, 47.0), (6.2, 46.6), (9.4, 43.4), (9.4, 37.6), (9.1, 37.3), (9.1, 36.9)])
+    + _path("HS_TB", "B.Cu", 0.2, [(7.4, 46.7), (7.4, 46.3), (10.0, 43.7), (10.0, 37.9), (10.6, 37.3), (10.6, 36.9)])
+    + _path("HS_KS", "B.Cu", 0.25, [(10.0, 46.7), (10.0, 46.3), (11.2, 45.1), (11.2, 36.3), (13.5, 36.3)])
     + _path("HS_KS", "F.Cu", 0.25, [(13.5, 36.3), (13.5, 34.5)])
     # HS driver cluster on side B (U1, R11, R12, D11, D12); rail capacitors and clamps are behind it on side A
     + _path("HS_G", "B.Cu", 0.25, [(11.3, 30.6), (11.3, 32.3), (11.75, 32.8), (11.75, 35.0), (12.5, 35.3)])
@@ -100,6 +100,12 @@ TRACKS += (
     + _path("HS_VP", "B.Cu", 0.2, [(9.1, 34.8), (8.6, 35.4), (7.9, 35.9)])
     + _path("HS_VP", "B.Cu", 0.2, [(7.5, 32.9), (7.5, 35.5), (7.9, 35.9)])
     + _path("HS_VN", "F.Cu", 0.25, [(7.4, 28.9), (9.0, 29.2)])
+    + _path("HS_VP", "F.Cu", 0.2, [(7.9, 35.9), (7.4, 35.4), (7.4, 34.4)])
+    # side A behind U1: gate pad to its pull-down R13 and clamp D10 (straight west), and the Kelvin-source pad to
+    # the KS row of the rail parts, below the gate pad (0.2 mm track in the 0.6 mm between the gate row of Q1 and the
+    # drain row of Q2) and round the east end of the clamp
+    + _path("HS_G", "F.Cu", 0.25, [(12.3, 32.8), (10.4, 32.8), (10.4, 31.4)])
+    + _path("HS_KS", "F.Cu", 0.2, [(13.5, 32.2), (13.5, 31.7), (11.6, 31.7), (11.3, 31.4), (11.3, 29.8), (10.4, 29.8), (9.5, 30.7), (9.0, 30.7)])
     # LS driver inputs: EN (pin 4) joined to VDDI (pin 2) under the body, past the top end of the GND pin
     + _path("5V", "F.Cu", 0.25, [(10.5, 6.9), (10.5, 7.6), (13.0, 7.6), (13.0, 6.9)])
     + _path("HS_VN", "B.Cu", 0.2, [(10.65, 34.7), (10.4, 34.2), (10.4, 29.5), (9.6, 29.0), (7.5, 29.0), (7.5, 27.9)])

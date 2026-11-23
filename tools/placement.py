@@ -62,7 +62,7 @@ PLACE = {
     "D13": (7.4, 33.3, 270, "A"), "C21": (9.0, 33.3, 270, "A"),
     "C22": (9.0, 30.0, 270, "A"),
     # gate-source resistor and clamp footprint at the HS gate pins (the gate resistors sit at the driver)
-    "R12": (10.4, 30.6, 0, "B"), "R11": (10.4, 32.3, 0, "B"), "R13": (10.4, 33.6, 90, "A"), "D10": (10.4, 30.6, 90, "A"),
+    "R12": (10.4, 30.6, 0, "B"), "R11": (10.4, 32.3, 0, "B"), "R13": (10.4, 33.6, 90, "A"), "D10": (10.4, 30.6, 270, "A"),
     # ---- side A, top strip (DC- group): driver input parts
     "R10": (1.2, 11.2, 90, "A"), "C20": (2.6, 30.9, 90, "A"),
     # ---- side A, right of the switch-node rows (SW group): ADuM7701 input filter and supply

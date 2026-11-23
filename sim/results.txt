@@ -1,0 +1,8 @@
+as drawn                             LS switching: V_GS HS   -5.1 ..  -1.3 V, LS   -3.2 ..  18.0 V; V_DS max HS  429 LS  440 V; 
+as drawn                             HS switching: V_GS HS   -3.2 ..  18.0 V, LS   -5.0 ..  -1.5 V; V_DS max HS  439 LS  427 V; bus at MLCC  395 ..  404 V, at bank 396.5 .. 402.4 V
+HS gate loop as short as LS (4 nH)   LS switching: V_GS HS   -5.0 ..  -1.5 V, LS   -3.2 ..  18.0 V; V_DS max HS  430 LS  440 V; 
+HS gate loop as short as LS (4 nH)   HS switching: V_GS HS   -3.2 ..  18.0 V, LS   -5.0 ..  -1.5 V; V_DS max HS  439 LS  428 V; bus at MLCC  395 ..  404 V, at bank 396.6 .. 402.3 V
+commutation loop 2 x 5 nH            LS switching: V_GS HS   -5.1 ..  -0.5 V, LS   -3.3 ..  18.0 V; V_DS max HS  530 LS  465 V; 
+commutation loop 2 x 5 nH            HS switching: V_GS HS   -3.3 ..  18.0 V, LS   -5.0 ..  -0.8 V; V_DS max HS  464 LS  535 V; bus at MLCC  395 ..  405 V, at bank 396.6 .. 403.2 V
+wire pair 2 x 50 nH                  LS switching: V_GS HS   -5.1 ..  -1.3 V, LS   -3.2 ..  18.0 V; V_DS max HS  430 LS  440 V; 
+wire pair 2 x 50 nH                  HS switching: V_GS HS   -3.2 ..  18.0 V, LS   -5.0 ..  -1.5 V; V_DS max HS  439 LS  427 V; bus at MLCC  394 ..  404 V, at bank 395.6 .. 402.4 V
