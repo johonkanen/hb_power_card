@@ -2,6 +2,113 @@
 
 Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on top.
 
+## 2026-11-23 (late night, 3): SPICE study extended: worst case, loop from the layout, R_off sweep, bus resonance (Claude Opus 5.5, helper)
+
+Only `sim/` and this file changed. `python3 sim/loop.py` runs everything (about 40 ngspice runs, one at a time) and writes one table
+per study to `sim/results.txt`. **All figures are simulation of estimates, nothing is measured. The transistor is
+still the generic VDMOS scaled from the 40 mOhm part, not Infineon's model; 100 Ohm resistors still sit across every
+power-loop inductance; in the LS case the load still hangs on its own source.** V_DS is at the die (all loop
+inductance, package included, lies outside the model transistor); V_GS at the package gate / Kelvin pins.
+
+**Found wrong in the model and fixed (the base table changes)**
+- Start-up transient counted as overshoot: the run starts with `uic` (unset nodes at 0 V) and the measurements began at
+  90 ns, while the start-up ringing was still about 80 V high there. It was the V_DS maximum in several cases (as drawn
+  LS 440 V is really 422 V; at 50 A / 450 V / R_off 15R it gave 533 V instead of 510 V). The gate pulse now comes at
+  600 ns, measurements start at 590 ns, and the script stops if the 500 ... 599 ns window is not quiet.
+- Kilovolt spikes on the bus nodes in the LS case (and, with some parameters, -250 V on the held-off gate): ngspice
+  collapsed its time step to 1e-17 s around zero current in the driver's steering diodes (N = 0.02, a 0.5 mV thermal
+  voltage). Fixed with N = 0.2 (about 0.1 V less gate drive) and 100 pF from card DC+ / DC- to the baseboard
+  reference (stand-in for the card's capacitance to the heatsink), with consistent initial conditions (that capacitor,
+  and in the LS case the DC+ wire and bulk inductors start with the freewheeling current). All 26 transient variants
+  now run without glitches and the bus nodes stay sane in both cases; the script stops on any bus node outside
+  0.7 ... 1.3 x V_bus, V_GS beyond -12 / +25 V, negative E_off or a "time step too small" message. Bus figures in the
+  tables are still quoted from the HS case.
+
+**1. Worst case, 450 V, R_off 3R3** (V_DS max of both switches, worst first; gate ranges at the pins)
+
+| Point | Loop | Switching | V_DS max | to 650 V | to 520 V | V_GS active | V_GS held off |
+|---|---|---|---|---|---|---|---|
+| 50 A | 2 x 2 nH | LS / HS | 530 / 528 V | +120 V | -10 V | -3.0 ... +17.9 V | -5.4 ... -1.0 V |
+| 50 A | 2 x 5 nH | LS / HS | 599 / 605 V | +45 V | -85 V | -3.1 ... +17.9 V | -5.5 ... -0.1 V |
+| 25 A | 2 x 2 nH | LS / HS | 486 / 485 V | +164 V | +34 V | -2.9 ... +17.9 V | -5.3 ... -1.1 V |
+| 25 A | 2 x 5 nH | LS / HS | 550 / 556 V | +94 V | -36 V | -3.0 ... +17.9 V | -5.3 ... -0.4 V |
+| 50 A | likely 6.4 nH | LS / HS | 561 / 556 V | +89 V | -41 V | -3.0 ... +17.9 V | -5.4 ... -0.6 V |
+| 25 A | likely 6.4 nH | LS / HS | 480 / 479 V | +170 V | +40 V | -2.9 ... +17.9 V | -5.3 ... -0.8 V |
+
+In the LS-switching runs the worst V_DS at 2 x 5 nH is the HS switch at the LS turn-on (599 V), not the LS turn-off.
+The gate pins stay inside -7 / +23 V everywhere (worst -5.5 V); the held-off gate lifts from -3 V to -0.1 V at most.
+
+**2. Commutation loop from the layout** (arithmetic in the comment block of `sim/loop.py`; L = mu0 d l / w)
+
+Stackup taken as F.Cu - 0.2 mm 7628 prepreg - In1 - 1.07 mm core - In2 - 0.2 mm - B.Cu (JLC04161H-7628, thicknesses
+assumed, not looked up for 2 oz outer copper).
+
+| Segment | low | likely | high (nH) |
+|---|---|---|---|
+| MLCC ESL, 6 x 1210 in parallel (0.8 / 1.0 / 1.5 nH each) | 0.13 | 0.17 | 0.25 |
+| MLCC row on side B over In1, d 1.3 mm, 5.6 mm, width 17 / 14 / 9.5 mm | 0.54 | 0.65 | 0.96 |
+| "A DC+" from the DC+ vias to the drain leads, d 0.2, w 3.3, l 2 / 4 / 7 mm | 0.15 | 0.30 | 0.53 |
+| Q1 TOLT package | 1.5 | 2.5 | 4.0 |
+| "A SW" Q1 source row to Q2 drain row, d 0.2, l 3.4 mm | 0.09 | 0.10 | 0.12 |
+| Q2 TOLT package | 1.5 | 2.5 | 4.0 |
+| Q2 source leads to the via rows | 0.04 | 0.08 | 0.13 |
+| via arrays (partial, coupled) | 0.05 | 0.10 | 0.25 |
+| **total** | **4.0** | **6.4** | **10.2** |
+
+Package source: Infineon application note on the TOLT package (infineon-power-mosfet-to-leaded-top-side-cooling-tolt-
+package-applicationnotes-en.pdf), Table 2 TOLL vs TOLT: L_s 1.5 nH (TOLL), 4 nH (TOLT) "depending on layout". Used as
+low = TOLL figure, high = TOLT figure. Likely 2.5 nH per package from geometry (current about 2 mm above In1, 12 mm
+lead to lead, 9 mm wide, fringing allowed: 2.3 nH). System-level cross-checks from Infineon papers (not this layout):
+about 7 nH for a whole top-side-cooled Q-DPAK half-bridge loop; 30.7 nH measured with D2PAK and about a third of that
+for the top-side-cooled packages including TOLT. So the old assumption 2 x 2 nH is at the low end; the packages are
+three quarters of the loop. The MLCCs on side B cost about 0.65 nH because the return runs on In1, 1.3 mm away.
+
+**3. R_off sweep, 50 A / 450 V, likely loop 2 x 3.2 nH** (LS turning off / HS turning off)
+
+| R_off | V_DS max | held-off gate, max | E_off |
+|---|---|---|---|
+| 3R3 | 561 / 556 V | -0.6 / -0.9 V | 41 / 38 uJ |
+| 6R8 | 540 / 537 V | -0.4 / -0.5 V | 69 / 68 uJ |
+| 10R | 524 / 521 V | -0.3 / -0.4 V | 96 / 95 uJ |
+| 15R | 510 / 506 V | -0.2 / -0.2 V | 140 / 138 uJ |
+
+E_off = integral of v_DS (die) x i_D (terminal drain current, C_oss current included) of the switching device from the
+gate command to the first instant after V_DS has passed the bus voltage at which i_D < 2 % of the load current (22 ns
+at 3R3, 56 ns at 15R). Integrating on to 245 ns after the command (ringing included) gives 6 uJ less at 3R3 and the
+same at 15R. Reading: in this model 15R is the first value of the four that keeps 50 A / 450 V under 520 V with the
+likely loop (10R misses by 1 ... 4 V); at 25 A even 3R3 stays at 480 V. The generic model's switching speed is not
+measured: E_off and the R_off at which V_DS crosses 520 V will move with the Infineon model. Held-off gate lowest
+value -5.4 V at 3R3 (Miller pull during the edge), within -7 V.
+
+**4. DC-node impedance (AC analysis at the MLCC row, switches removed)**
+
+| Wire pair | Parallel resonance | Peak | Q | Harmonics within 10 % |
+|---|---|---|---|---|
+| 2 x 18 nH | 484 kHz (wire + bulk ESL with bank + MLCC) | 0.43 Ohm | 2.8 | 8th of 60 kHz, 4th of 120 kHz (both even) |
+| 2 x 18 nH | 5.6 MHz (bank + plane with MLCC row) | 0.35 Ohm | 7.8 | 60 kHz n = 85 ... 102, 120 kHz n = 43 ... 51 (under 2.5 % amplitude) |
+| 2 x 50 nH | 321 kHz | 1.02 Ohm | 4.4 | 5th of 60 kHz (300 kHz, odd); none of 120 kHz |
+| 2 x 50 nH | 5.6 MHz | 0.36 Ohm | 7.9 | as above |
+
+Series resonances: 14 ... 21 kHz (bulk), 2.5 MHz, 13 MHz. The 100 Ohm solver resistors are left out of the AC netlist
+and the other five cards on the baseboard are not modelled. Conclusion: on these estimates an RC damper does not look
+needed (the wire resonance is damped to Q 3 ... 4 by the bulk ESR), but that damping rests on the estimated 50 mOhm
+bulk ESR and on the wire figures, and with 2 x 50 nH the 5th harmonic of 60 kHz sits 7 % below a 1 Ohm peak. Measure
+the bus ripple at the card on the prototype before deciding.
+
+**Still estimates** (none measured): the transistor model (generic VDMOS: C_iss 2 nF, R_G,int 1.8 Ohm, C_oss about
+130 pF at 400 V, no reverse recovery, transfer characteristic guessed); the loop segments above, the TOLT package
+share especially; the stackup thicknesses; the 1210 ESL; bank and MLCC capacitance under bias; the wire pair
+(18 / 50 nH); bulk capacitance, ESR 50 mOhm and ESL 15 nH; the gate-loop inductances (11 / 4 nH); the driver output
+resistances; the 100 pF card-to-reference capacitance and the 100 Ohm damping resistors (solver aids).
+
+**To verify (added)**
+- The Infineon SPICE model of the IMLT65R020M2H must be downloaded by hand by the user (infineon.com blocks automated
+  requests). It would replace the scaled generic VDMOS in `sim/loop.py`; rerun all tables with it before choosing
+  R_off, in particular the R_off sweep (task 3), which depends most on the transfer characteristic.
+- The 520 V target at 50 A / 450 V needs R_off of about 15R with the likely 6.4 nH loop in this model (E_off about
+  140 uJ, 3.5 x the 3R3 value). Measure the commutation loop on the first card (ring frequency at turn-off with the
+  known C_oss) to replace the 4.0 / 6.4 / 10.2 nH estimate.
+
 ## 2026-11-23 (late night, 2): clean-ups, damper check, SPICE model of the loops (Claude Fable 5.2)
 
 State: `tools/check_all.sh` ALL CHECKS PASSED; DRC 0 errors, 0 unconnected, parity 0; the 89 warnings are

@@ -24,14 +24,17 @@
 .param V_ON=18
 .param V_OFF=3
 .model SIC VDMOS(Vto=4.5 Kp=18 Rd=12m Rs=2m Rg=1.8 Cgs=2.0n Cgdmax=350p Cgdmin=9p A=0.4 Cjo=1.6n M=0.5 Vj=2.5 Is=1e-13 N=3.2 Rb=25m)
-.model DI D(Is=1e-9 N=0.02 Rs=1m)
+* driver steering diodes: N=0.2 (was 0.02). With a 0.5 mV thermal voltage ngspice collapsed its time step to 1e-17 s
+* around zero diode current in the held-off driver and produced single-point spikes of kilovolts to megavolts (also
+* hundreds of volts on the held-off gate) in the LS case. N=0.2 costs about 0.1 V of gate drive.
+.model DI D(Is=1e-9 N=0.2 Rs=1m)
 * ---- baseboard: source, bulk, wire pair
 Vs s 0 {VBUS}
 Rs s bp 0.5
 Cbulk bp b1 {C_BULK} ic={VBUS}
 Rbulk b1 b2 {R_BULK}
-Lbulk b2 0 {L_BULK}
-Lwp bp w1 {L_WIRE}
+Lbulk b2 0 {L_BULK} ic={ILOAD}
+Lwp bp w1 {L_WIRE} ic={-ILOAD}
 Rwp w1 cp {R_WIRE}
 Lwn 0 w2 {L_WIRE}
 Rwn w2 cn {R_WIRE}
@@ -43,10 +46,17 @@ Lplp cp mp {L_PLANE} ic={-ILOAD}
 Cmlcc mp m1 {C_MLCC} ic={VBUS}
 Rmlcc m1 m2 {R_MLCC}
 Lmlcc m2 cn {L_MLCC}
+* 100 pF from card DC+ and DC- to the baseboard reference (stand-in for the card's capacitance to the heatsink / PE):
+* without it the card nodes float on inductors only in the LS case and the solver glitches above get amplified
+Cref1 cn 0 100p
+Cref2 cp 0 100p ic={VBUS}
 * ---- commutation loop
 Lhs mp dh {L_LOOP_HS} ic={-ILOAD}
-M1 dh gh sw SIC
-M2 sw gl sl SIC
+* 0 V sources in series with the drains: i(vimh), i(vimd) are the terminal drain currents (C_oss current included)
+Vimh dh dhd 0
+M1 dhd gh sw SIC
+Vimd sw swd 0
+M2 swd gl sl SIC
 Lls sl cn {L_LOOP_LS} ic=0
 * 100 Ohm across every power-loop inductance: a little loss, and no node is left with inductors only
 Rp1 bp w1 100
@@ -65,7 +75,7 @@ Rgl0 gpl gl 1m
 Vload vl 0 {VBUS}
 Lload vl sw 1m ic={ILOAD}
 Vch ch 0 0
-Vcl cl 0 PULSE(0 1 100n 5n 5n 250n 600n)
+Vcl cl 0 PULSE(0 1 600n 5n 5n 250n 2u)
 .subckt DRV gp ks c LG=5n
 Bd o ks V = V(c) > 0.5 ? {V_ON} : -{V_OFF}
 Don o a1 DI
@@ -76,7 +86,7 @@ Lg gx gp {LG}
 Rpd gp ks 10k
 .ends
 .options reltol=1e-4
-.tran 0.05n 900n 0 0.05n uic
+.tran 0.05n 1200n 0 0.05n uic
 .control
 set noaskquit
 run
@@ -86,16 +96,18 @@ let vdsh = v(dh) - v(sw)
 let vdsl = v(sw) - v(sl)
 let vml = v(mp) - v(cn)
 let vbk = v(cp) - v(cn)
-meas tran vgh_max max vgh from=90n to=900n
-meas tran vgh_min min vgh from=90n to=900n
-meas tran vgl_max max vgl from=90n to=900n
-meas tran vgl_min min vgl from=90n to=900n
-meas tran vds_hs_max max vdsh from=90n to=900n
-meas tran vds_ls_max max vdsl from=90n to=900n
-meas tran vbus_card_max max vml from=90n to=900n
-meas tran vbus_card_min min vml from=90n to=900n
-meas tran vbank_max max vbk from=90n to=900n
-meas tran vbank_min min vbk from=90n to=900n
+meas tran vds_hs_pre max vdsh from=500n to=599n
+meas tran vds_ls_pre max vdsl from=500n to=599n
+meas tran vgh_max max vgh from=590n to=1200n
+meas tran vgh_min min vgh from=590n to=1200n
+meas tran vgl_max max vgl from=590n to=1200n
+meas tran vgl_min min vgl from=590n to=1200n
+meas tran vds_hs_max max vdsh from=590n to=1200n
+meas tran vds_ls_max max vdsl from=590n to=1200n
+meas tran vbus_card_max max vml from=590n to=1200n
+meas tran vbus_card_min min vml from=590n to=1200n
+meas tran vbank_max max vbk from=590n to=1200n
+meas tran vbank_min min vbk from=590n to=1200n
 quit
 .endc
 .end

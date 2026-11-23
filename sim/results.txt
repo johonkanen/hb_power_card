@@ -1,8 +1,76 @@
-as drawn                             LS switching: V_GS HS   -5.1 ..  -1.3 V, LS   -3.2 ..  18.0 V; V_DS max HS  429 LS  440 V; 
-as drawn                             HS switching: V_GS HS   -3.2 ..  18.0 V, LS   -5.0 ..  -1.5 V; V_DS max HS  439 LS  427 V; bus at MLCC  395 ..  404 V, at bank 396.5 .. 402.4 V
-HS gate loop as short as LS (4 nH)   LS switching: V_GS HS   -5.0 ..  -1.5 V, LS   -3.2 ..  18.0 V; V_DS max HS  430 LS  440 V; 
-HS gate loop as short as LS (4 nH)   HS switching: V_GS HS   -3.2 ..  18.0 V, LS   -5.0 ..  -1.5 V; V_DS max HS  439 LS  428 V; bus at MLCC  395 ..  404 V, at bank 396.6 .. 402.3 V
-commutation loop 2 x 5 nH            LS switching: V_GS HS   -5.1 ..  -0.5 V, LS   -3.3 ..  18.0 V; V_DS max HS  530 LS  465 V; 
-commutation loop 2 x 5 nH            HS switching: V_GS HS   -3.3 ..  18.0 V, LS   -5.0 ..  -0.8 V; V_DS max HS  464 LS  535 V; bus at MLCC  395 ..  405 V, at bank 396.6 .. 403.2 V
-wire pair 2 x 50 nH                  LS switching: V_GS HS   -5.1 ..  -1.3 V, LS   -3.2 ..  18.0 V; V_DS max HS  430 LS  440 V; 
-wire pair 2 x 50 nH                  HS switching: V_GS HS   -3.2 ..  18.0 V, LS   -5.0 ..  -1.5 V; V_DS max HS  439 LS  427 V; bus at MLCC  394 ..  404 V, at bank 395.6 .. 402.4 V
+SPICE study of the half-bridge card (sim/loop.py). ESTIMATES ONLY, nothing measured. The transistor is a
+generic VDMOS scaled from the IMLT65R040M2H data, not Infineon's model; 100 Ohm resistors sit across
+every power-loop inductance (solver aid); in the LS case the load hangs on its own source Vload, so
+bus-node figures come from the HS case only. V_DS is at the die: all loop inductance, package included,
+lies outside the model transistor. V_GS is at the package gate / Kelvin-source pins.
+
+== Base table: 20 A at 400 V ==
+as drawn                             LS switching: V_GS HS   -5.0 ..  -1.2 V, LS   -2.9 ..  17.9 V; V_DS max HS  430 LS  422 V; 
+as drawn                             HS switching: V_GS HS   -2.9 ..  17.9 V, LS   -5.0 ..  -1.4 V; V_DS max HS  421 LS  428 V; bus at MLCC  396 ..  404 V, at bank 397.2 .. 402.6 V
+HS gate loop as short as LS (4 nH)   LS switching: V_GS HS   -5.0 ..  -1.4 V, LS   -2.9 ..  17.9 V; V_DS max HS  430 LS  422 V; 
+HS gate loop as short as LS (4 nH)   HS switching: V_GS HS   -2.9 ..  17.9 V, LS   -5.0 ..  -1.4 V; V_DS max HS  420 LS  428 V; bus at MLCC  396 ..  404 V, at bank 397.2 .. 402.5 V
+commutation loop 2 x 5 nH            LS switching: V_GS HS   -5.1 ..  -0.5 V, LS   -3.0 ..  17.9 V; V_DS max HS  526 LS  436 V; 
+commutation loop 2 x 5 nH            HS switching: V_GS HS   -3.0 ..  17.9 V, LS   -5.0 ..  -0.8 V; V_DS max HS  435 LS  532 V; bus at MLCC  396 ..  405 V, at bank 397.1 .. 403.4 V
+wire pair 2 x 50 nH                  LS switching: V_GS HS   -5.0 ..  -1.2 V, LS   -2.9 ..  17.9 V; V_DS max HS  429 LS  421 V; 
+wire pair 2 x 50 nH                  HS switching: V_GS HS   -2.9 ..  17.9 V, LS   -5.0 ..  -1.4 V; V_DS max HS  421 LS  428 V; bus at MLCC  396 ..  404 V, at bank 396.9 .. 402.6 V
+
+== Task 1: worst case, 450 V, R_off 3.3 Ohm ==
+ 50 A 450 V  loop 2 x 2 nH    LS sw.  V_DS max  530 V (HS  493, LS  530); margin to 650 V  120 V, to 520 V  -10 V; V_GS HS  -5.4 .. -1.0, LS  -3.0 .. 17.9 V
+ 50 A 450 V  loop 2 x 2 nH    HS sw.  V_DS max  528 V (HS  528, LS  491); margin to 650 V  122 V, to 520 V   -8 V; V_GS HS  -3.0 .. 17.9, LS  -5.4 .. -1.2 V
+ 50 A 450 V  loop 2 x 5 nH    LS sw.  V_DS max  599 V (HS  599, LS  584); margin to 650 V   51 V, to 520 V  -79 V; V_GS HS  -5.5 .. -0.1, LS  -3.1 .. 17.9 V
+ 50 A 450 V  loop 2 x 5 nH    HS sw.  V_DS max  605 V (HS  577, LS  605); margin to 650 V   45 V, to 520 V  -85 V; V_GS HS  -3.1 .. 17.9, LS  -5.4 .. -0.4 V
+ 25 A 450 V  loop 2 x 2 nH    LS sw.  V_DS max  486 V (HS  486, LS  473); margin to 650 V  164 V, to 520 V   34 V; V_GS HS  -5.3 .. -1.1, LS  -2.9 .. 17.9 V
+ 25 A 450 V  loop 2 x 2 nH    HS sw.  V_DS max  485 V (HS  471, LS  485); margin to 650 V  165 V, to 520 V   35 V; V_GS HS  -2.9 .. 17.9, LS  -5.2 .. -1.3 V
+ 25 A 450 V  loop 2 x 5 nH    LS sw.  V_DS max  550 V (HS  550, LS  513); margin to 650 V  100 V, to 520 V  -30 V; V_GS HS  -5.3 .. -0.4, LS  -3.0 .. 17.9 V
+ 25 A 450 V  loop 2 x 5 nH    HS sw.  V_DS max  556 V (HS  513, LS  556); margin to 650 V   94 V, to 520 V  -36 V; V_GS HS  -3.0 .. 17.9, LS  -5.2 .. -0.7 V
+
+== Task 2: commutation-loop inductance from the layout (estimate; arithmetic in sim/loop.py) ==
+segment                                       low  likely   high  nH
+a MLCC ESL 6 x 1210                          0.13    0.17   0.25
+b MLCC row B.Cu over In1 (d 1.3 mm)          0.54    0.65   0.96
+c A DC+ vias to drain leads (d 0.2 mm)       0.15    0.30   0.53
+d Q1 TOLT package                            1.50    2.50   4.00
+e A SW Q1 source to Q2 drain (d 0.2 mm)      0.09    0.10   0.12
+f Q2 TOLT package                            1.50    2.50   4.00
+g Q2 source leads to via rows                0.04    0.08   0.13
+h via arrays                                 0.05    0.10   0.25
+total                                         4.0     6.4   10.2
+Package: Infineon TOLT application note, Table 2: L_s 4 nH TOLT ('depending on layout'), 1.5 nH TOLL.
+Task 1 rerun with the likely loop (2 x 3.21 nH):
+ 50 A 450 V  loop likely 6.4n LS sw.  V_DS max  561 V (HS  501, LS  561); margin to 650 V   89 V, to 520 V  -41 V; V_GS HS  -5.4 .. -0.6, LS  -3.0 .. 17.9 V
+ 50 A 450 V  loop likely 6.4n HS sw.  V_DS max  556 V (HS  556, LS  500); margin to 650 V   94 V, to 520 V  -36 V; V_GS HS  -3.0 .. 17.9, LS  -5.4 .. -0.9 V
+ 25 A 450 V  loop likely 6.4n LS sw.  V_DS max  480 V (HS  480, LS  477); margin to 650 V  170 V, to 520 V   40 V; V_GS HS  -5.3 .. -0.8, LS  -2.9 .. 17.9 V
+ 25 A 450 V  loop likely 6.4n HS sw.  V_DS max  479 V (HS  475, LS  479); margin to 650 V  171 V, to 520 V   41 V; V_GS HS  -2.9 .. 17.9, LS  -5.2 .. -1.1 V
+
+== Task 3: R_off sweep, 50 A at 450 V, likely loop 2 x 3.21 nH ==
+E_off = integral of v_DS(die) * i_D(terminal, C_oss current included) of the switching device from the
+gate command (855 ns) to the first instant after V_DS has passed the bus voltage at which i_D < 2 % of the
+load current. Gate lift = max V_GS at the pins of the switch held at -3 V.
+R_off  3.3 Ohm  LS turns off: V_DS max  561 V (OVER 520 V); held-off gate  -5.4 ..  -0.6 V; E_off  40.7 uJ (window 855 .. 877 ns; 855 .. 1100 ns with ringing  34.4 uJ)
+R_off  3.3 Ohm  HS turns off: V_DS max  556 V (OVER 520 V); held-off gate  -5.4 ..  -0.9 V; E_off  38.2 uJ (window 855 .. 878 ns; 855 .. 1100 ns with ringing  32.1 uJ)
+R_off  6.8 Ohm  LS turns off: V_DS max  540 V (OVER 520 V); held-off gate  -5.3 ..  -0.4 V; E_off  68.9 uJ (window 855 .. 887 ns; 855 .. 1100 ns with ringing  65.0 uJ)
+R_off  6.8 Ohm  HS turns off: V_DS max  537 V (OVER 520 V); held-off gate  -5.3 ..  -0.5 V; E_off  67.6 uJ (window 855 .. 887 ns; 855 .. 1100 ns with ringing  63.6 uJ)
+R_off 10.0 Ohm  LS turns off: V_DS max  524 V (OVER 520 V); held-off gate  -5.3 ..  -0.3 V; E_off  96.0 uJ (window 855 .. 896 ns; 855 .. 1100 ns with ringing  94.1 uJ)
+R_off 10.0 Ohm  HS turns off: V_DS max  521 V (OVER 520 V); held-off gate  -5.2 ..  -0.4 V; E_off  94.7 uJ (window 855 .. 897 ns; 855 .. 1100 ns with ringing  92.7 uJ)
+R_off 15.0 Ohm  LS turns off: V_DS max  510 V (under 520 V); held-off gate  -5.2 ..  -0.2 V; E_off 140.2 uJ (window 855 .. 911 ns; 855 .. 1100 ns with ringing 140.2 uJ)
+R_off 15.0 Ohm  HS turns off: V_DS max  506 V (under 520 V); held-off gate  -5.1 ..  -0.2 V; E_off 138.4 uJ (window 855 .. 911 ns; 855 .. 1100 ns with ringing 138.3 uJ)
+
+== Task 4: impedance at the card DC node (MLCC row), AC analysis, switches removed ==
+Bulk 940 uF / 50 mOhm / 15 nH, wire pair, bank 1.8 uF / 4 mOhm / 1.5 nH, plane 0.8 nH, MLCC 0.36 uF / 8 mOhm /
+0.4 nH (all estimates). Parallel resonances = |Z| maxima; Q = f0 / (-3 dB bandwidth).
+wire pair 2 x 18nH:
+  parallel resonance      484 kHz  |Z|    433 mOhm  Q  2.8  harmonics within 10 %: of 60 kHz 8 (even); of 120 kHz 4 (even)
+  parallel resonance     5617 kHz  |Z|    352 mOhm  Q  7.8  harmonics within 10 %: of 60 kHz n = 85 .. 102 (amplitude about 1/n, at most 1.2 % of the fundamental); of 120 kHz n = 43 .. 51 (amplitude about 1/n, at most 2.3 % of the fundamental)
+  series resonance         21 kHz  |Z|   47.5 mOhm
+  series resonance       2477 kHz  |Z|    4.2 mOhm
+  series resonance      13335 kHz  |Z|    8.0 mOhm
+wire pair 2 x 50nH:
+  parallel resonance      321 kHz  |Z|   1018 mOhm  Q  4.4  harmonics within 10 %: of 60 kHz 5 (odd); of 120 kHz -
+  parallel resonance     5604 kHz  |Z|    355 mOhm  Q  7.9  harmonics within 10 %: of 60 kHz n = 85 .. 102 (amplitude about 1/n, at most 1.2 % of the fundamental); of 120 kHz n = 43 .. 51 (amplitude about 1/n, at most 2.3 % of the fundamental)
+  series resonance         14 kHz  |Z|   47.6 mOhm
+  series resonance       2475 kHz  |Z|    4.1 mOhm
+  series resonance      13335 kHz  |Z|    8.0 mOhm
+Reading: the wire-pair resonance is damped to Q 2.8 (2 x 18 nH) ... 4.4 (2 x 50 nH) by the estimated 50 mOhm
+bulk ESR; with 2 x 50 nH the 5th harmonic of 60 kHz lies 7 % below a 1 Ohm peak. On these estimates an RC
+damper does not look needed, but the damping rests on the bulk ESR and wire figures: measure the bus ripple
+at the card on the prototype and keep the damper option (STATUS.md) open.
