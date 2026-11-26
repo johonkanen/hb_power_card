@@ -39,9 +39,33 @@ existing DAB power cards.
 
 ## 3. The core we have: 2 × MP7109MDGC
 
-**Fixed (user 2026-11-26): the design uses the Metglas cores the user has now, the stacked MP7109MDGC pair.** No
-other core, no third core, no core comparison. The free variables are frequency, turns, the sector layout, wire and
-insulation.
+**Core size is fixed, the material is not (user 2026-11-26, replaces "MP7109 pair only" of the same day).**
+- The stacked MP7109 pair is about as big as fits beside the ISO wall: keep its envelope (two stacked toroids of
+  about 57 mm OD, 35–37 mm ID, 14–15.5 mm high each; nothing bigger). The MP7109 pair in hand is the baseline and
+  the first choice.
+- Another material in the same size is allowed, **on one condition: the permeability must stay low enough that the
+  magnetising current alone soft-switches the bridges at light load.** That is why a distributed-gap powder core is
+  used at all (a toroid cannot be gapped, so ferrite and nanocrystalline toroids at µ 2000+ are out unless the
+  user agrees otherwise).
+- Candidates: the MICROLITE µ 245 in hand; same-size distributed-gap powder toroids in MKF's database (Kool Mµ /
+  Kool Mµ Hƒ, MPP, High Flux, XFlux, Edge and similar, µ 26–125 or up to about 300).
+
+**The permeability limit from light-load ZVS** (planning-session estimate; refine it in step 3). At light load the
+phase shift is near zero, so the switching current is about the peak magnetising current V/(4·f·Lm). It must move
+the charge of both switches of a node, 2 × Q_oss = 216 nC at 400 V (IMLT65R020M2H), within the dead time, plus the
+winding and lead capacitance (not included here):
+
+| Dead time | Current needed | Lm max at 60 kHz | 100 kHz | 150 kHz | 250 kHz |
+|---|---|---|---|---|---|
+| 100 ns | 2.2 A | 386 µH | 231 µH | 154 µH | 93 µH |
+| 150 ns | 1.4 A | 579 µH | 347 µH | 231 µH | 139 µH |
+| 200 ns | 1.1 A | 772 µH | 463 µH | 309 µH | 185 µH |
+
+On this core size, Lm = µ · µ0 · N² · A_c / l_m, so at 150 ns the permeability limit is about µ ≤ 327 at 20 turns and
+150 kHz, µ ≤ 196 at 20 turns and 250 kHz, µ ≤ 227 at 24 turns and 150 kHz. **µ 245 sits right at the limit at the
+high end of the frequency range;** lower-µ powders give more ZVS margin and cost conduction loss. Check both bridges
+with the full inductance matrix (T model): the magnetising current helps the two bridges unequally when the leakage
+is split between the windings.
 
 From `reference/datasheets/metglas_microlite_toroids_bulletin.pdf` (page 5 table, page 2 bias curves, page 3 loss):
 
@@ -150,10 +174,11 @@ Leave margin: rated power at φ ≤ 35–40° so that low bus voltage and load s
 4. **Card check** for the chosen points: switch conduction and turn-off loss, split-capacitor RMS and temperature
    (3 vs 4 per half), midpoint ripple, gate-drive power at the chosen f (57 nC × 21 V × f per switch; the card's
    gate supply was sized for about 0.14 W per switch), FPGA phase resolution at that f.
-5. **If the MP7109 pair cannot do 4 kW within about 80 °C rise on the core and winding:** do not look for another
-   core (§3). Report the highest continuous power it reaches and at which frequency and turns, what limits it
-   (core loss, copper loss, window fill, card current), and what would raise it within the same cores (litz choice,
-   forced air past the transformer, a lower φ with more leakage).
+5. **Material comparison in the same size (§3):** the MP7109 pair first. Then up to four same-size powder toroids
+   from MKF's database that meet the ZVS permeability limit, same method and same sector layout rules. For each:
+   the best frequency and turns, losses and temperature at 4 kW, ZVS down to which load, availability. If none reaches
+   4 kW within about 80 °C rise, report the highest continuous power and what limits it. Recommend one; the user
+   decides.
 6. **SPICE check of the recommended point** with the card stage (switches, the measured / estimated loop
    inductances from `sim/`, the split caps with the TDK model if available, the transformer as coupled inductors
    with Lm, leakage and winding resistance): steady-state waveforms at 4 kW, turn-off currents, ZVS margin, cap
@@ -166,7 +191,14 @@ Leave margin: rated power at φ ≤ 35–40° so that low bus voltage and load s
 ## 7. Rules
 
 - Ask the user before: changing the topology (e.g. full bridges), changing the card's power parts, going outside
-  60–250 kHz, or anything that needs a core other than the MP7109 pair.
+  60–250 kHz, a core bigger than the MP7109 pair, or a material whose permeability fails the ZVS limit of §3.
+
+## 8. Where to continue (state at the end of 2026-11-26)
+
+- This plan is written; **nothing of it has been started.** Branch `dab-4kw` does not exist yet.
+- Needed from the user before step 0 can finish: the measurements of the built transformer (§6 step 0), and the
+  hand downloads of the TDK C5750 DC-bias model and the Infineon IMLT65R020M2H model into `reference/models/`.
+- Steps 1–3 can start without them.
 - Every number is labelled as datasheet, measured, MKF, independent model or estimate.
 - The machine is short of memory: one heavy job at a time (`free -g` ≥ 6 GB before a large sweep; share the lock
   `flock ~/.cache/ac_psu_heavy.lock` with the AC PSU routing work). Helpers, if any, run on Opus.
