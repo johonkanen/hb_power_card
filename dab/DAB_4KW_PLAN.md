@@ -197,7 +197,10 @@ Leave margin: rated power at φ ≤ 35–40° so that low bus voltage and load s
 
 - This plan is written; **nothing of it has been started.** Branch `dab-4kw` does not exist yet.
 - Needed from the user before step 0 can finish: the measurements of the built transformer (§6 step 0), and the
-  hand downloads of the TDK C5750 DC-bias model and the Infineon IMLT65R020M2H model into `reference/models/`.
+  hand download of the TDK C5750 DC-bias model into `reference/models/`.
+- **The Infineon model is already here** (user download, branch `card-rev1`): `reference/infineon_spice/` (CoolSiC G2
+  650 V library v1380 with IMLT65R020M2H_L1 / _L3), converted for ngspice by `sim/pspice2ngspice.py` and checked by
+  `sim/check_model.py`. Merge `card-rev1` into `dab-4kw` to use it.
 - Steps 1–3 can start without them.
 - Every number is labelled as datasheet, measured, MKF, independent model or estimate.
 - The machine is short of memory: one heavy job at a time (`free -g` ≥ 6 GB before a large sweep; share the lock
