@@ -39,6 +39,10 @@ existing DAB power cards.
 
 ## 3. The core we have: 2 × MP7109MDGC
 
+**Fixed (user 2026-11-26): the design uses the Metglas cores the user has now, the stacked MP7109MDGC pair.** No
+other core, no third core, no core comparison. The free variables are frequency, turns, the sector layout, wire and
+insulation.
+
 From `reference/datasheets/metglas_microlite_toroids_bulletin.pdf` (page 5 table, page 2 bias curves, page 3 loss):
 
 | | One core | Two stacked |
@@ -146,9 +150,10 @@ Leave margin: rated power at φ ≤ 35–40° so that low bus voltage and load s
 4. **Card check** for the chosen points: switch conduction and turn-off loss, split-capacitor RMS and temperature
    (3 vs 4 per half), midpoint ripple, gate-drive power at the chosen f (57 nC × 21 V × f per switch; the card's
    gate supply was sized for about 0.14 W per switch), FPGA phase resolution at that f.
-5. **If the MP7109 pair cannot do 4 kW within about 80 °C rise on the core and winding:** say how far it gets, then
-   compare up to three alternatives from MKF's database (a third stacked core, a larger powder toroid, a ferrite or
-   nanocrystalline toroid for 150–250 kHz), same method. Do not pick for the user.
+5. **If the MP7109 pair cannot do 4 kW within about 80 °C rise on the core and winding:** do not look for another
+   core (§3). Report the highest continuous power it reaches and at which frequency and turns, what limits it
+   (core loss, copper loss, window fill, card current), and what would raise it within the same cores (litz choice,
+   forced air past the transformer, a lower φ with more leakage).
 6. **SPICE check of the recommended point** with the card stage (switches, the measured / estimated loop
    inductances from `sim/`, the split caps with the TDK model if available, the transformer as coupled inductors
    with Lm, leakage and winding resistance): steady-state waveforms at 4 kW, turn-off currents, ZVS margin, cap
@@ -161,7 +166,7 @@ Leave margin: rated power at φ ≤ 35–40° so that low bus voltage and load s
 ## 7. Rules
 
 - Ask the user before: changing the topology (e.g. full bridges), changing the card's power parts, going outside
-  60–250 kHz, or proposing a transformer that does not fit beside the ISO wall.
+  60–250 kHz, or anything that needs a core other than the MP7109 pair.
 - Every number is labelled as datasheet, measured, MKF, independent model or estimate.
 - The machine is short of memory: one heavy job at a time (`free -g` ≥ 6 GB before a large sweep; share the lock
   `flock ~/.cache/ac_psu_heavy.lock` with the AC PSU routing work). Helpers, if any, run on Opus.
