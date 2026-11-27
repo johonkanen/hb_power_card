@@ -181,6 +181,24 @@ class Model:
         W += 0.5 * np.sum(self.Gzb[:, None, None] * om[:, :, -1] ** 2)
         return W
 
+    def h_cells(self, om, T):
+        """H (A/m, per the solve's ampere-turns) at cell centres: (Hr, Ht, Hz), each (Nr, Nt, Nz), from the face
+        values averaged over the two faces of a cell (boundary faces from the Dirichlet / Neumann conditions)."""
+        rc, zc, dt = self.rc, self.zc, self.dt
+        # r faces
+        Hf = -(om[1:] - om[:-1]) / (rc[1:] - rc[:-1])[:, None, None]
+        Hlo = np.concatenate([np.zeros_like(om[:1]), Hf])                      # r = 0 face: no flux
+        Hhi = np.concatenate([Hf, (om[-1:] / (self.rf[-1] - rc[-1]))])          # Omega = 0 at r_max
+        Hr = 0.5 * (Hlo + Hhi)
+        # theta faces j+1/2: T - dOmega/(r dtheta)
+        Hf = T - (np.roll(om, -1, axis=1) - om) / (rc[:, None, None] * dt)
+        Ht = 0.5 * (Hf + np.roll(Hf, 1, axis=1))
+        Hf = -(om[:, :, 1:] - om[:, :, :-1]) / (zc[1:] - zc[:-1])[None, None, :]
+        Hlo = np.concatenate([np.zeros_like(om[:, :, :1]), Hf], axis=2)         # mirror plane
+        Hhi = np.concatenate([Hf, om[:, :, -1:] / (self.zf[-1] - zc[-1])], axis=2)
+        Hz = 0.5 * (Hlo + Hhi)
+        return Hr, Ht, Hz
+
     def full_scale(self, W):
         """Energy (J) of the whole device from one period and one half (the conductances use mu_r; x mu0 here)."""
         return MU0 * W * 2 * (2 * math.pi / self.g.period)

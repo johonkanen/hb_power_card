@@ -71,3 +71,60 @@ Lm 174 µH, split caps 4.2 µF per side for AC (3 + 3 × 0.7 µF at bias [est]),
 ## Next
 - Lead / terminal inductance estimate; copper loss (litz vs the present wire) and window fill at 22–25 A.
 - Sweep f × N × sectors × gap × wire (step 3), card check (step 4), material comparison (step 5).
+
+## 2026-11-27 (later): power target, litz, sweep (step 3)
+
+User: **2 kW continuous, ≥ 4 kW peaks for 1 s**; built-unit wire **litz 300 × 0.1**; 0.07 and 0.04 mm strand litz
+available. The 1 s peak is short against the magnetics' thermal time constant (minutes), so losses are sized at 2 kW
+and the 4 kW peak only sets the inductance (control range) and the card current.
+
+Tools: `tools/winding_loss.py` (FD field at the conductors per ampere-turn for P and S alone, litz loss: DC +
+strand proximity from external and bundle self-field, per current harmonic), `tools/sweep.py` (f × N × sector pairs ×
+gap × litz). Results: `out/sweep.jsonl.gz` (4347 points), FD cache `out/fd_cache.json`.
+
+Sweep assumptions [est]: jacketed litz OD 3.4 mm for all three litz (turn length 91 mm), leads 0.7 m per winding and
+0.5 µH total, copper at 100 °C, Lm at 100 °C (+16 %), core loss bulletin formula at 25 °C (no hot data), dead time
+150 ns (ZVS needs |i_edge| > 2 Qoss / t_dead = 1.44 A, winding capacitance not included), temperature rise McLyman
+over 162 cm² (free air; inside the box with the insulating sheet it will be worse). Feasible = 4 kW at ≤ 60° in the
+400 V / 360 V corner, ZVS at 200 W 400 / 400 V, ≤ 3 layers at the ID.
+
+Leakage per N² [FD, 3.4 mm wire] (nH/N²), gap = unwound angle between neighbouring sectors:
+
+| pairs | gap 2° | 5° | 10° | 20° |
+|---|---|---|---|---|
+| 2 | 32.3 | 34.3 | 37.6 | 44.1 |
+| 3 | 18.9 | 20.6 | 23.4 | 29.1 |
+| 4 | 13.0 | 14.5 | 17.1 | 22.5 |
+| 5 | 9.9 | 11.2 | 13.6 | 18.8 |
+| 6 | 7.9 | 9.1 | 11.5 | 16.7 |
+| 8 | 5.6 | 6.7 | 8.9 | — |
+
+Selected points (Ls incl. 0.5 µH leads; φ at 4 kW for 400/400 and 400/360 V; losses at 2 kW 400/400 V):
+
+| f kHz | N | sectors | gap ° | litz | Ls µH | Lm µH hot | φ 4 kW | I 4 kW A | I 2 kW A | core W | Cu DC W | Cu prox W | total W | ΔT K | ll edge A |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 140 | 20 | 4+4 | 2 | 300x0.1 | 5.7 | 195 | 32 / 36 | 25.0 | 10.6 | 17.4 | 5.8 | 9.4 | 32.7 | 83 | -1.83 |
+| 140 | 20 | 4+4 | 2 | 1875x0.04 | 5.7 | 195 | 32 / 36 | 25.0 | 10.6 | 17.4 | 5.8 | 1.5 | 24.8 | 66 | -1.83 |
+| 140 | 20 | 4+4 | 20 | 300x0.1 | 9.5 | 195 | no 4 kW | | 11.3 | 17.4 | 6.5 | 9.9 | 33.8 | 86 | -1.86 |
+| 140 | 24 | 5+5 | 2 | 600x0.071 | 6.2 | 281 | 35 / 41 | 25.4 | 10.7 | 11.1 | 6.7 | 5.9 | 23.6 | 63 | -1.56 |
+| 140 | 24 | 5+5 | 2 | 1875x0.04 | 6.2 | 281 | 35 / 41 | 25.4 | 10.7 | 11.1 | 6.7 | 1.8 | 19.6 | 54 | -1.56 |
+| 140 | 26 | 6+6 | 2 | 300x0.1 | 5.8 | 330 | 32 / 37 | 25.0 | 10.6 | 9.1 | 7.1 | 12.9 | 29.0 | 75 | -1.46 |
+| 140 | 26 | 6+6 | 2 | 600x0.071 | 5.8 | 330 | 32 / 37 | 25.0 | 10.6 | 9.1 | 7.0 | 6.5 | 22.6 | 61 | -1.46 |
+| 140 | 26 | 6+6 | 2 | 1875x0.04 | 5.8 | 330 | 32 / 37 | 25.0 | 10.6 | 9.1 | 7.1 | 2.1 | 18.2 | 51 | -1.46 |
+| 120 | 28 | 6+6 | 2 | 1875x0.04 | 6.7 | 382 | 31 / 35 | 24.8 | 10.6 | 9.2 | 7.4 | 1.8 | 18.5 | 52 | -1.45 |
+| 200 | 22 | 6+6 | 2 | 1875x0.04 | 4.3 | 236 | 37 / 42 | 25.6 | 10.7 | 8.8 | 6.3 | 2.7 | 17.8 | 50 | -1.48 |
+
+Readings:
+- **Light-load ZVS (magnetising current) caps the turns** at each frequency (the best points sit at the 1.44 A edge
+  limit): N ≈ 28 at 100–120 kHz, 26 at 140, 24 at 160, 22 at 200, 20 at 250 kHz. More turns would cut core loss
+  further but lose ZVS at light load. The dead time and the winding capacitance decide where this limit really is.
+- **More turns need more sectors** to keep Ls ≈ 5–7 µH (leakage ∝ N²): 26 T → 6 + 6 sectors.
+- **The litz strand matters as much as the turns**: 0.1 mm strands lose 9–17 W in proximity at 2 kW, 0.04 mm 1.5–3 W.
+- With 0.04 mm litz the optimum is flat at about **18 W from 120 to 250 kHz**; with 0.1 mm litz it rises with f
+  (28 W at 100–140 kHz, 35 W at 250 kHz).
+- **Keeping 140 kHz** (no firmware change): 26 T, 6 P + 6 S sectors, tight gaps, 0.04 mm litz: 18 W at 2 kW against
+  25–33 W for the built-unit layout (20 T, 4 + 4, 0.1 mm litz), and 4 kW at 37° in the low corner.
+- **450 / 400 V light load is hard-switched on the secondary for every design**: a voltage-mismatch issue of single
+  phase shift; fix by control (bus-voltage matching, extended / triple phase shift), not by the transformer.
+- Gap 2° means P and S sectors nearly touch: only legal with reinforced-insulated (e.g. TIW-jacketed) litz; with
+  basic insulation a barrier / gap is needed, which raises Ls (see the table) and must be bought back with more sectors.

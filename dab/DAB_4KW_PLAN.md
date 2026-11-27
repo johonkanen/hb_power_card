@@ -12,6 +12,11 @@ frequency anywhere in **60–250 kHz**. Use OpenMagnetics (PyOpenMagnetics) for 
 user can wind by hand, with predicted Lm, leakage, losses, temperature, ZVS range and the consequences for the
 existing DAB power cards.
 
+**Power target corrected (user 2026-11-27): about 2 kW continuous, peaks of at least 4 kW for 1 s.** Thermal sizing
+(losses, temperatures) is done at 2 kW; the series inductance must still reach 4 kW with control margin at the
+low-voltage corner, and the cards must carry the 4 kW current for 1 s. Wire of the built unit: litz 300 × 0.1 mm;
+0.07 mm or 0.04 mm strand litz is also available (user).
+
 ## 2. The system (fixed unless §7 says otherwise)
 
 - **Converter:** half bridge on each side, each with split capacitors; one transformer end on the switch node (SW),
