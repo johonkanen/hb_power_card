@@ -193,7 +193,7 @@ Leave margin: rated power at φ ≤ 35–40° so that low bus voltage and load s
 - Ask the user before: changing the topology (e.g. full bridges), changing the card's power parts, going outside
   60–250 kHz, a core bigger than the MP7109 pair, or a material whose permeability fails the ZVS limit of §3.
 
-## 8. Where to continue (state at the end of 2026-11-26)
+## 8. Where to continue (state at the end of 2026-11-26; progress since then: `dab/DAB_4KW_NOTES.md`)
 
 - This plan is written; **nothing of it has been started.** Branch `dab-4kw` does not exist yet.
 - Needed from the user before step 0 can finish: the measurements of the built transformer (§6 step 0), and the
