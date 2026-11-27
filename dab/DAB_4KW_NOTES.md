@@ -128,3 +128,25 @@ Readings:
   phase shift; fix by control (bus-voltage matching, extended / triple phase shift), not by the transformer.
 - Gap 2° means P and S sectors nearly touch: only legal with reinforced-insulated (e.g. TIW-jacketed) litz; with
   basic insulation a barrier / gap is needed, which raises Ls (see the table) and must be bought back with more sectors.
+
+## 2026-11-27: cooling through a gap pad (`tools/thermal.py`)
+
+User: **the transformer is pressed against the heatsink with a thermal gap pad.** The McLyman free-air ΔT of the
+sweep tables is replaced by a conduction network (core → wire line contacts → copper → along the strands to the
+pad-side face → jacket + pad → heatsink, free convection in parallel). All resistances [est]; three bounds. Rise
+above the **heatsink**, 2 kW:
+
+| Design | Loss core + Cu | good pad / contact | nominal (2 mm, 3 W/mK, 15 cm² contact) | thick soft pad, poor contact |
+|---|---|---|---|---|
+| built: 20 T 4+4, 0.1 litz | 17.4 + 15.3 W | core 39 K | core 56 K, winding 46 K | core 105 K |
+| built, 0.04 litz | 17.4 + 7.4 W | 31 K | 45 K | 84 K |
+| 140 kHz 26 T 6+6, 0.04 litz | 9.1 + 9.2 W | 19 K | 28 K | 55 K |
+| 140 kHz 24 T 5+5, 0.04 litz | 11.1 + 8.5 W | 22 K | 32 K | 61 K |
+
+- The pad path (jacket + pad over the turns' contact area on one face) dominates; convection carries < 15 %.
+- Core loss must reach the pad through the wires' line contacts with the epoxy case: the core runs 5–20 K above
+  the windings. Limits: MICROLITE continuous 150 °C [DS], epoxy case class B/F, the jacket's own rating.
+- The pad + jacket are also the solid insulation from the primary winding to the PE heatsink: check pad breakdown
+  voltage and that the 2.5 mm clearance to PE holds at the pad edges.
+- Needed to firm this up: pad type / thickness / k, which face touches (windings vs core), the heatsink temperature
+  at 2 kW, and one temperature reading of the transformer after a 2 kW run (calibrates the whole network).
