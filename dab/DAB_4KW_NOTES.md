@@ -150,3 +150,26 @@ above the **heatsink**, 2 kW:
   voltage and that the 2.5 mm clearance to PE holds at the pad edges.
 - Needed to firm this up: pad type / thickness / k, which face touches (windings vs core), the heatsink temperature
   at 2 kW, and one temperature reading of the transformer after a 2 kW run (calibrates the whole network).
+
+## 2026-11-28: split capacitors with TDK data (`tools/tdk_cap.py`)
+
+User downloaded TDK's characteristic data for C5750X6S2W225K250KA (CSV, `reference/datasheets/tdk_C5750X6S2W225K250KA/`:
+impedance, ESR, C vs f, DC bias, temperature, ripple temperature rise at 100 kHz / 500 kHz / 1 MHz).
+- ESR [DS, small signal, 0 V bias]: 5.5 mΩ at 100 kHz, 4.9 at 140 kHz, 4.4 at 200 kHz, 3.5 at 500 kHz.
+- DC bias [DS]: 0.77 µF at 200 V, **0.70 µF at 225 V** (the plan's estimate holds), 0.64 µF at 250 V.
+- Ripple curves: TDK's test-board thermal resistance 240 K/W at every frequency (their curves are ESR × I² × Rth);
+  20 K rise at 3.9 A (100 kHz) / 4.9 A (500 kHz).
+
+Per part, 140 kHz, winding current FFT (60 harmonics), half per side, Ls 5.7–5.8 µH (built with tight gaps, or the
+26 T 6+6 design; the same currents):
+
+| Load | Winding A | Midpoint ripple | 3 parts per half: A / mW / rise | 4 parts per half |
+|---|---|---|---|---|
+| 2 kW 400/400 V | 10.6 | 8.9 Vpp | 1.77 A / 15 mW / 4 K | 1.33 A / 8 mW / 2 K |
+| 4 kW 400/400 V | 22.9 | 18.8 Vpp | 3.81 A / 70 mW / 17 K | 2.86 A / 39 mW / 9 K |
+| 4 kW 400/360 V | 25.0 | 20.3 Vpp | 4.17 A / 84 mW / 20 K | 3.13 A / 47 mW / 11 K |
+
+- **3 parts per half are enough**: 4 K at 2 kW continuous; 20 K at the worst 4 kW corner, and that is steady state
+  (a 1 s peak stays below it). The 4th part is not needed for heating.
+- Rise is on TDK's test board; the card's copper pours probably sink better. ESR at 200 V bias is not published
+  (assumed = 0 V value). The X6S part is rated to 105 °C.
