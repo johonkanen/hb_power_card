@@ -173,3 +173,47 @@ Per part, 140 kHz, winding current FFT (60 harmonics), half per side, Ls 5.7–5
   (a 1 s peak stays below it). The 4th part is not needed for heating.
 - Rise is on TDK's test board; the card's copper pours probably sink better. ESR at 200 V bias is not published
   (assumed = 0 V value). The X6S part is rated to 105 °C.
+
+## 2026-11-28: card check (step 4, `tools/card_check.py`)
+
+140 kHz, Ls 5.8 µH, 26 T 6+6 (the built unit with tight gaps, 20 T Ls 5.7 µH, gives the same within 2 %). Per
+switch, both bridges alike at 400/400 V. Assumptions in the file header ([est]: t_f 8 ns at R_off 10R from the card's
+generic-model sim, V_SD 4.5 V, node C 2 Co(tr) + 50 pF winding, R_DS(on) at Tj 100 °C 26 mΩ, R_TIM 1 K/W).
+
+| Load | I wind | edge currents | dead time | cond | ZVS off | diode | incomplete ZVS | sum / switch | ΔTj over heatsink |
+|---|---|---|---|---|---|---|---|---|---|
+| 200 W | 1.1 A | −1.5 A | 50 ns | 0.01 | 0 | 0 | **2.22** (node swings 31 %) | 2.2 W | 3 K |
+| 200 W | | | 150 ns | 0.01 | 0 | 0.00 | 0.02 (93 %) | 0.04 W | 0 |
+| 500 W | 2.6 A | −2.9 A | 100 ns | 0.09 | 0.01 | 0.03 | 0 | 0.12 W | 0 |
+| 2 kW | 10.6 A | −10.6 A | 50 ns | 1.49 | 0.07 | 0.19 | 0 | **1.75 W** | 2 K |
+| 2 kW | | | 150 ns | 1.49 | 0.07 | 0.85 | 0 | 2.41 W | 3 K |
+| 4 kW 400/360 | 25.0 A | −31 / −20 A | 50 ns | 8.28 | 0.61 | 0.83 | 0 | **9.7 W** | 13 K |
+| 4 kW 400/360 | | | 150 ns | 8.28 | 0.61 | 2.78 | 0 | 11.7 W | 16 K |
+
+- **Switches are not the limit**: 1.8–2.4 W per switch at 2 kW continuous, 10–12 W for the 1 s peak (ΔTj 13–16 K
+  over the heatsink even in steady state). Four switches on the two cards: about 8 W at 2 kW.
+- **Dead time is the main knob.** Light load needs about 150 ns (node swing 160 ns at 1.5 A; at 50 ns the switch
+  turns on into 70 % of the bus: 2.2 W per switch at 200 W); at 2–4 kW the node swings in 8–22 ns and every extra ns
+  is body-diode conduction at 4.5 V (+0.7 W per switch at 2 kW, +2 W at 4 kW for 150 ns instead of 50 ns).
+  **Recommend a load-dependent dead time**: about 150 ns below 500 W, 50 ns from 2 kW (or t_dead ≈ Q / |i_edge|
+  + margin, from the current reference). The winding capacitance (50 pF assumed) moves the light-load number.
+- **450/400 V at 2 kW**: secondary edge −2.1 A, node swing 115 ns: still soft at ≥ 100 ns dead time.
+- **Peak current** 31 A (4 kW, 400/360 V) on a soft turn-off: below the card sim's 25 A / 450 V *hard* turn-off
+  case (480 V V_DS max with the likely loop), so V_DS stays well under 520 V.
+- **Gate drive at 140 kHz: 0.184 W per switch** (57 nC × 1.1 × 21 V × f). In R_on / R_off (10R each against 2.5R
+  internal + driver) about 0.07 W per 0603 resistor (0.1 W parts: 68 %; at 200 kHz 97 %). The gate supply's capacity
+  (EP7 transformer, rectifiers, zeners) is not documented: check it delivers ≥ 0.19 W per switch plus the Si8271
+  quiescent at 140 kHz; the STATUS note "≤ 0.14 W per switch" corresponds to 117 kHz.
+- **Split caps**: see the 2026-11-28 section above, 3 per half are enough.
+- **Terminals and leads**: 10.6 A continuous, 25 A for 1 s through M3 terminals and the MID plated hole: well within
+  M3 press-fit ratings (not re-read for 7462810) and the litz (2.36 mm², 4.5 A/mm² at 2 kW).
+- **FPGA phase resolution (Ls 5.8 µH is a high-gain plant)**, power step per count at 140 kHz:
+
+  | clock | counts / period | step | 200 W | 2 kW | 4 kW |
+  |---|---|---|---|---|---|
+  | 100 MHz | 714 | 0.50° | 68 W | 56 W | 41 W |
+  | 200 MHz | 1429 | 0.25° | 34 W | 28 W | 20 W |
+  | 400 MHz (DDR / delay line) | 2857 | 0.13° | 17 W | 14 W | 10 W |
+
+  At 100 MHz one count is 3 % of 2 kW and a third of the 200 W load: the control loop needs phase dithering or a
+  finer phase generator for smooth light-load regulation. The FPGA clock is not in the repo docs (question).
