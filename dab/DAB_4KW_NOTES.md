@@ -265,3 +265,54 @@ Readings:
 
 **Step 5 recommendation (user decides):** keep the MP7109 pair, rewind 26 T 6 + 6 with 0.04 mm litz (≈ 18 W).
 If a size-109 Kool Mµ Ultra 60 or Edge 60 pair is obtainable, 22–26 T 8 + 8 on it saves another 5–6 W.
+
+## 2026-11-28/29: SPICE check of the MICROLITE rewind (step 6, `tools/dab_spice.py`, `tools/spice_lightload.py`)
+
+Target confirmed by the user: **MICROLITE rewind, 26 T, 6 + 6 sectors, 0.04 mm litz, 140 kHz.** `card-rev1` merged
+into `dab-4kw` for the Infineon model (2193edc).
+
+Netlist: two card stages with IMLT65R020M2H_L1 (Infineon v1380, TOLT package and Kelvin pin inside, temp 100 °C),
+card gate drive (+18 / −3 V, R_on 10R + 2.7 driver, R_off variable + 1.0, gate loops 11 / 4 nH), board loop
+2 × 0.71 nH, MLCC row 0.36 µF, split caps 3 + 3 × 0.70 µF / 4.9 mΩ (TDK), DC wires 2 × 18 nH to 940 µF; transformer
+Lm 330 µH, Ls 5.8 µH (50/50), 41 mΩ per winding, 50 pF per winding. Initial state from dab_wave at the run's phase:
+inductor currents set by parallel current sources that switch off at t = 1 ns (the model's charge networks are
+behavioural, so `uic` does not work), split-cap midpoints held by a series source during the operating point. Losses
+per switch = ∫ v_DS i_D over the 4th period (conduction + switching + diode). Results: `out/spice_*.jsonl`.
+
+**Dead time and turn-off delay.** From gate command to V_GS < 4 V the outgoing switch takes **48 ns at R_off 10R**
+(15 ns at 3R3, 10 ns at 2R2). With 50 ns commanded dead time at 2 kW the incoming switch turns on at 134–163 V
+(no ZVS); 100 ns gives full ZVS. The commanded dead time must include this delay.
+
+**R_off (the main finding)**, per switch, dead time 100 ns:
+
+| Case | R_off 10R (card BOM) | 3R3 | 2R2 | V_DS max (10R / 3R3) |
+|---|---|---|---|---|
+| 4 kW 400/360 V primary | 20.2 W | **11.5 W** | 10.4 W | 417 / 426 V |
+| 4 kW 400/360 V secondary | 12.9 W | 8.7 W | 8.4 W | 375 / 377 V |
+| 2 kW 400/400 V primary | 2.5 W | **1.6 W** | | 405 V |
+| 2 kW 400/400 V secondary | 2.8 W | 1.7 W | | 406 V |
+| 2 kW 450/400 V (td 120 ns) primary / secondary | (sec. hard at td 100) | 3.3 / 1.8 W, all ZVS | | 462 V |
+
+- At 10R the channel current falls so slowly that the "ZVS" turn-off at 30 A costs about 85 µJ (the analytic step-4
+  estimate of t_f = 8 ns was optimistic). **Recommend R_off 3R3 on the DAB population** (R_on stays 10R): halves
+  the switch loss, V_DS max rises only 9 V (turn-off is snubbed by C_oss), the turn-off delay drops to 15 ns.
+- With 3R3: 2 kW continuous ≈ 1.6–1.7 W per switch (6.6 W for the four), 4 kW peak 8.7–11.5 W per switch.
+- Turn-off currents: 30 A primary / 19–20 A secondary at 4 kW 400/360 V; 10 A at 2 kW. Split-cap current per half
+  15.4 A rms at 4 kW, 5.6 A at 2 kW (≈ 5.1 / 1.9 A per part: matches the TDK check).
+
+**Light load (single phase shift, fixed dead time), R_off 3R3:**
+
+| Dead time | φ | P out | primary V at turn-on | secondary V at turn-on | loss per switch P / S |
+|---|---|---|---|---|---|
+| 100 ns | 2° | 691 W | 10–17 V (ZVS) | 251 V (hard) | 0.2 / 0.7 W |
+| 150 ns | 1–3° | 491–500 W | about 200 V (node rings back) | −2 V (ZVS) at 2–3° | 2.2 / 0.1 W |
+| 100 ns | 4° (2 kW init) | 714 W | 6–9 V | −2 V | 0.2 / 0.2 W |
+
+- **Below about 500–700 W the power hardly follows φ**: the dead time sets the effective phase (dead-time effect),
+  so the loop cannot regulate small powers with positive φ alone, and no single dead time gives ZVS on both bridges.
+  Losses stay small (≤ 2.3 W per switch); the cost is hard edges (EMI) and controllability.
+- Needed in the firmware, not the transformer: separate primary / secondary dead times scheduled with load,
+  dead-time compensation of the phase (or negative φ), and burst mode or extended phase shift below about 0.5 kW.
+- A lower Lm (fewer turns, or a µ 60 powder core) gives more light-load ZVS current at the cost of core loss; the
+  rewind's 330 µH is at the low-current end.
+- Several low-power runs stopped early in ngspice at reltol 1e-4; reltol 1e-3 converges.
