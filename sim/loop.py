@@ -34,7 +34,8 @@ PARAM = dict(
     L_LOOP_HS="2n", L_LOOP_LS="2n",
     # gate loops from the board (STATUS.md): HS about 20 mm with 2 vias, LS about 8 mm
     L_GH="11n", L_GL="4n",
-    R_ON=10, R_OFF=3.3, R_DRV_ON=2.7, R_DRV_OFF=1.0, V_ON=18, V_OFF=3,
+    R_ON=10, R_OFF=10,        # card BOM since 2d4ebeb (R12 / R22 10R)
+    R_DRV_ON=2.7, R_DRV_OFF=1.0, V_ON=18, V_OFF=3,
 )
 # 20 mOhm device scaled from the 40 mOhm part (Q_G 28 nC, R_G,int 3.4 Ohm): twice the die
 MODEL = (".model SIC VDMOS(Vto=4.5 Kp=18 Rd=12m Rs=2m Rg=1.8 Cgs=2.0n Cgdmax=350p Cgdmin=9p A=0.4 "
@@ -128,6 +129,30 @@ meas tran vbank_min min vbk from=590n to=1200n
 .endc
 .end
 """
+# ---- transistor: Infineon's IMLT65R020M2H model (default) or the earlier generic VDMOS (LOOP_DEVICE=vdmos) --------
+# Infineon's library (reference/infineon_spice/, converted to plain ngspice by sim/pspice2ngspice.py, checked by
+# sim/check_model.py) contains the TOLT package: Ld 1.21, Ls 2.71, Lg 6.80, Lssk 3.66 nH and the Kelvin-source pin.
+# With it, L_LOOP_HS / L_LOOP_LS are the board's share of the commutation loop only (LOOP_SEGMENTS without the two
+# package rows), the drivers return to the Kelvin-source pins, V_GS is measured at the gate / Kelvin pins and V_DS
+# at the die (internal nodes dd / s of the model), as before.
+DEVICE = os.environ.get("LOOP_DEVICE", "infineon")
+INFINEON_LIB = os.path.join(os.path.dirname(HERE), "reference", "infineon_spice", "infineon-coolsic-g2-650v-v1380-ngspice.lib")
+if DEVICE == "infineon":
+    MODEL = f".include {INFINEON_LIB}"
+    for a, b in (("M1 dhd gh sw SIC", "XM1 dhd gh sw kh IMLT65R020M2H_L1"),
+                 ("M2 swd gl sl SIC", "XM2 swd gl sl kl IMLT65R020M2H_L1"),
+                 ("Xgh gph sw ch DRV", "Xgh gph kh ch DRV"), ("Xgl gpl sl cl DRV", "Xgl gpl kl cl DRV"),
+                 ("let vgh = v(gph) - v(sw)", "let vgh = v(gph) - v(kh)"),
+                 ("let vgl = v(gpl) - v(sl)", "let vgl = v(gpl) - v(kl)"),
+                 ("let vdsh = v(dh) - v(sw)", "let vdsh = v(xm1.dd) - v(xm1.s)"),
+                 ("let vdsl = v(sw) - v(sl)", "let vdsl = v(xm2.dd) - v(xm2.s)"),
+                 # the model needs a looser absolute current tolerance (stops at t = 0 otherwise) and small steps
+                 # (abstol 1e-9 / vntol 1e-5 stopped at the LS hard turn-on; 1e-8 / 1e-4 gives the same V_DS to 0.01 V
+                 # as a 20 ps step run)
+                 (".options reltol=1e-4", ".options reltol=1e-4 abstol=1e-8 vntol=1e-4 chgtol=1e-13")):
+        assert a in TEMPLATE, a
+        TEMPLATE = TEMPLATE.replace(a, b)
+
 # One pulse, delayed to 600 ns. The run starts with "uic" (every node without an initial condition at 0 V), which rings
 # for a long time: with the old 100 ns delay and measurements from 90 ns, the start-up ringing was still about 80 V high
 # at 91 ns and was the V_DS maximum in several cases. The pre-window 500 ... 599 ns is now checked to be quiet.
@@ -165,6 +190,10 @@ def run(case, over=None, path=None, wave=None):
                                           ic_bulk="{ILOAD}" if case == "ls" else 0,
                                           wave=f"wrdata {wave} vdsh i(vimh) vdsl i(vimd)\n" if wave else ""))
     out = subprocess.run([NGSPICE, "-b", path], capture_output=True, text=True)
+    if "too small" in out.stdout + out.stderr:       # second try with 20 ps steps
+        net = open(path).read().replace(".tran 0.05n 1200n 0 0.05n uic", ".tran 0.02n 1200n 0 0.02n uic")
+        open(path, "w").write(net)
+        out = subprocess.run([NGSPICE, "-b", path], capture_output=True, text=True)
     if "too small" in out.stdout + out.stderr:
         raise SystemExit(f"ngspice: time step too small in {case} {over}")
     out = out.stdout
@@ -285,13 +314,18 @@ LOOP_SEGMENTS = [  # (name, low, likely, high) in nH, from the table above
     ("h via arrays", 0.05, 0.10, 0.25),
 ]
 LOOP_EST = {k: sum(s[i] for s in LOOP_SEGMENTS) for i, k in ((1, "low"), (2, "likely"), (3, "high"))}
+# board share only (the Infineon model carries its package inductances itself)
+BOARD_EST = {k: sum(s[i] for s in LOOP_SEGMENTS if "package" not in s[0]) for i, k in ((1, "low"), (2, "likely"), (3, "high"))}
+EST = BOARD_EST if DEVICE == "infineon" else LOOP_EST
 
 
 def half(total):
     return f"{total / 2:.2f}n"
 
 
-LIKELY = dict(L_LOOP_HS=half(LOOP_EST["likely"]), L_LOOP_LS=half(LOOP_EST["likely"]))
+LIKELY = dict(L_LOOP_HS=half(EST["likely"]), L_LOOP_LS=half(EST["likely"]))
+LOW = dict(L_LOOP_HS=half(EST["low"]), L_LOOP_LS=half(EST["low"]))
+HIGH = dict(L_LOOP_HS=half(EST["high"]), L_LOOP_LS=half(EST["high"]))
 
 # ---------------------------------------------------------------------------------------------------------------
 # Task 4: impedance at the card's DC node (MLCC row, node mp to cn) seen from the half bridge, switches removed.
@@ -391,17 +425,20 @@ def main():
         return (f"V_GS HS {r['vgh_min']:5.1f} .. {r['vgh_max']:4.1f}, LS {r['vgl_min']:5.1f} .. {r['vgl_max']:4.1f} V")
 
     out = []
-    out.append("SPICE study of the half-bridge card (sim/loop.py). ESTIMATES ONLY, nothing measured. The transistor is a\n"
-               "generic VDMOS scaled from the IMLT65R040M2H data, not Infineon's model; 100 Ohm resistors sit across\n"
+    dev = ("Infineon's IMLT65R020M2H_L1 model (library v1380, converted to ngspice by sim/pspice2ngspice.py; TOLT package\n"
+           "inductances inside the model, drivers on the Kelvin-source pins)" if DEVICE == "infineon" else
+           "generic VDMOS scaled from the IMLT65R040M2H data, not Infineon's model")
+    out.append("SPICE study of the half-bridge card (sim/loop.py). ESTIMATES ONLY, nothing measured. The transistor is\n"
+               f"{dev}; 100 Ohm resistors sit across\n"
                "every power-loop inductance (solver aid); in the LS case the load hangs on its own source Vload, so\n"
                "bus-node figures come from the HS case only. V_DS is at the die: all loop inductance, package included,\n"
                "lies outside the model transistor. V_GS is at the package gate / Kelvin-source pins.\n")
 
     # ---- existing table (400 V, 20 A)
-    out.append("== Base table: 20 A at 400 V ==")
-    for label, over in (("as drawn", None), ("HS gate loop as short as LS (4 nH)", dict(L_GH="4n")),
-                        ("commutation loop 2 x 5 nH", dict(L_LOOP_HS="5n", L_LOOP_LS="5n")),
-                        ("wire pair 2 x 50 nH", dict(L_WIRE="50n"))):
+    out.append(f"== Base table: 20 A at 400 V, R_off {PARAM['R_OFF']} Ohm, board loop likely 2 x {EST['likely'] / 2:.2f} nH ==")
+    for label, over in (("as drawn", LIKELY), ("HS gate loop as short as LS (4 nH)", dict(L_GH="4n", **LIKELY)),
+                        ("board loop high", HIGH),
+                        ("wire pair 2 x 50 nH", dict(L_WIRE="50n", **LIKELY))):
         for case in ("ls", "hs"):
             r = run_tmp(case, over)
             sanity(label, r, (over or {}).get('VBUS', PARAM['VBUS']))
@@ -423,26 +460,28 @@ def main():
         return rows
 
     # ---- task 1
-    out.append("\n== Task 1: worst case, 450 V, R_off 3.3 Ohm ==")
-    out += worst_rows((("loop 2 x 2 nH", dict(L_LOOP_HS="2n", L_LOOP_LS="2n")),
-                       ("loop 2 x 5 nH", dict(L_LOOP_HS="5n", L_LOOP_LS="5n"))))
+    out.append(f"\n== Task 1: worst case, 450 V, R_off {PARAM['R_OFF']} Ohm, board loop low / likely / high ==")
+    out += worst_rows(((f"board low {EST['low']:.1f}n", LOW), (f"board likely {EST['likely']:.1f}n", LIKELY),
+                       (f"board high {EST['high']:.1f}n", HIGH)))
 
     # ---- task 2
     out.append("\n== Task 2: commutation-loop inductance from the layout (estimate; arithmetic in sim/loop.py) ==")
     out.append(f"{'segment':42s} {'low':>6s} {'likely':>7s} {'high':>6s}  nH")
     for name, lo, li, hi in LOOP_SEGMENTS:
         out.append(f"{name:42s} {lo:6.2f} {li:7.2f} {hi:6.2f}")
-    out.append(f"{'total':42s} {LOOP_EST['low']:6.1f} {LOOP_EST['likely']:7.1f} {LOOP_EST['high']:6.1f}")
-    out.append("Package: Infineon TOLT application note, Table 2: L_s 4 nH TOLT ('depending on layout'), 1.5 nH TOLL.")
-    out.append(f"Task 1 rerun with the likely loop (2 x {LOOP_EST['likely'] / 2:.2f} nH):")
-    out += worst_rows(((f"loop likely {LOOP_EST['likely']:.1f}n", LIKELY),))
+    out.append(f"{'total (packages as estimated)':42s} {LOOP_EST['low']:6.1f} {LOOP_EST['likely']:7.1f} {LOOP_EST['high']:6.1f}")
+    out.append(f"{'board only (rows without d / f)':42s} {BOARD_EST['low']:6.1f} {BOARD_EST['likely']:7.1f} {BOARD_EST['high']:6.1f}")
+    out.append("Package, from Infineon's model IMLT65R020M2H_L1: Ld 1.21 nH + Ls 2.71 nH = 3.92 nH per switch in the\n"
+               "commutation loop (Lg 6.80 nH, Lssk 3.66 nH in the gate loop): 7.8 nH for the two packages, at the 'high'\n"
+               "end of the earlier estimate (4.0 nH each). With the likely board share the loop is about "
+               f"{7.84 + BOARD_EST['likely']:.1f} nH.")
 
     # ---- task 3
-    out.append(f"\n== Task 3: R_off sweep, 50 A at 450 V, likely loop 2 x {LOOP_EST['likely'] / 2:.2f} nH ==")
+    out.append(f"\n== Task 3: R_off sweep, 50 A at 450 V, likely board loop 2 x {EST['likely'] / 2:.2f} nH ==")
     out.append("E_off = integral of v_DS(die) * i_D(terminal, C_oss current included) of the switching device from the\n"
                "gate command (855 ns) to the first instant after V_DS has passed the bus voltage at which i_D < 2 % of the\n"
                "load current. Gate lift = max V_GS at the pins of the switch held at -3 V.")
-    for roff in (3.3, 6.8, 10, 15):
+    for roff in (3.3, 6.8, 10, 15, 22):
         for case in ("ls", "hs"):
             r = run_tmp(case, dict(VBUS=450, ILOAD=50, R_OFF=roff, **LIKELY), with_eoff=True)
             sanity(f"R_off {roff} {case}", r, 450)

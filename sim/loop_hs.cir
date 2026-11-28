@@ -18,12 +18,12 @@
 .param L_GH=11n
 .param L_GL=4n
 .param R_ON=10
-.param R_OFF=3.3
+.param R_OFF=10
 .param R_DRV_ON=2.7
 .param R_DRV_OFF=1.0
 .param V_ON=18
 .param V_OFF=3
-.model SIC VDMOS(Vto=4.5 Kp=18 Rd=12m Rs=2m Rg=1.8 Cgs=2.0n Cgdmax=350p Cgdmin=9p A=0.4 Cjo=1.6n M=0.5 Vj=2.5 Is=1e-13 N=3.2 Rb=25m)
+.include /home/jari/dev/hb_power_card-rev1/reference/infineon_spice/infineon-coolsic-g2-650v-v1380-ngspice.lib
 * driver steering diodes: N=0.2 (was 0.02). With a 0.5 mV thermal voltage ngspice collapsed its time step to 1e-17 s
 * around zero diode current in the held-off driver and produced single-point spikes of kilovolts to megavolts (also
 * hundreds of volts on the held-off gate) in the LS case. N=0.2 costs about 0.1 V of gate drive.
@@ -54,9 +54,9 @@ Cref2 cp 0 100p ic={VBUS}
 Lhs mp dh {L_LOOP_HS} ic=0
 * 0 V sources in series with the drains: i(vimh), i(vimd) are the terminal drain currents (C_oss current included)
 Vimh dh dhd 0
-M1 dhd gh sw SIC
+XM1 dhd gh sw kh IMLT65R020M2H_L1
 Vimd sw swd 0
-M2 swd gl sl SIC
+XM2 swd gl sl kl IMLT65R020M2H_L1
 Lls sl cn {L_LOOP_LS} ic={-ILOAD}
 * 100 Ohm across every power-loop inductance: a little loss, and no node is left with inductors only
 Rp1 bp w1 100
@@ -68,9 +68,9 @@ Rp6 mp dh 100
 Rp7 sl cn 100
 Rp8 b2 0 100
 * ---- gate drives (Kelvin source: the return goes to the source node)
-Xgh gph sw ch DRV LG={L_GH}
+Xgh gph kh ch DRV LG={L_GH}
 Rgh0 gph gh 1m
-Xgl gpl sl cl DRV LG={L_GL}
+Xgl gpl kl cl DRV LG={L_GL}
 Rgl0 gpl gl 1m
 Lload sw cn 1m ic={ILOAD}
 Vch ch 0 PULSE(0 1 600n 5n 5n 250n 2u)
@@ -84,15 +84,15 @@ Roff a2 o {R_OFF + R_DRV_OFF}
 Lg gx gp {LG}
 Rpd gp ks 10k
 .ends
-.options reltol=1e-4
+.options reltol=1e-4 abstol=1e-8 vntol=1e-4 chgtol=1e-13
 .tran 0.05n 1200n 0 0.05n uic
 .control
 set noaskquit
 run
-let vgh = v(gph) - v(sw)
-let vgl = v(gpl) - v(sl)
-let vdsh = v(dh) - v(sw)
-let vdsl = v(sw) - v(sl)
+let vgh = v(gph) - v(kh)
+let vgl = v(gpl) - v(kl)
+let vdsh = v(xm1.dd) - v(xm1.s)
+let vdsl = v(xm2.dd) - v(xm2.s)
 let vml = v(mp) - v(cn)
 let vbk = v(cp) - v(cn)
 meas tran vds_hs_pre max vdsh from=500n to=599n

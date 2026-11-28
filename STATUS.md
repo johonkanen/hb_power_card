@@ -3,6 +3,48 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on top.
 
 
+
+## 2026-11-26: loop study rerun with Infineon's IMLT65R020M2H model (Claude Opus 5.5)
+
+The user downloaded Infineon's CoolSiC G2 650 V SPICE library (v1380, `reference/infineon_spice/`). ngspice 47
+rejects it even in PSpice mode; `sim/pspice2ngspice.py` converts it to plain ngspice (syntax only, numbers unchanged,
+node-dependent power bases clamped at 1e-30 against a NaN derivative) and `sim/check_model.py` checks the result:
+R_DS(on) 19.1 mOhm at 18 V / 25 C and 31.3 mOhm at 175 C, V_GS(th) 4.58 V, body diode 3.50 V at 20 A, C_iss 2037 pF,
+C_oss 151 pF, C_rss 11.5 pF at 400 V. Transients need abstol 1e-8, vntol 1e-4 and 50 ps steps (20 ps retry).
+
+`sim/loop.py` now uses this model by default (`LOOP_DEVICE=vdmos` gives the earlier generic VDMOS): the TOLT package
+inductances are inside the model (Ld 1.21 + Ls 2.71 = 3.92 nH per switch in the commutation loop, Lg 6.80 nH,
+Lssk 3.66 nH), so L_LOOP_HS / L_LOOP_LS carry only the board's share (1.0 / 1.4 / 2.2 nH low / likely / high);
+the drivers return to the Kelvin-source pins; V_DS at the die. Default R_off 10R (the BOM). Tables in
+`sim/results.txt`.
+
+| Case (450 V unless noted) | V_DS max | Margin to 520 V |
+|---|---|---|
+| 20 A / 400 V, R_off 10R, likely loop | 422 V | |
+| 50 A, R_off 10R, board loop low / likely / high | 492 / 494 / 498 V | 28 / 26 / 22 V |
+| 25 A, R_off 10R, board loop low / likely / high | 476 / 477 / 479 V | 44 / 43 / 41 V |
+
+R_off sweep, 50 A, likely loop (LS / HS turning off):
+
+| R_off | V_DS max | E_off | Held-off gate lift (from -3 V) |
+|---|---|---|---|
+| 3.3R | 517 / 515 V | 108 / 103 uJ | to -1.0 V |
+| 6.8R | 502 / 499 V | 178 / 173 uJ | to -0.6 V |
+| 10R | 494 / 491 V | 243 / 238 uJ | to -0.3 V |
+| 15R | 486 / 483 V | 344 / 338 uJ | to +0.1 V |
+| 22R | 479 / 476 V | 484 / 477 uJ | to +0.4 V |
+
+Reading: the real device switches more softly than the generic VDMOS (its non-linear C_oss and internal gate
+resistance), so the overshoot is lower although the package inductance is at the high end of the earlier estimate
+(the loop is about 9.3 nH in all). Every R_off from 3.3R up keeps V_DS under 520 V at 50 A / 450 V; 10R costs
+about 2.3 times the turn-off energy of 3.3R. Gate pins stay within -5.9 ... +17.8 V (limits -7 / +23 V). Bus
+resonances unchanged (Q 2.8 ... 4.4). Still estimates: the board loop, the wire pair, the bank under bias.
+
+To verify:
+- R_off: 10R in the BOM is safe on these numbers; 4.7R ... 6.8R would halve E_off with 18 ... 25 V less margin.
+  A decision for the planning session / user after the double-pulse measurement (already on the list).
+
+
 ## 2026-11-23 (late night, 3): gate turn-off resistors 10R (Claude Opus 5.5)
 
 Decision "Fable 2026-11-23" (planning session) from the loop simulation (entry below): **R12 and R22 (R_off) 10R**,
