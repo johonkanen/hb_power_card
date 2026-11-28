@@ -217,3 +217,51 @@ generic-model sim, V_SD 4.5 V, node C 2 Co(tr) + 50 pF winding, R_DS(on) at Tj 1
 
   At 100 MHz one count is 3 % of 2 kW and a third of the 200 W load: the control loop needs phase dithering or a
   finer phase generator for smooth light-load regulation. The FPGA clock is not in the repo docs (question).
+
+## 2026-11-28: FPGA phase resolution settled
+
+User: the phase generator can run at **600 MHz+**, or finer with PLL phase shifting. 600 MHz at 140 kHz: 4286
+counts, 0.084° per count, about 9 W per count at 2 kW. No longer a limit.
+
+## 2026-11-28: material comparison in the same size (step 5, `tools/materials.py`, `tools/mat_sweep.py`)
+
+Candidates: MKF powder materials on MKF shape T 57/35/14, 2 stacked (Magnetics' nearest real size is "109":
+58.0 mm OD × 14.9 mm high per core, e.g. Kool Mµ 0077109A7 at DigiKey; 0.8 mm more OD than the MP7109, height
+inside the envelope). Lm from MKF (25 °C), core loss from MKF iGSE with the square voltage, leakage from the FD table
+(µ independent). Same sweep and feasibility rules as step 3 (4 kW at ≤ 60° at 400/360 V, ZVS at 200 W, ≤ 3 layers at
+the ID), 1875 × 0.04 litz. Results `out/mat_sweep.jsonl.gz` (5832 points).
+
+Cross-check: MKF with the custom MICROLITE material gives 6.4 W at 26 T / 140 kHz against 9.1 W from the bulletin
+formula, because MKF's geometric Ae is 28 % larger than the datasheet Ac. The MICROLITE rows below use the bulletin
+formula with the datasheet Ac (conservative); by MKF's area they would be about 3 W lower.
+
+Best design per material, **2 kW continuous loss** (core + copper) at 100 / 140 / 200 kHz:
+
+| Material (µ) | 100 kHz | 140 kHz: N, sectors, Ls, Lm, core + Cu = total | 200 kHz |
+|---|---|---|---|
+| **Kool Mµ Ultra 60** | 11.5 W | 22 T, 8+8, 3.2 µH, 76 µH, 3.9 + 7.8 = **11.8 W** | 12.6 W |
+| Edge 60 | 13.5 W | 26 T, 8+8, 4.3 µH, 107 µH, 4.3 + 9.1 = 13.4 W | 13.4 W |
+| Kool Mµ Hƒ 125 | 14.0 W | 26 T, 8+8, 4.3 µH, 223 µH, 5.2 + 9.0 = 14.2 W | 14.6 W |
+| Edge 125 | 14.7 W | 28 T, 8+8, 4.9 µH, 258 µH, 4.6 + 9.6 = 14.2 W | 14.0 W |
+| MPP 60 | 14.8 W | 28 T, 8+8, 4.9 µH, 124 µH, 5.2 + 9.8 = 14.9 W | 15.4 W |
+| Kool Mµ Hƒ 60 | 14.6 W | 26 T, 8+8, 4.3 µH, 107 µH, 5.9 + 9.1 = 15.0 W | 15.6 W |
+| Kool Mµ 125 | 16.0 W | 30 T, 8+8, 5.5 µH, 296 µH, 6.1 + 10.4 = 16.4 W | 17.3 W |
+| MPP 125 | 16.6 W | 32 T, 8+8, 6.2 µH, 335 µH, 5.9 + 11.1 = 17.0 W | 17.7 W |
+| **MICROLITE 245 (in hand)** | 19.3 W | 26 T, 6+6, 5.8 µH, 330 µH, 9.1 + 9.1 = **18.2 W** | 17.7 W |
+| present build (20 T 4+4, 0.1 litz) | | 17.4 + 15.3 = 32.7 W | |
+
+Readings:
+- **The big gain is the rewind** (turns, sectors, finer litz): 33 → 18 W on the core in hand. A material change adds
+  another 4–6 W (18 → 12–14 W), less if the MICROLITE's real loss is nearer MKF's number.
+- **Low-µ powders win by running more magnetising current**: Lm 76–110 µH gives ZVS with margin (light-load edge
+  −2.5…−3.2 A instead of −1.46 A), costs a little idle conduction (Im 4.7 A peak at 76 µH) but frees the turns count
+  from the ZVS limit. Their losses are nearly flat 100–200 kHz.
+- All powder optima use 8 + 8 sectors (the sweep's maximum): 16 P/S boundaries, each needing the P↔S insulation.
+- With the gap pad (nominal network) the core runs about 28 K over the heatsink on the rewound MICROLITE and about
+  19 K with Kool Mµ Ultra 60: both comfortable, so the material change is optional.
+- **Availability not confirmed**: Kool Mµ is listed at DigiKey in size 109 (0077109A7); Kool Mµ Ultra and Edge were
+  found only in smaller sizes in a quick search. Check Magnetics' size-109 part numbers (Ultra, Edge, Hƒ) before
+  choosing. MKF's powder loss data are Magnetics' catalog fits (sine, 25 °C).
+
+**Step 5 recommendation (user decides):** keep the MP7109 pair, rewind 26 T 6 + 6 with 0.04 mm litz (≈ 18 W).
+If a size-109 Kool Mµ Ultra 60 or Edge 60 pair is obtainable, 22–26 T 8 + 8 on it saves another 5–6 W.
