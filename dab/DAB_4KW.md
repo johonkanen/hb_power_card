@@ -51,8 +51,8 @@ layers.
 
 Conditions: 140 kHz, 6 P + 6 S sectors, 4° gap (expected with the tape between P and S at every boundary; the
 3 layers add about 1° at the ID). Ls includes 0.5 µH of leads. Loss is at 2 kW and 400/400 V, copper at 100 °C.
-The ODs are assumed: 3000 × 0.04 is the 4 mm wire, the others are the "about 3.4 mm" ones [user, unconfirmed per
-wire]. Data: `out/sweep_stock.jsonl`.
+ODs: 3000 × 0.04 is the 4 mm wire [user]; the other three are taken as "about 3.4 mm" [user]. Data:
+`out/sweep_stock.jsonl`.
 
 | Wire | Cu | Turns | Layers at the ID / wire fill of the hole | Ls (gap 2° / 4° / 6°) | Phase at 4 kW 400/360 V | Core + DC + proximity = loss at 2 kW |
 |---|---|---|---|---|---|---|
@@ -274,7 +274,6 @@ Instruments: LCR meter at 100 kHz (and 140 kHz if available), 0.5–1 V; millioh
 
 ## 7. Still needed from the user
 
-- **Wire ODs**: confirm that 3000 × 0.04 is the 4 mm wire and 1500 × 0.05 is about 3.4 mm (§2.0).
 - **Tape and sleeving**: the type, thickness and dielectric strength per layer, to check the 3-layer barrier against
   the reinforced test voltage (§3).
 - **Built-unit calibration**: an LCR Lsc / Lm measurement when it is out, or a phase / power / bus-voltage reading at

@@ -342,7 +342,7 @@ User: the litz has **no reinforced jacket** (silk served). Construction:
 4. Leads out in sleeves, one final tape layer.
 5. Possibly vacuum varnish.
 
-Stock: **952 × 0.07, 1500 × 0.05, 1500 × 0.04, 3000 × 0.04** (silk served); ODs "4 mm" and "about 3.4 mm". The
+Stock: **952 × 0.07, 1500 × 0.05, 1500 × 0.04, 3000 × 0.04** (silk served); ODs "4 mm" (3000 × 0.04, confirmed by the user) and "about 3.4 mm" (the others). The
 frequency can go up if needed.
 
 - **ID fill** (nested layers, cased ID 37.44 mm): 3.4 mm wire, 26 T: 2 layers, 43 %. 4.0 mm wire, 26 T: 3 layers,
