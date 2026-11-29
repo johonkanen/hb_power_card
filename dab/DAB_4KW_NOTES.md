@@ -363,3 +363,11 @@ frequency can go up if needed.
 - **Insulation**: the tape is the only P ↔ S barrier; the silk counts for nothing. Lead exits need sleeves buried
   under the 3 layers, and P and S exits on opposite sides. Hipot before varnishing. Expect P–S capacitance of
   50–300 pF [est], more after varnish.
+
+### Tape (user 2026-11-29)
+
+3 layers of Kapton 0.05 mm, or Mylar, whichever fits. Working voltage 450 V DC, OVC II, > 300–600 V band:
+reinforced test 3510 V rms 5 s, impulse 6400 V (IEC 61010-1 Table K.5 via TI SLLA563 §5.5). Thin-sheet rule: any 2 of
+3 layers pass the reinforced test voltage; no minimum DTI. 0.05 mm polyimide tape 4–6 kV per layer typ [est] →
+2.3–3.4× on paper. Kapton chosen for class H (worst-case tape on core 125–135 °C with a 70–80 °C heatsink [est]);
+PET class B has no temperature margin. Hipot 3.51 kV rms 5 s / 5.0 kV DC before and after varnish.

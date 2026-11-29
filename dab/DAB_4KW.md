@@ -80,7 +80,9 @@ ODs: 3000 × 0.04 is the 4 mm wire [user]; the other three are taken as "about 3
   barrier (§3).
 - **Length per winding**: 26 turns × 91 mm + 5 crossovers × about 25 mm + 2 leads (length to the card terminals) ≈
   **2.5 m + leads**. Primary turns are slightly longer because they sit on the tape.
-- **Tape**: polyester or polyimide transformer tape with a stated dielectric strength, 12–19 mm wide (§3).
+- **Tape**: **polyimide (Kapton) 0.05 mm**, 3 layers [user], silicone adhesive, 12–19 mm wide; with a datasheet
+  breakdown of ≥ 4 kV per layer (§3). Mylar (PET) 0.05 mm passes the voltage too but is the second choice (130 °C
+  class, §3).
 - **Sleeving** for all four leads, rated for the voltage (§3).
 - A fine marker, and a short heavy shorting strap for the measurements.
 
@@ -142,10 +144,25 @@ the usual thin-sheet way to build reinforced insulation. It does not depend on t
 is not traded against insulation.
 
 What has to hold:
-- **The tape.** For reinforced insulation from thin sheets, IEC 61010-1 asks that any two of the three layers
-  together withstand the reinforced test voltage. Check the tape's dielectric strength per layer against the
-  test-voltage table for this working voltage (450 V DC bus, mains-derived) and category. Use a tape rated for the
-  temperature: the core runs about 28 K over the heatsink at 2 kW (up to 55 K) [est].
+- **The tape: 3 layers of 0.05 mm Kapton [user]. It passes the voltage on datasheet values.**
+  - Working voltage 450 V DC (mains-derived bus, OVC II) falls in the > 300–600 V band. The reinforced test voltage
+    is **3510 V rms for 5 s** (≈ 5.0 kV DC), impulse 6400 V peak (IEC 61010-1 Table K.5, as reproduced in TI SLLA563
+    §5.5; values to be checked against the standard itself).
+  - Thin-sheet rule (IEC 61010-1 6.7.2.2.2 [from memory, check the clause]): with 3 or more layers, any 2 together must
+    pass the reinforced test voltage, and the minimum distance through insulation (0.6 mm at 600 V) does not apply.
+    3 × 0.05 mm = 0.15 mm is therefore fine only as separate sheets, not as one solid layer.
+  - 0.05 mm polyimide tape has a datasheet breakdown of about 4–6 kV per layer (typ, flat, new) [est, typical
+    catalogue values]; 2 layers then give about 8–12 kV against 3.51 kV needed: 2.3–3.4× on paper. Stretching over the
+    toroid edges, wrinkles and pinholes eat into that, so take a tape whose datasheet says ≥ 4 kV per layer and keep
+    the overlap at ≥ 50 % so every point has 3 layers.
+  - **Kapton, not Mylar**, is the pick for temperature: polyimide is class H (180 °C), PET is class B (130 °C). The core
+    runs 18–55 K over the heatsink [est]; with a 70–80 °C heatsink the worst case reaches 125–135 °C at the tape on
+    the core. PET would also pass the voltage (0.05 mm PET tape is typically 4–5 kV per layer [est]) but has no margin
+    on temperature. Check that the tape's adhesive is compatible with the varnish if you varnish (silicone adhesive is
+    the safe choice; acrylic can soften in solvent varnish).
+  - Proof: (a) on flat samples, 2 layers of the tape between two electrodes at 3.51 kV rms 5 s (type check of the
+    tape); (b) the finished winding P ↔ S + core at 3.51 kV rms 5 s or 5.0 kV DC (§6). Partial discharge is not an
+    issue at 450 V DC working.
 - **3 layers everywhere**, including the OD, over the S crossovers and over the edges of the S sectors. The P turns
   press hardest at the sector edges.
 - **Lead exits** are where creepage applies, because the tape is continuous everywhere else:
@@ -246,8 +263,9 @@ Instruments: LCR meter at 100 kHz (and 140 kHz if available), 0.5–1 V; millioh
    - Coupling check: k = √(1 − Lsc / L_P) ≈ 0.990.
    - **P–S capacitance**: LCR between the two shorted windings, 50–300 pF expected [est]. Measure again after
      varnishing.
-   - **Hipot** the tape barrier (P to S and core) at the test voltage the tape was chosen for (§3), before varnishing,
-     so a bad wrap can still be redone.
+   - **Hipot** the tape barrier (P shorted to S shorted + core) at **3.51 kV rms for 5 s or 5.0 kV DC** (§3), before
+     varnishing, so a bad wrap can still be redone. Ramp up over a few seconds; a DC tester avoids the capacitive
+     current of the 50–300 pF. Repeat after varnishing.
 4. **Tuning window**: transformer Lsc **4.5–7.0 µH**, so that the total with leads is 5.0–7.5 µH. Above about 7.5 µH,
    4 kW at 400/360 V needs more than 60°. Below about 4.5 µH nothing breaks, but the phase gain rises.
    - Under the tape the secondary is fixed, so **tune with the primary turns only**.
@@ -274,8 +292,9 @@ Instruments: LCR meter at 100 kHz (and 140 kHz if available), 0.5–1 V; millioh
 
 ## 7. Still needed from the user
 
-- **Tape and sleeving**: the type, thickness and dielectric strength per layer, to check the 3-layer barrier against
-  the reinforced test voltage (§3).
+- **Tape datasheet**: the exact tape (breakdown per layer, adhesive), to confirm the ≥ 4 kV per layer assumed in §3.
+  Kapton 0.05 mm, 3 layers, is set [user].
+- **Sleeving**: type and voltage rating (§3).
 - **Built-unit calibration**: an LCR Lsc / Lm measurement when it is out, or a phase / power / bus-voltage reading at
   ≥ 1.5 kW for `ls_from_phase.py` now. The latter would also show whether 4 kW has actually been reached at 140 kHz.
 - **Firmware**: the dead time used now (per bridge?), and whether the dead time can be scheduled with load.
