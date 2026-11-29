@@ -1,4 +1,4 @@
-"""Step 7: MAS JSON of the recommended design (MICROLITE rewind, 26 T : 26 T, 6 P + 6 S sectors, 1875 x 0.04 litz).
+"""Step 7: MAS JSON of the recommended design (MICROLITE rewind, 26 T : 26 T, 6 P + 6 S sectors, 1500 x 0.05 litz).
 
 MKF's winder cannot place sector windings on a toroid (plan section 5), so the coil is built here by hand:
 - 12 sectors on a 30 deg pitch, P at 0, 60, ... 300 deg, S at 30, 90, ... 330 deg (sector centres);
@@ -7,10 +7,11 @@ MKF's winder cannot place sector windings on a toroid (plan section 5), so the c
   the 5th turn on a third layer; outside diameter: one layer, turns spread over the sector's 28 deg;
 - every turn's coordinates (ID position) / additionalCoordinates (OD position) / rotation follow MKF's toroid
   convention as produced by PyOpenMagnetics' own wind() (cartesian, metres, rotation in degrees).
-The core is the custom MKF core of mkf_mp7109.py. The wire is MKF's Elektrisola 1000 x 0.04 litz entry changed to
-1875 strands and 3.4 mm jacketed OD [est]. Operating points: 2 kW 400/400 V and 4 kW 400/360 V at 140 kHz from
+The core is the custom MKF core of mkf_mp7109.py. The wire is MKF's Elektrisola 1000 x 0.05 double-served litz entry
+changed to 1500 strands, 3.4 mm OD (user stock, silk served; OD from the user's "about 3.4 mm" [est]).
+The P <-> S barrier is 3 layers of tape (user construction), not described in the coil. Operating points: 2 kW 400/400 V and 4 kW 400/360 V at 140 kHz from
 dab_wave (winding voltages ±V/2 and currents, both into the dotted terminal: i1 + i2 = magnetising current; Lm 330 uH hot,
-Ls 5.84 uH incl. 0.5 uH leads).
+Ls 6.34 uH incl. 0.5 uH leads: 4 deg sector gap with the tape between the windings).
 MKF checks printed at the end: its inductance matrix (Lm) and its leakage, which for this toroid is not trusted
 (see DAB_4KW.md section 4).
 
@@ -39,14 +40,14 @@ GAP = 2.0
 D = 3.4e-3
 TURNS = [5, 4, 4, 5, 4, 4]
 F = 140e3
-LS, LM = 5.837e-6, C.lm_of_turns(N, 100.0)
+LS, LM = 6.34e-6, C.lm_of_turns(N, 100.0)
 OUT = os.path.join(os.path.dirname(__file__), "..", "mas", "dab_4kw_microlite_26t_6s6.json")
 
 
 def wire():
-    w = copy.deepcopy(P.find_wire_by_name("Litz 1000x0.04 - Grade 1 - Single Served"))
-    w["name"] = "Litz 1875x0.04 jacketed (custom, reinforced-insulated jacket assumed, OD 3.4 mm est)"
-    w["numberConductors"] = 1875
+    w = copy.deepcopy(P.find_wire_by_name("Litz 1000x0.05 - Grade 1 - Double Served"))
+    w["name"] = "Litz 1500x0.05 silk served (user stock, OD about 3.4 mm)"
+    w["numberConductors"] = 1500
     w["outerDiameter"] = {"nominal": D}
     return w
 
@@ -134,7 +135,7 @@ def build():
         "name": "DAB transformer with integrated series inductance (sector-wound toroid)",
         "magnetizingInductance": {"nominal": LM},
         "turnsRatios": [{"nominal": 1.0}],
-        "leakageInductance": [{"nominal": LS - 0.5e-6, "minimum": 4.5e-6, "maximum": 6.0e-6}],
+        "leakageInductance": [{"nominal": LS - 0.5e-6, "minimum": 4.5e-6, "maximum": 7.0e-6}],
         "insulation": {"standards": ["IEC 61010-1"], "insulationType": "Reinforced", "pollutionDegree": "P2",
                        "overvoltageCategory": "OVC-II", "altitude": {"maximum": 2000}, "mainSupplyVoltage":
                        {"nominal": 230}, "cti": "Group IIIA"},

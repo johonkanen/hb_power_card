@@ -332,3 +332,34 @@ per switch = ∫ v_DS i_D over the 4th period (conduction + switching + diode). 
 - **`ls_from_phase.py`**: total series L from a running point (P, φ, V1, V2) with dab_wave. 2000 W at 14.55°
   400/400 V gives 5.83 µH. The plain formula reads about 9 % low (split-cap ripple). For the built unit (N = 20),
   "10 µH" would show as about 29° at 2 kW 400/400 V, the FD estimate of 5.8 µH as about 14.5°.
+
+## 2026-11-29 (later): user's construction and wire stock
+
+User: the litz has **no reinforced jacket** (silk served). Construction:
+1. Secondary sectors directly on the core.
+2. **3 layers of tape**.
+3. Primary in the free sectors on top of the tape.
+4. Leads out in sleeves, one final tape layer.
+5. Possibly vacuum varnish.
+
+Stock: **952 × 0.07, 1500 × 0.05, 1500 × 0.04, 3000 × 0.04** (silk served); ODs "4 mm" and "about 3.4 mm". The
+frequency can go up if needed.
+
+- **ID fill** (nested layers, cased ID 37.44 mm): 3.4 mm wire, 26 T: 2 layers, 43 %. 4.0 mm wire, 26 T: 3 layers,
+  59 % (does not fit); 24 T: 2 layers plus 2 turns, 55 %; 22 T: 2 layers, 50 %.
+- **FD at d = 4.0 mm**, 6 pairs: 7.73 / 8.46 / 9.44 nH/N² at 2 / 4 / 6°; 5 pairs: 9.66 / 10.46 / 11.48. At
+  d = 3.4 mm, 6 pairs, 4°: 6.34 µH incl. leads at 26 T (`out/sweep_4mm.jsonl`, `out/sweep_stock.jsonl`).
+- **Stock wires, 140 kHz, 6+6, 4° gap, 2 kW**:
+  - 1500 × 0.05, 26 T: **18.9 W**
+  - 1500 × 0.04, 26 T: 19.8 W
+  - 952 × 0.07, 26 T: 23.4 W
+  - 3000 × 0.04 (4 mm), 24 T: **18.1 W**; 22 T: 20.2 W
+- **Frequency**: 3000 × 0.04 at 22 T gives 18.5 W at 160 kHz and 17.5 W at 180 kHz. 1500 × 0.05 gains < 0.5 W.
+  Not worth the extra switching and gate loss or the worse light-load dead-time share. 140 kHz stays.
+- **Thermal** with the tape build (silk 0.1 mm, 3 tape layers under P, 1 over the pad face) [est]: core 27 K over the
+  heatsink nominal (18–55 K), about 23 K varnished. The pad still dominates.
+- **Recommendation**: 1500 × 0.05, 26 T, 6+6, 140 kHz. Ls 6.3 µH incl. leads, 42° at 4 kW 400/360 V. The report and
+  the MAS (`mas_design.py`, 1500 × 0.05, Ls 6.34 µH) are updated.
+- **Insulation**: the tape is the only P ↔ S barrier; the silk counts for nothing. Lead exits need sleeves buried
+  under the 3 layers, and P and S exits on opposite sides. Hipot before varnishing. Expect P–S capacitance of
+  50–300 pF [est], more after varnish.

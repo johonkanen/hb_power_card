@@ -117,6 +117,11 @@ def litz(name):
         "300x0.1": (300, 0.10e-3),
         "600x0.071": (600, 0.071e-3),
         "1875x0.04": (1875, 0.04e-3),
+        "4000x0.04": (4000, 0.04e-3),      # upper bound for the 4 mm OD unjacketed litz (user 2026-11-29) [est]
+        "952x0.07": (952, 0.07e-3),        # user stock 2026-11-29, silk served
+        "1500x0.05": (1500, 0.05e-3),
+        "1500x0.04": (1500, 0.04e-3),
+        "3000x0.04": (3000, 0.04e-3),
     }
     n, d = table[name]
     rb = math.sqrt(n * d * d / 0.55) / 2           # copper packing in the bundle ~0.55 incl. strand enamel [est]

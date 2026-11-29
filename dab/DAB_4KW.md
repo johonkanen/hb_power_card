@@ -17,34 +17,72 @@ Target (user): **2 kW continuous, ≥ 4 kW for 1 s**, on the existing half-bridg
 |---|---|---|
 | Turns P : S | about 20 : 20 [user] | **26 : 26** |
 | Sectors | 4 P + 4 S alternating [user] | **6 P + 6 S alternating, 30° pitch** |
-| Wire | litz 300 × 0.1 mm [user] | **litz 1875 × 0.04 mm** (2.36 mm² Cu), reinforced-insulated jacket (§3) |
+| Wire | litz 300 × 0.1 mm [user] | **litz 1500 × 0.05 mm** (2.95 mm² Cu, silk served, about 3.4 mm, user stock); P ↔ S barrier: 3 layers of tape (§3) |
 | Lm (25 °C / 100 °C) | 174 / 195 µH [DS A_L] | **294 / 330 µH** [DS A_L; MKF 299 µH at 25 °C] |
-| Leakage Lsc, transformer only | 5.8 µH tight sectors … 9.2 µH with 20° gaps [FD]; "about 10 µH" believed [user] | **5.3 µH** (range 4.8–6.2) [FD] |
-| Series L incl. leads | — | **5.8 µH** (leads 0.5 µH [est]) |
-| Phase at 4 kW, 400/400 V and 400/360 V | not reachable if 10 µH is real | **32° / 37°** |
-| Winding current 2 kW / 4 kW (rms) | 10.6 / 25 A | 10.6 / 25 A (31 A peak) |
+| Leakage Lsc, transformer only | 5.8 µH tight sectors … 9.2 µH with 20° gaps [FD]; "about 10 µH" believed [user] | **5.8 µH** at the expected 4° gap (5.3–6.5 µH for 2–6°) [FD] |
+| Series L incl. leads | — | **6.3 µH** (leads 0.5 µH [est]) |
+| Phase at 4 kW, 400/400 V and 400/360 V | not reachable if 10 µH is real | **37° / 42°** (60° limit reached at about 7.5 µH) |
+| Winding current 2 kW / 4 kW (rms) | 10.6 / 25 A | 10.7 / 25.6 A (31.5 A peak) |
 | B_pk at ±200 V | 0.087 T | **0.067 T** (B_sat 1.56 T [DS]) |
-| Loss at 2 kW: core + copper | 17.4 + 15.3 = **33 W** | 9.1 + 9.1 = **18 W** (range 14–23 W) |
-| Core over heatsink (gap pad, nominal) | 56 K | **28 K** (range 19–55 K) |
+| Loss at 2 kW: core + copper | 17.4 + 15.3 = **33 W** | 9.1 + 9.8 = **19 W** (range 15–24 W) |
+| Core over heatsink (gap pad, nominal) | 56 K | **27 K** (18–55 K); about 23 K varnished |
 | Light-load ZVS from Lm (400/400 V) | edge −1.8 A | edge −1.46 A (meets 2 Q_oss in 150 ns) |
 
 Why this design: the field model shows the leakage is set only by the sector layout and the winding build, not by
 the core (< 1 % for µ 20…260). More turns cut the core loss (B ∝ 1/N, loss ∝ B^2.6) but raise leakage ∝ N², so
 more sectors are needed to stay at about 6 µH. Light-load ZVS from the magnetising current caps the turns at 26 at
-140 kHz (step 3). The fine strands remove most of the proximity loss (0.1 mm strands: 13 W; 0.04 mm: 2 W at 26 T).
+140 kHz (step 3). Fine strands remove most of the proximity loss: at 26 T it is 13 W with 0.1 mm strands, 9.7 W with 0.07 mm, 4.1 W
+with 0.05 mm and 1.8 W with 0.04 mm.
 
 ## 2. Winding instructions
+
+**Construction (user 2026-11-29).** The litz is silk served with no insulating jacket, so the P ↔ S barrier is
+tape:
+1. Wind the **secondary sectors directly on the core**.
+2. Wrap **3 layers of tape** over the whole core and the secondary.
+3. Wind the **primary into the free sectors**, on top of the tape.
+4. Bring the leads out in **sleeves** and finish with **one layer of tape**.
+5. Optionally, vacuum-impregnate with varnish.
+
+The core counts as secondary side: the secondary touches it, and the primary is separated from it by the 3 tape
+layers.
+
+### 2.0 Wire choice (user stock 2026-11-29: 952 × 0.07, 1500 × 0.05, 1500 × 0.04, 3000 × 0.04, all silk served)
+
+Conditions: 140 kHz, 6 P + 6 S sectors, 4° gap (expected with the tape between P and S at every boundary; the
+3 layers add about 1° at the ID). Ls includes 0.5 µH of leads. Loss is at 2 kW and 400/400 V, copper at 100 °C.
+The ODs are assumed: 3000 × 0.04 is the 4 mm wire, the others are the "about 3.4 mm" ones [user, unconfirmed per
+wire]. Data: `out/sweep_stock.jsonl`.
+
+| Wire | Cu | Turns | Layers at the ID / wire fill of the hole | Ls (gap 2° / 4° / 6°) | Phase at 4 kW 400/360 V | Core + DC + proximity = loss at 2 kW |
+|---|---|---|---|---|---|---|
+| **1500 × 0.05** | 2.95 mm² | **26** | 2 / 43 % | 5.8 / **6.3** / 7.0 µH | 42° | 9.1 + 5.7 + 4.1 = **18.9 W** |
+| 1500 × 0.04 | 1.88 mm² | 26 | 2 / 43 % | 5.8 / 6.3 / 7.0 µH | 42° | 9.1 + 8.9 + 1.8 = 19.8 W |
+| 952 × 0.07 | 3.66 mm² | 26 | 2 / 43 % | 5.8 / 6.3 / 7.0 µH | 42° | 9.1 + 4.6 + 9.7 = 23.4 W |
+| **3000 × 0.04** (4 mm) | 3.77 mm² | **24** | 2 plus 2 turns on a third / 55 %: tight, litz squashes | 5.0 / **5.4** / 5.9 µH | 33° | 11.1 + 4.2 + 2.8 = **18.1 W** |
+| 3000 × 0.04 (4 mm) | 3.77 mm² | 22 | 2 / 50 % | 4.2 / 4.6 / 5.1 µH | 26° | 13.8 + 3.8 + 2.6 = 20.2 W |
+| 3000 × 0.04 (4 mm) | 3.77 mm² | 26 | 3 / 59 %: **does not fit** (about 15 mm of hole left before tape) | | | 16.8 W |
+
+- **Recommended: 1500 × 0.05, 26 turns.** It goes in two easy layers at the ID, and every number below is for it.
+- **Equal alternative: 3000 × 0.04, 24 turns**, 4 turns in every sector: 0.8 W lower, but tight in the hole. If it
+  won't go in, use 22 turns (4-4-3-4-4-3 per winding, 20.2 W).
+- 1500 × 0.04 is 1 W worse (less copper). **Do not use 952 × 0.07**: its proximity loss is 9.7 W.
+- **Higher frequency is not needed.** For 3000 × 0.04, 22 T goes 20.2 → 18.5 → 17.5 W at 140 → 160 → 180 kHz,
+  only as good as 24 T at 140 kHz. It costs about 30 % more switching and gate loss (gate 0.24 W per switch at
+  180 kHz), and dead time takes a larger share of each period, which makes the light-load problem worse. With
+  1500 × 0.05, higher f gains under 0.5 W.
+- Fewer turns help light-load ZVS slightly: the edge current is −1.54 A at 24 T against −1.47 A at 26 T.
 
 ### 2.1 Materials
 - **Core**: 2 × MP7109MDGC stacked, glued or taped as now (the stack is the core: 30.6 mm high, 57.2 mm OD,
   37.4 mm ID cased [DS]).
-- **Wire**: litz 1875 × 0.04 mm (or the nearest stock: 1500–2000 × 0.04 changes copper loss by ±10 %), with an
-  **extruded jacket rated as reinforced insulation** (triple-insulated litz of the TIW kind; check the maker's
-  IEC 61558 / 62368-1 or UL certificate and voltage). Jacketed OD **≤ 3.4 mm** is what the layout assumes. If the
-  litz only has basic insulation, read §3 before winding.
+- **Wire**: litz 1500 × 0.05 mm, silk served, about 3.4 mm (§2.0). The silk is not insulation; the tape is the
+  barrier (§3).
 - **Length per winding**: 26 turns × 91 mm + 5 crossovers × about 25 mm + 2 leads (length to the card terminals) ≈
-  **2.5 m + leads**. Copper about 66 g per winding.
-- Polyimide or glass-cloth tape (12 mm), a fine marker, a short heavy shorting strap for the measurements.
+  **2.5 m + leads**. Primary turns are slightly longer because they sit on the tape.
+- **Tape**: polyester or polyimide transformer tape with a stated dielectric strength, 12–19 mm wide (§3).
+- **Sleeving** for all four leads, rated for the voltage (§3).
+- A fine marker, and a short heavy shorting strap for the measurements.
 
 ### 2.2 Layout
 Mark 12 sector centres every 30° on the outside cylinder and on the face that will **not** touch the gap pad:
@@ -57,8 +95,9 @@ Mark 12 sector centres every 30° on the outside cylinder and on the face that w
 Each winding: 5 + 4 + 4 + 5 + 4 + 4 = 26. The 5-turn sectors sit opposite each other (P at 0° / 180°, S at
 90° / 270°) to keep the field symmetric.
 
-Each sector may use its 30° pitch minus the gap to the neighbours. **Keep the gaps as small as the wire allows
-(target ≈ 2°, i.e. neighbouring sectors nearly touching)**: this is the layout the leakage prediction is for.
+Each sector may use its 30° pitch minus the gap to the neighbours. **Keep the gaps as small as the wire and the
+tape allow**: the secondary sectors exactly on their marks and compact, and the primary turns pressed against the
+tape on both sides of their gap. The prediction is for 2–6° (Ls 5.8–7.0 µH including leads).
 - **Inside diameter**: the 28° arc at the ID holds 2 turns side by side. Lay turns 1–2 on the core, 3–4 nested on top,
   and in the 5-turn sectors turn 5 on a third layer in the middle. Do not let a sector creep sideways at the ID.
 - **Outside diameter**: one layer, turns spread evenly over the sector (4 turns fill about 14 mm of the 15 mm
@@ -66,45 +105,71 @@ Each sector may use its 30° pitch minus the gap to the neighbours. **Keep the g
 - **Faces**: radial, turns fanned evenly between the ID and OD positions.
 
 ### 2.3 Order and direction
-1. **Primary first.** Start at P1 (0°), leaving the lead length free. Wind 5 turns in one sense, for example passing
-   through the hole from the front and returning over the OD, moving clockwise seen from the front.
-2. **Crossover** to P2 along the outside cylinder, close to the core, over the empty S1 position. Wind P2 in the
-   **same sense**, and continue the same way to P6. The finish lead leaves at the end of P6 (about 314°), next to the
-   start lead (about −14°). Tape each sector at the OD with one turn of tape.
-3. **Secondary.** Start at S1 (30°) and wind S1…S6 the same way and in the same sense. The S turns pass over the P
-   crossovers at the OD. With reinforced-jacketed litz this contact is allowed. With anything less it is not (§3).
-4. Mark the dots: the start of P1 and the start of S1 are like ends (same sense). Each start goes to its card's
+1. **Secondary first, directly on the core.**
+   - Slide the start-lead sleeve onto the wire and let the sleeve end sit on the core at the start of S1. It will end
+     up under the 3 tape layers.
+   - Start at S1 (30°). Wind 5 turns in one sense: for example, pass through the hole from the front and return over
+     the OD, moving clockwise seen from the front.
+2. **Crossovers** to S2 along the outside cylinder, close to the core, over the empty P position. Wind S2 in the
+   **same sense**, and continue the same way to S6.
+   - The finish lead leaves at the end of S6, next to the start lead. Sleeve it the same way.
+   - Tape each sector at the OD with one turn of tape to hold it.
+   - Measure L_S now (§6 step 2).
+3. **3 layers of tape over everything.**
+   - At least 3 tape thicknesses everywhere. Check this at the **OD and over the crossovers**: a tape wrap on a toroid
+     overlaps a lot at the ID and little at the OD.
+   - Run the tape over the S lead sleeves so the sleeve ends are buried under all 3 layers.
+   - No bare core or secondary may show in the free P sectors.
+4. **Primary into the free sectors, on the tape.**
+   - Start at P1 (0°) and wind P1…P6 in the **same sense** as the secondary, with crossovers along the OD on top of the
+     tape. The P crossovers pass over the S sectors, and the tape separates them.
+   - Press each P sector against the tape at both of its sector edges, keeping it on its marks.
+   - Sleeve both P leads from where they leave the winding.
+5. **Measure and tune now** (§6 steps 3–4), while turns can still be moved.
+6. **Final layer of tape**, then varnish if used. Varnish locks the turns, so tune before it.
+7. Mark the dots: the start of P1 and the start of S1 are like ends (same sense). Each start goes to its card's
    **SW** terminal and each finish to **MID**, or both the other way round. The polarity only sets the phase sign in
    firmware.
-5. **Leads**: twist each winding's two leads tightly (about 1 twist per cm) and keep them as short as the cards allow.
-   The 0.5 µH budget [est] is for about 0.35 m per twisted pair. Keep P and S pairs ≥ 5 mm apart (P ↔ I clearance) or
-   use sleeving.
-6. **Pad face**: leave the face against the gap pad free of tape and crossovers, so the turns press evenly into the
-   pad. That face carries most of the heat (§5).
-
-Measure after step 1 and after step 3 (§6) before fitting the transformer.
+8. **Leads**: twist each winding's two leads tightly (about 1 twist per cm) and keep them as short as the cards allow.
+   The 0.5 µH budget [est] is for about 0.35 m per twisted pair. Route the P and S pairs apart (§3).
+9. **Pad face**: one face goes against the gap pad. Keep that face flat: no crossovers and no lead exits there.
 
 ## 3. Insulation (the transformer is the P ↔ ISO barrier)
 
-The project rule is IEC 61010-1: 5.0 mm between P and I, and 2.5 mm to PE. The 2°-gap layout has **12 P/S sector
-boundaries plus the crossovers where the windings touch**. That is only acceptable with **reinforced insulation on
-the wire itself** (triple-insulated jacket, certified, on at least one winding, better both).
+The project rule is IEC 61010-1: 5.0 mm between P and I, and 2.5 mm to PE. In the user's construction the barrier is
+**3 layers of tape** between the secondary (and the core, which counts as secondary side) and the primary. That is
+the usual thin-sheet way to build reinforced insulation. It does not depend on the sector gap, so the leakage target
+is not traded against insulation.
 
-If only basic-insulated litz can be had, a barrier is needed between the sectors. That raises the leakage [FD,
-26 T, 6+6, 3.4 mm wire]:
+What has to hold:
+- **The tape.** For reinforced insulation from thin sheets, IEC 61010-1 asks that any two of the three layers
+  together withstand the reinforced test voltage. Check the tape's dielectric strength per layer against the
+  test-voltage table for this working voltage (450 V DC bus, mains-derived) and category. Use a tape rated for the
+  temperature: the core runs about 28 K over the heatsink at 2 kW (up to 55 K) [est].
+- **3 layers everywhere**, including the OD, over the S crossovers and over the edges of the S sectors. The P turns
+  press hardest at the sector edges.
+- **Lead exits** are where creepage applies, because the tape is continuous everywhere else:
+  - The **S leads** pass out through the P region in sleeves. Each sleeve starts under the 3 tape layers and runs at
+    least 5 mm past the last primary turn and the final tape.
+  - The **P leads** are sleeved from where they leave the winding.
+  - Keep the P lead exit away from the S lead exit, at least 5 mm along all surfaces. The simplest way is opposite
+    sides of the winding: for example, S leads out at about 30° and P leads out at about 180°, which means starting
+    the primary at P4.
+  - The sleeving needs a voltage rating as well. A single basic-rated sleeve over unjacketed litz is not reinforced
+    on its own; the 5 mm distance does that job from the tape edge.
+- **To PE (heatsink, 2.5 mm)**: the final tape layer plus the gap pad over the turns on the pad face. The primary and
+  the secondary both touch that face. Check the pad's breakdown voltage and the 2.5 mm clearance around the pad edges
+  and leads.
+- **Silk serving counts for nothing** in the insulation: the strands' enamel is functional insulation only. Every
+  P ↔ S and winding ↔ PE separation comes from the tape, the sleeves, the pad and distance. The upside is that silk
+  soaks up varnish well.
+- **Varnish** fills the voids at the sector edges and between the tape and the turns, which helps against partial
+  discharge. It does not replace the tape in the insulation count.
 
-| Unwound gap between sectors | 2° | 5° | 10° | 20° |
-|---|---|---|---|---|
-| Ls total (incl. 0.5 µH leads) | 5.8 µH | 6.7 µH | 8.3 µH | 11.8 µH |
-| Phase at 4 kW, 400/360 V | 37° | 46° | 71° (fails the 60° limit) | not reachable |
-| 2 kW loss | 18.2 W | 18.5 W | 18.8 W | 21.1 W |
-
-A barrier must therefore fit in about **5° (1.5 mm at the ID)**. A 5 mm creepage path around a thin fin at the ID is
-hard to get, so reinforced-jacketed litz is the practical route. Otherwise the leakage has to be bought back with
-more sectors (8 + 8 at 10° gives 6.0 µH plus leads [FD, 26 T]).
-
-To PE, the gap pad plus the wire jacket form the solid insulation to the heatsink. Check the pad's breakdown rating,
-and that 2.5 mm to PE holds around the pad edges and the leads.
+**Interwinding capacitance rises in this construction.** The primary lies on 3 tape layers over the core, which is
+coupled to the secondary, and against the tape over the S sector sides. Estimate 50–300 pF from P to S [est], more
+after varnish (εr about 3–4 instead of air). This does not affect power transfer, but it carries common-mode current
+at every switching edge. Measure it (§6) and keep it in mind for the EMI filter.
 
 ## 4. Predicted values and uncertainties
 
@@ -112,14 +177,14 @@ and that 2.5 mm to PE holds around the pad edges and the leads.
 |---|---|---|
 | Lm, 25 °C | 294 µH | [DS A_L 434.8 nH/N²]; MKF 299 µH. Tolerance ±8 % [est, A_L tolerance not in the bulletin] |
 | Lm, 100 °C | 330 µH | +12 % at 100 °C per the bulletin's temperature curve (p. 4) |
-| Lsc, transformer terminals | **5.3 µH** | [FD]: 5.34 µH single-layer model, 5.21–5.27 µH with the 2-layer ID build. Gap 0–5° and wire OD 3.0–3.4 mm: **4.8–6.2 µH** |
+| Lsc, transformer terminals | **5.8 µH** | [FD]: 5.34 µH at a 2° gap (5.21–5.27 µH with the 2-layer ID build), 5.84 µH at 4°, 6.52 µH at 6°. With the tape between the windings expect 3–5° |
 | Leads (four, twisted pairs) | 0.5 µH | 0.3–0.8 µH [est] |
-| Ls total | 5.8 µH | 5.1–7.0 µH |
-| R_DC per winding, 20 °C, without leads | 18.5 mΩ | [est: 2.47 m, 2.36 mm², +3 % lay] |
+| Ls total | 6.3 µH (4° gap) | 5.6–7.3 µH; 4 kW at 400/360 V stays within 60° up to about 7.5 µH |
+| R_DC per winding, 20 °C, without leads | 14.8 mΩ | [est: 2.47 m, 2.95 mm², +3 % lay] |
 | Core loss, 2 kW (any load, ±200 V) | 9.1 W | bulletin formula with the datasheet A_c, 25 °C data. MKF gives 6.4 W (larger geometric A_e). No hot loss data: **6–12 W** |
-| Copper loss, 2 kW, 100 °C | 9.1 W (DC 7.1 incl. leads 0.7 m, proximity 2.1) | ±20 % [est]. At 4 kW about 50 W, but only for 1 s (copper heats < 1 K) |
-| Total at 2 kW | **18 W** | 14–23 W |
-| Core temperature over heatsink, 2 kW | **28 K** | 19–55 K (pad, contact and core-to-wire resistances are estimates) |
+| Copper loss, 2 kW, 100 °C | 9.8 W (DC 5.7 incl. leads 0.7 m, proximity 4.1) | ±20 % [est]. At 4 kW about 50 W, but only for 1 s (copper heats < 1 K) |
+| Total at 2 kW | **19 W** | 15–24 W |
+| Core temperature over heatsink, 2 kW | **27 K** | 18–55 K; about 4 K less varnished (the pad dominates; the 3 tape layers under the primary add little) |
 | Winding temperature over heatsink | ≈ 20 K | the core runs 5–20 K above the windings |
 | B_pk at ±225 V (450 V bus) | 0.075 T | far below saturation; no DC bias in a DAB with split caps |
 
@@ -139,7 +204,7 @@ Ratings below are per switch, for R_off 3R3, from SPICE (step 6) and the TDK dat
 
 | Point | Phase | Loss per switch | Notes |
 |---|---|---|---|
-| 2 kW 400/400 V | 14.6° | 1.6–1.7 W | all ZVS at 100 ns dead time |
+| 2 kW 400/400 V | 14.6° (16.1° at Ls 6.3 µH) | 1.6–1.7 W | all ZVS at 100 ns dead time |
 | 2 kW 450/400 V | — | 3.3 / 1.8 W | all ZVS at 120 ns (100 ns: secondary hard) |
 | 4 kW 400/360 V (1 s) | 37° | 11.5 (P) / 8.7 (S) W | turn-off 30 A / 20 A, V_DS max 426 V |
 | < 0.5–0.7 kW | — | ≤ 2.3 W | power barely follows phase, one bridge hard (dead-time effect) |
@@ -172,22 +237,28 @@ Instruments: LCR meter at 100 kHz (and 140 kHz if available), 0.5–1 V; millioh
 
 1. **Core check before winding.** Put a 10-turn test winding on the stacked pair: L = 43.5 µH expected
    (A_L 434.8 nH/N² [DS], ±8 %).
-2. **After the primary.** L_P = 294 µH (±8 %); R_DC ≈ 18.5 mΩ plus leads at 20 °C.
-3. **After the secondary.**
-   - L_S equals L_P within 1–2 % (equal turns).
+2. **After the secondary (before the tape).** L_S = 294 µH (±8 %); R_DC ≈ 14.8 mΩ plus leads at 20 °C.
+3. **After the primary, before the final tape and the varnish.**
+   - L_P equals L_S within 1–2 % (equal turns).
    - **Lsc**: measure at the primary terminals with the secondary shorted by a ≤ 3 cm heavy strap at its terminals.
-     Expect **5.3 µH**, 4.8–6.2 µH. Then the reverse (S measured, P shorted): equal within a few %.
-   - Coupling check: k = √(1 − Lsc / L_P) ≈ 0.991.
-4. **Tuning window**: transformer Lsc **4.5–6.0 µH**, so that the total with leads is 5.0–6.5 µH. Above 6.5 µH, 4 kW
-   at 400/360 V needs more than 60°. Below about 4.5 µH nothing breaks, but the phase gain rises.
-   - **Too high**: close the gaps. Spread each sector's OD turns to fill its 30° pitch, and press the ID layers tight.
-     Then shorten and twist the leads tighter.
-   - **Too low**: open the gaps at the OD by bunching each sector's OD turns towards its centre. The ID stays packed.
+     Expect **about 5.8 µH** (5.3–6.5 µH for a 2–6° gap). Then the reverse (S measured, P shorted): equal within a
+     few %.
+   - Coupling check: k = √(1 − Lsc / L_P) ≈ 0.990.
+   - **P–S capacitance**: LCR between the two shorted windings, 50–300 pF expected [est]. Measure again after
+     varnishing.
+   - **Hipot** the tape barrier (P to S and core) at the test voltage the tape was chosen for (§3), before varnishing,
+     so a bad wrap can still be redone.
+4. **Tuning window**: transformer Lsc **4.5–7.0 µH**, so that the total with leads is 5.0–7.5 µH. Above about 7.5 µH,
+   4 kW at 400/360 V needs more than 60°. Below about 4.5 µH nothing breaks, but the phase gain rises.
+   - Under the tape the secondary is fixed, so **tune with the primary turns only**.
+   - **Too high**: close the gaps. Spread each P sector's OD turns to fill its pitch up to the tape on both sides, and
+     press the ID layers tight. Then shorten the leads and twist them tighter.
+   - **Too low**: open the gaps by bunching each P sector's OD turns towards its centre. The ID stays packed.
    - **Sensitivity** [FD]: about 0.3 µH per degree of unwound gap through the whole cross-section (0.27 µH/° from 2° to
-     5°, 0.32 µH/° from 5° to 10°). Opening the gap at the OD only gives roughly half of that [est]. Re-measure after
-     each change.
-   - **Coarse steps** if needed: going from 6+6 to 5+5 sectors at 26 T raises the leakage by about 25 % [FD]
-     (5+5 at 24 T is the step-3 alternative: 6.2 µH, 19.6 W).
+     5°, 0.32 µH/° from 5° to 10°). Moving only the OD turns gives roughly half of that [est]. Re-measure after each
+     change.
+   - **Coarse step** if needed: going from 6+6 to 5+5 sectors at 26 T raises the leakage by about 25 % [FD]. That
+     means rewinding.
 5. **In the device**: the total series inductance with the real leads, from a running point. Run at ≥ 1.5 kW with
    ZVS on both bridges, note output power, commanded phase and both bus voltages, then:
    ```
@@ -203,8 +274,9 @@ Instruments: LCR meter at 100 kHz (and 140 kHz if available), 0.5–1 V; millioh
 
 ## 7. Still needed from the user
 
-- **Wire**: the litz available in 0.04 mm (strand count, jacketed OD, insulation grade and certificate). This decides
-  whether the 2° layout is legal (§3).
+- **Wire ODs**: confirm that 3000 × 0.04 is the 4 mm wire and 1500 × 0.05 is about 3.4 mm (§2.0).
+- **Tape and sleeving**: the type, thickness and dielectric strength per layer, to check the 3-layer barrier against
+  the reinforced test voltage (§3).
 - **Built-unit calibration**: an LCR Lsc / Lm measurement when it is out, or a phase / power / bus-voltage reading at
   ≥ 1.5 kW for `ls_from_phase.py` now. The latter would also show whether 4 kW has actually been reached at 140 kHz.
 - **Firmware**: the dead time used now (per bridge?), and whether the dead time can be scheduled with load.
@@ -216,7 +288,8 @@ Instruments: LCR meter at 100 kHz (and 140 kHz if available), 0.5–1 V; millioh
 
 | File | What |
 |---|---|
-| `dab/mas/dab_4kw_microlite_26t_6s6.json` | MAS of the design: MKF custom core (`mkf_mp7109.py`), hand-placed sector coil (52 turns with ID / OD coordinates), custom litz, design requirements, operating points 2 kW 400/400 V and 4 kW 400/360 V (winding currents into the dots: i1 + i2 = magnetising current). Built by `tools/mas_design.py` |
+| `dab/mas/dab_4kw_microlite_26t_6s6.json` | MAS of the design: MKF custom core (`mkf_mp7109.py`), hand-placed sector coil (52 turns with ID / OD coordinates), litz 1500 × 0.05 (3.4 mm), design requirements, operating points 2 kW 400/400 V and 4 kW 400/360 V (winding currents into the dots: i1 + i2 = magnetising current). Built by `tools/mas_design.py` |
+| `out/sweep_4mm.jsonl`, `out/sweep_stock.jsonl` | 4 mm wire and the user's stock litz at 140–200 kHz (§2.0) |
 | `tools/ls_from_phase.py` | series inductance from an in-circuit power / phase reading |
 | `tools/toroid_fd3d.py`, `winding_loss.py` | 3-D leakage model, litz loss |
 | `tools/sweep.py`, `out/sweep.jsonl.gz` | design sweep (step 3) |
