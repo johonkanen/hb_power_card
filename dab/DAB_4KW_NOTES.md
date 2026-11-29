@@ -371,3 +371,5 @@ reinforced test 3510 V rms 5 s, impulse 6400 V (IEC 61010-1 Table K.5 via TI SLL
 3 layers pass the reinforced test voltage; no minimum DTI. 0.05 mm polyimide tape 4–6 kV per layer typ [est] →
 2.3–3.4× on paper. Kapton chosen for class H (worst-case tape on core 125–135 °C with a 70–80 °C heatsink [est]);
 PET class B has no temperature margin. Hipot 3.51 kV rms 5 s / 5.0 kV DC before and after varnish.
+User: regular Kapton tape; sleeving reinforced HV ≥ 5 kV. Qualify the tape roll by 2 flat layers at 3.51 kV rms 5 s;
+sleeve wall is the P ↔ S insulation at the S lead crossing, 5 mm past the last P turn kept for creepage at the end.

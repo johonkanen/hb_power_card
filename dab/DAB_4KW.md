@@ -83,7 +83,7 @@ ODs: 3000 × 0.04 is the 4 mm wire [user]; the other three are taken as "about 3
 - **Tape**: **polyimide (Kapton) 0.05 mm**, 3 layers [user], silicone adhesive, 12–19 mm wide; with a datasheet
   breakdown of ≥ 4 kV per layer (§3). Mylar (PET) 0.05 mm passes the voltage too but is the second choice (130 °C
   class, §3).
-- **Sleeving** for all four leads, rated for the voltage (§3).
+- **Sleeving** for all four leads: reinforced HV sleeving rated ≥ 5 kV [user] (§3).
 - A fine marker, and a short heavy shorting strap for the measurements.
 
 ### 2.2 Layout
@@ -151,9 +151,11 @@ What has to hold:
   - Thin-sheet rule (IEC 61010-1 6.7.2.2.2 [from memory, check the clause]): with 3 or more layers, any 2 together must
     pass the reinforced test voltage, and the minimum distance through insulation (0.6 mm at 600 V) does not apply.
     3 × 0.05 mm = 0.15 mm is therefore fine only as separate sheets, not as one solid layer.
-  - 0.05 mm polyimide tape has a datasheet breakdown of about 4–6 kV per layer (typ, flat, new) [est, typical
+  - The user uses regular (general-purpose) Kapton tape. 0.05 mm polyimide tape has a datasheet breakdown of about 4–6 kV per layer (typ, flat, new) [est, typical
     catalogue values]; 2 layers then give about 8–12 kV against 3.51 kV needed: 2.3–3.4× on paper. Stretching over the
-    toroid edges, wrinkles and pinholes eat into that, so take a tape whose datasheet says ≥ 4 kV per layer and keep
+    toroid edges, wrinkles and pinholes eat into that. Generic Kapton tape often has no reliable breakdown figure, so
+    **the flat 2-layer test below (a) is what qualifies the roll**: if 2 layers hold 3.51 kV rms for 5 s at several
+    spots, the tape is fine. Keep
     the overlap at ≥ 50 % so every point has 3 layers.
   - **Kapton, not Mylar**, is the pick for temperature: polyimide is class H (180 °C), PET is class B (130 °C). The core
     runs 18–55 K over the heatsink [est]; with a 70–80 °C heatsink the worst case reaches 125–135 °C at the tape on
@@ -172,8 +174,10 @@ What has to hold:
   - Keep the P lead exit away from the S lead exit, at least 5 mm along all surfaces. The simplest way is opposite
     sides of the winding: for example, S leads out at about 30° and P leads out at about 180°, which means starting
     the primary at P4.
-  - The sleeving needs a voltage rating as well. A single basic-rated sleeve over unjacketed litz is not reinforced
-    on its own; the 5 mm distance does that job from the tape edge.
+  - The sleeving is reinforced HV sleeving rated ≥ 5 kV [user]: above the 3.51 kV rms test, so the sleeve wall itself
+    is the P ↔ S insulation where an S lead passes the primary. The 5 mm past the last P turn is still needed, for the
+    creepage from the sleeve's open end back along its surface to the primary. Check that the 5 kV rating is rms (or
+    ≥ 5 kV DC with the DC hipot) and that the sleeve is rated for ≥ 130 °C.
 - **To PE (heatsink, 2.5 mm)**: the final tape layer plus the gap pad over the turns on the pad face. The primary and
   the secondary both touch that face. Check the pad's breakdown voltage and the 2.5 mm clearance around the pad edges
   and leads.
@@ -292,9 +296,8 @@ Instruments: LCR meter at 100 kHz (and 140 kHz if available), 0.5–1 V; millioh
 
 ## 7. Still needed from the user
 
-- **Tape datasheet**: the exact tape (breakdown per layer, adhesive), to confirm the ≥ 4 kV per layer assumed in §3.
-  Kapton 0.05 mm, 3 layers, is set [user].
-- **Sleeving**: type and voltage rating (§3).
+- **Tape**: regular Kapton 0.05 mm, 3 layers [user]. Qualify the roll with the flat 2-layer test at 3.51 kV rms
+  (§3); sleeving reinforced ≥ 5 kV [user], settled.
 - **Built-unit calibration**: an LCR Lsc / Lm measurement when it is out, or a phase / power / bus-voltage reading at
   ≥ 1.5 kW for `ls_from_phase.py` now. The latter would also show whether 4 kW has actually been reached at 140 kHz.
 - **Firmware**: the dead time used now (per bridge?), and whether the dead time can be scheduled with load.
