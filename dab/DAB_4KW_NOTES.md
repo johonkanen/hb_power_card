@@ -13,7 +13,7 @@ Running log of the work on `DAB_4KW_PLAN.md`. Labels: **[DS]** datasheet, **[use
   known power, dead time.
 
 ### Step 1: core model (`tools/mp7109.py`, `tools/mkf_mp7109.py`)
-- Pair: AL 434.8 nH/N² [DS] → Lm = 174 µH at 20 T, 250 µH at 24 T (25 °C; +16 % at 100 °C, bulletin p. 4).
+- Pair: AL 434.8 nH/N² [DS] → Lm = 174 µH at 20 T, 250 µH at 24 T (25 °C; +12 % at 100 °C, bulletin p. 4; an earlier "+16 %" here was a typo, the code always used +12 %).
 - MKF custom shape (bare core 56.4 / 38.2 / 14.5 mm, 0.4 mm epoxy coat assumed [est]) + custom material
   "MICROLITE 245" (µ 192.6 on the bare rectangle, fitted to AL; Steinmetz fits per band from the bulletin formula):
   **MKF Lm 173.9 µH at 20 T = AL 434.8 nH/N²** (exact match by construction of µ; checks shape and stacking).
@@ -83,7 +83,7 @@ strand proximity from external and bundle self-field, per current harmonic), `to
 gap × litz). Results: `out/sweep.jsonl.gz` (4347 points), FD cache `out/fd_cache.json`.
 
 Sweep assumptions [est]: jacketed litz OD 3.4 mm for all three litz (turn length 91 mm), leads 0.7 m per winding and
-0.5 µH total, copper at 100 °C, Lm at 100 °C (+16 %), core loss bulletin formula at 25 °C (no hot data), dead time
+0.5 µH total, copper at 100 °C, Lm at 100 °C (+12 %), core loss bulletin formula at 25 °C (no hot data), dead time
 150 ns (ZVS needs |i_edge| > 2 Qoss / t_dead = 1.44 A, winding capacitance not included), temperature rise McLyman
 over 162 cm² (free air; inside the box with the insulating sheet it will be worse). Feasible = 4 kW at ≤ 60° in the
 400 V / 360 V corner, ZVS at 200 W 400 / 400 V, ≤ 3 layers at the ID.
@@ -316,3 +316,19 @@ per switch = ∫ v_DS i_D over the 4th period (conduction + switching + diode). 
 - A lower Lm (fewer turns, or a µ 60 powder core) gives more light-load ZVS current at the cost of core loss; the
   rewind's 330 µH is at the low-current end.
 - Several low-power runs stopped early in ngspice at reltol 1e-4; reltol 1e-3 converges.
+
+## 2026-11-29: report (step 7, `DAB_4KW.md`, `tools/mas_design.py`, `tools/ls_from_phase.py`)
+
+- **Report `DAB_4KW.md`**: winding instructions for 26 : 26, 6 P + 6 S, 30° pitch, turns 5-4-4-5-4-4; insulation
+  rules (reinforced-jacketed litz, or a barrier ≤ 5°); predictions with ranges; card / firmware changes; bench and
+  tuning procedure; open items.
+- **Two-layer ID build [FD]**: the single-layer current sheet of the sweep gives 5.34 µH (26 T, 2°). With the sheet at
+  the mean of a 2-layer ID build it is 5.21 µH, and at the inner layer 5.27 µH. The build effect is < 3 %.
+- **MAS** `mas/dab_4kw_microlite_26t_6s6.json`: hand-placed sector coil on the MKF custom core.
+  - MKF L11 = 299.2 µH (DS 293.9).
+  - MKF leakage for this coil is 10.2 µH (L12 294.1 µH), while MKF's own overlapped-layer wind of the same turns gives
+    11.7 µH. The order is wrong (overlapped must be several times lower), so MKF's toroid leakage is not used; the
+    FD stands.
+- **`ls_from_phase.py`**: total series L from a running point (P, φ, V1, V2) with dab_wave. 2000 W at 14.55°
+  400/400 V gives 5.83 µH. The plain formula reads about 9 % low (split-cap ripple). For the built unit (N = 20),
+  "10 µH" would show as about 29° at 2 kW 400/400 V, the FD estimate of 5.8 µH as about 14.5°.
