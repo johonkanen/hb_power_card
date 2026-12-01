@@ -45,9 +45,12 @@ VIAS = (
     # DC-: MLCC DC- pads into the In1 plane (above the pads)
     + row("DC-", MH + 2.65, 14.4, 31.4)
     # SW: side A pour to side B under the LS body (not under the bar feet), in front of shunt pad 3
-    + row("SW", 26.1, 12.9, 19.9) + row("SW", 27.1, 12.9, 19.9)
+    # (2026-12-01: x from 16.9, was 12.9: the row's clearance slot cut the In2 DC+ plane to its west edge)
+    + row("SW", 26.1, 16.9, 19.9) + row("SW", 27.1, 16.9, 19.9)
     # DC-: LS source row into the In1 plane and to side B (above the source pads, below the feet)
-    + row("DC-", 18.7, 14.5, 20.5) + row("DC-", 19.7, 14.5, 20.5)
+    # (2026-12-01: x 17.5 ... 22.5, was 14.5 ... 20.5: the slot left 0.4 mm of the In2 DC+ plane at its west edge,
+    # the only DC+ passage from J1 to Q1 at that height; 13.8 mOhm, see REVIEW_CHECKLIST.md in ac_psu_kicad)
+    + row("DC-", 18.7, 17.5, 22.5) + row("DC-", 19.7, 17.5, 22.5)
     # DC-: bank DC- pads into the In1 plane
     + row("DC-", 16.3, 21.5, 25.5)
 )
