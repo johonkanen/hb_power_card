@@ -4,6 +4,21 @@ Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `c
 
 
 
+## 2026-12-02: fab script for the Gerbers and CPL (Claude Fable 5.2)
+
+`fab/make_fab.sh` writes `fab/out/` (not committed): `hb_card_gerber.zip` (4 copper layers, mask, paste, silk,
+outline, PTH / NPTH drills), `cpl_<variant>.csv` and `jlc_bom_<variant>.csv` for the standard and DAB populations
+(`fab/cpl.py`: the SMD parts with a JLC code in the newest `fab/stock_*.csv`) and `via_in_pad.txt`
+(`fab/via_in_pad.py`). Run on ddc4ce4: 14 Gerber / drill files; standard 46 parts (24 top, 22 bottom), DAB 44.
+
+To verify:
+- Not in the CPL for lack of a JLC code: R21 / R22 (10R 0603, no stock entry), D13 / D23 (MMSZ5248BS).
+- C7-C9, C11-C13 had JLC stock 0 in the 2026-11-23 snapshot; the snapshot needs a refresh before ordering.
+- Q1 / Q2 (TOLT) rotation is not corrected: check JLC's placement preview. SOIC-8 and SOD-323 use the usual offsets.
+- 7 of 95 vias are in SMD pads (C40, C42, R10, R5, T1, U1, U5): order "via in pad, filled and capped" or move them.
+- Samtec print SHF-1XX-01-X-D rev Z read: pin 0.41 mm square (0.58 mm diagonal), no PCB hole size given; the
+  0.74 mm hole stays a derived value. The plain -TH part has no locating pegs.
+
 ## 2026-12-02: R_off stays 10R (user decision)
 
 R12 / R22 stay **10R on both populations** (both BOMs already say so); a lower value is tried on the bench if the

@@ -9,3 +9,4 @@ build/
 reference/datasheets/
 reference/papers/
 reference/infineon_spice/
+fab/out/
