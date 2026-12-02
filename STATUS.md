@@ -4,6 +4,22 @@ Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on t
 
 
 
+## 2026-12-01: DC+ plane passage widened after the 20 A copper-loss check (Claude Fable 5.2)
+
+The 20 A DC check of the power copper (`~/dev/ac_psu_kicad`: `REVIEW_CHECKLIST.md` section 1.2, tool
+`tools/review/copper_loss.py`) found that DC+ runs only on In2 between J1 and Q1 and that the clearance slots of two
+via rows cut that plane: one passage was a strip about 0.4 mm wide at the plane's edge; 13.8 mOhm and 5.5 W at 20 A.
+
+`tools/copper_data.py`: the LS-source DC- rows (h 18.7 / 19.7) are now x 17.5 ... 22.5 (12 vias, were 14 at
+x 14.5 ... 20.5); the SW rows (h 26.1 / 27.1) are x 16.9 ... 19.9 (8 vias, were 16 from x 12.9). Board rebuilt
+(build_board, copper, route: 154 connections, 0 failed; fill); `tools/check_all.sh` ALL CHECKS PASSED.
+Result: DC+ J1 -> Q1 5.0 mOhm / 2.0 W at 20 A, no dominant neck; SW 0.5 -> 0.6 mOhm.
+
+To verify:
+- The loop study (`sim/loop.py`) was not rerun: fewer SW and DC- vias change the board's share of the loop.
+- DC+ is still limited by the plane (about 45 mm of 1 oz inner copper, roughly 5 mm effective width): 2 oz inner
+  copper or DC+ copper on a second layer would halve it; the same passages carry the bank's ripple current.
+
 ## 2026-11-26: loop study rerun with Infineon's IMLT65R020M2H model (Claude Opus 5.5)
 
 The user downloaded Infineon's CoolSiC G2 650 V SPICE library (v1380, `reference/infineon_spice/`). ngspice 47
