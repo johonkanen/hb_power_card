@@ -5,3 +5,7 @@ kicad/*-backups/
 kicad/fp-info-cache
 kicad/*.lck
 build/
+# third-party files, not redistributed (reference/DOWNLOADS.md)
+reference/datasheets/
+reference/papers/
+reference/infineon_spice/

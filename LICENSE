@@ -1,0 +1,17 @@
+Copyright (c) 2026 Jari Honkanen
+
+This repository is dual-licensed by file type:
+
+Hardware design files and documentation: CERN-OHL-P-2.0 (LICENSE-CERN-OHL-P-2.0.txt)
+  kicad/, lib/, fab/, reference/ (the author's own reference designs and photos), dab/mas/,
+  reports/, and the Markdown documents.
+
+Software: MIT (LICENSE-MIT.txt)
+  Python and shell scripts, including tools/, sim/, dab/tools/, fab/*.py, sketch/, p2k_config.py,
+  and the simulation netlists and data files they generate (sim/*.cir, sim/results.txt, dab/out/).
+
+tools/p2k is a git submodule (proteus2kicad) under its own license.
+
+Third-party datasheets, papers and vendor SPICE models are NOT included; see reference/DOWNLOADS.md.
+
+SPDX-License-Identifier: CERN-OHL-P-2.0 AND MIT
