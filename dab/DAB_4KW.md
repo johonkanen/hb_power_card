@@ -221,7 +221,9 @@ or the phase at a known power in the running device.
 
 ## 5. Operating envelope and what changes on the cards
 
-Ratings below are per switch, for R_off 3R3, from SPICE (step 6) and the TDK data (step 4):
+Ratings below are per switch, for R_off 3R3, from SPICE (step 6) and the TDK data (step 4). **The cards keep 10R
+(user 2026-12-02, item 1)**; with 10R the switch loss is higher (2 kW 400/400 V about 2.5 W, 4 kW primary about 20 W)
+and the dead time must be longer (item 2):
 
 | Point | Phase | Loss per switch | Notes |
 |---|---|---|---|
@@ -231,7 +233,9 @@ Ratings below are per switch, for R_off 3R3, from SPICE (step 6) and the TDK dat
 | < 0.5–0.7 kW | — | ≤ 2.3 W | power barely follows phase, one bridge hard (dead-time effect) |
 
 Card and firmware changes:
-1. **R_off 10 Ω → 3.3 Ω on the DAB population**, R_on stays 10 Ω. This halves the switch loss (4 kW primary
+1. **Decided (user 2026-12-02): R_off stays 10 Ω on both populations; changed on the bench if needed.** The loop
+   study rerun for the present layout leaves 3.3 Ω only 2 V under 520 V at 50 A / 450 V (STATUS.md 2026-12-02).
+   What 3.3 Ω would give, for the bench decision: R_off 10 Ω → 3.3 Ω on the DAB population, R_on stays 10 Ω. This halves the switch loss (4 kW primary
    20.2 → 11.5 W, 2 kW 2.5 → 1.6 W), raises V_DS max only 417 → 426 V, and cuts the turn-off delay 48 → 15 ns.
    2.2 Ω gains only another 1 W. The resistor dissipation stays below about 0.05 W per 0603. This is a gate-drive
    part, not a power part, but it is the user's call.

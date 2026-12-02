@@ -4,6 +4,12 @@ Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on t
 
 
 
+## 2026-12-02: R_off stays 10R (user decision)
+
+R12 / R22 stay **10R on both populations** (both BOMs already say so); a lower value is tried on the bench if the
+double-pulse measurement or the DAB losses call for it. `dab/DAB_4KW.md` §5 item 1 updated; its 3R3 table and dead
+times are kept as the bench reference (10R needs the longer dead time: 50 ns gave no ZVS in step 6).
+
 ## 2026-12-02: loop study rerun for the f635fd7 via rows; In1 slot under Q2 added to the estimate (Claude Opus 5.5)
 
 `card-rev1` merged into `dab-4kw` (f635fd7 was missing there). Only the LS-source DC- rows are in the commutation
