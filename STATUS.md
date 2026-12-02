@@ -1,6 +1,6 @@
 # Status: half-bridge power card rev 1
 
-Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on top.
+Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
 
