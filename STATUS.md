@@ -4,6 +4,38 @@ Plan: `CARD_REV1_PLAN.md`. Branch `card-rev1`, nothing pushed. Newest entry on t
 
 
 
+## 2026-12-02: loop study rerun for the f635fd7 via rows; In1 slot under Q2 added to the estimate (Claude Opus 5.5)
+
+`card-rev1` merged into `dab-4kw` (f635fd7 was missing there). Only the LS-source DC- rows are in the commutation
+path; the SW rows carry output current to J3. Two segments of the layout estimate in `sim/loop.py` changed:
+
+- **g, Q2 source leads to the via rows**: the rows (x 17.5 ... 22.5) now overlap only the two east source pins; the
+  four west pins run 1.6 ... 5.2 mm east in "A DC-" over In1. 0.04 / 0.08 / 0.13 -> **0.08 / 0.15 / 0.30 nH**.
+- **i, new: In1 slot of the SW vias under Q2's body** (h 24.7 ... 28.5, from the In1 fill), where the return image of
+  Q2's drain-to-source current runs north. Before f635fd7 it spanned x 12 ... 21.7, the whole package width (west
+  strip and a 0.4 mm sliver left, about 0.3 ... 0.9 nH, never counted); now x 12 ... 17.5 with a 4.5 mm passage at
+  x 17.6 ... 22.1: **0.08 / 0.15 / 0.25 nH** (two-strip estimate, high end).
+
+Board share 1.0 / 1.4 / 2.2 -> **1.1 / 1.6 / 2.7 nH** (low / likely / high), whole loop with the packages about 9.5 nH.
+
+| Case (450 V, R_off 10R) | V_DS max before -> now | Margin to 520 V |
+|---|---|---|
+| 50 A, board low / likely / high | 492 / 494 / 498 -> 493 / 495 / 500 V | 27 / 25 / 20 V |
+| 25 A, board low / likely / high | 476 / 477 / 479 -> 476 / 478 / 481 V | 44 / 42 / 39 V |
+| 20 A / 400 V, likely | 422 -> 423 V | |
+
+R_off sweep at 50 A, likely loop: 3.3R 518 / 516 V (LS / HS), 6.8R 503 / 501 V, 10R 495 / 492 V, 15R 487 / 484 V,
+22R 480 / 476 V; E_off within 1 uJ of before. Gate pins unchanged (-5.9 ... +17.8 V). Bus resonances unchanged.
+
+Reading: the via move is close to neutral for the loop (+0.2 nH board share, +1 ... 2 V), and the old slot means the
+earlier tables were if anything optimistic for the pre-f635fd7 board. 10R keeps 20 V or more at 50 A / 450 V even
+with the high board loop. **3.3R (the DAB report's recommendation, `dab/DAB_4KW.md` §5) leaves 2 V at 50 A / 450 V
+with the likely loop**: fine for the DAB's own envelope (4 kW turn-off about 30 A at 400 V, 426 V in step 6), not as a
+hard-switching rating of the standard population.
+
+To verify:
+- Segments g and i are hand estimates (no field solver installed); the double-pulse measurement settles the loop.
+
 ## 2026-12-01: DC+ plane passage widened after the 20 A copper-loss check (Claude Fable 5.2)
 
 The 20 A DC check of the power copper (`~/dev/ac_psu_kicad`: `REVIEW_CHECKLIST.md` section 1.2, tool

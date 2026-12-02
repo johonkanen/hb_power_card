@@ -5,29 +5,29 @@ every power-loop inductance (solver aid); in the LS case the load hangs on its o
 bus-node figures come from the HS case only. V_DS is at the die: all loop inductance, package included,
 lies outside the model transistor. V_GS is at the package gate / Kelvin-source pins.
 
-== Base table: 20 A at 400 V, R_off 10 Ohm, board loop likely 2 x 0.71 nH ==
-as drawn                             LS switching: V_GS HS   -5.5 ..  -0.4 V, LS   -2.9 ..  17.8 V; V_DS max HS  400 LS  422 V; 
-as drawn                             HS switching: V_GS HS   -2.9 ..  17.8 V, LS   -5.4 ..  -0.4 V; V_DS max HS  421 LS  399 V; bus at MLCC  397 ..  401 V, at bank 397.7 .. 400.9 V
-HS gate loop as short as LS (4 nH)   LS switching: V_GS HS   -5.4 ..  -0.4 V, LS   -2.9 ..  17.8 V; V_DS max HS  400 LS  422 V; 
+== Base table: 20 A at 400 V, R_off 10 Ohm, board loop likely 2 x 0.81 nH ==
+as drawn                             LS switching: V_GS HS   -5.5 ..  -0.4 V, LS   -2.9 ..  17.8 V; V_DS max HS  400 LS  423 V; 
+as drawn                             HS switching: V_GS HS   -2.9 ..  17.8 V, LS   -5.4 ..  -0.4 V; V_DS max HS  422 LS  399 V; bus at MLCC  397 ..  401 V, at bank 397.7 .. 400.9 V
+HS gate loop as short as LS (4 nH)   LS switching: V_GS HS   -5.4 ..  -0.4 V, LS   -2.9 ..  17.8 V; V_DS max HS  400 LS  423 V; 
 HS gate loop as short as LS (4 nH)   HS switching: V_GS HS   -2.9 ..  17.8 V, LS   -5.4 ..  -0.4 V; V_DS max HS  421 LS  399 V; bus at MLCC  397 ..  401 V, at bank 397.7 .. 400.9 V
-board loop high                      LS switching: V_GS HS   -5.5 ..  -0.4 V, LS   -2.9 ..  17.8 V; V_DS max HS  400 LS  424 V; 
-board loop high                      HS switching: V_GS HS   -2.9 ..  17.8 V, LS   -5.4 ..  -0.4 V; V_DS max HS  423 LS  399 V; bus at MLCC  397 ..  402 V, at bank 397.7 .. 401.0 V
+board loop high                      LS switching: V_GS HS   -5.4 ..  -0.4 V, LS   -2.9 ..  17.8 V; V_DS max HS  400 LS  425 V; 
+board loop high                      HS switching: V_GS HS   -2.9 ..  17.8 V, LS   -5.4 ..  -0.4 V; V_DS max HS  424 LS  399 V; bus at MLCC  397 ..  402 V, at bank 397.7 .. 401.1 V
 wire pair 2 x 50 nH                  LS switching: V_GS HS   -5.5 ..  -0.4 V, LS   -2.9 ..  17.8 V; V_DS max HS  400 LS  422 V; 
 wire pair 2 x 50 nH                  HS switching: V_GS HS   -2.9 ..  17.8 V, LS   -5.4 ..  -0.4 V; V_DS max HS  421 LS  399 V; bus at MLCC  397 ..  401 V, at bank 397.2 .. 400.9 V
 
 == Task 1: worst case, 450 V, R_off 10 Ohm, board loop low / likely / high ==
- 50 A 450 V  board low 1.0n   LS sw.  V_DS max  492 V (HS  451, LS  492); margin to 650 V  158 V, to 520 V   28 V; V_GS HS  -5.7 .. -0.3, LS  -2.9 .. 17.8 V
- 50 A 450 V  board low 1.0n   HS sw.  V_DS max  489 V (HS  489, LS  448); margin to 650 V  161 V, to 520 V   31 V; V_GS HS  -2.9 .. 17.8, LS  -5.6 .. -0.3 V
- 50 A 450 V  board likely 1.4n LS sw.  V_DS max  494 V (HS  451, LS  494); margin to 650 V  156 V, to 520 V   26 V; V_GS HS  -5.7 .. -0.3, LS  -2.9 .. 17.8 V
- 50 A 450 V  board likely 1.4n HS sw.  V_DS max  491 V (HS  491, LS  448); margin to 650 V  159 V, to 520 V   29 V; V_GS HS  -2.9 .. 17.8, LS  -5.6 .. -0.3 V
- 50 A 450 V  board high 2.2n  LS sw.  V_DS max  498 V (HS  451, LS  498); margin to 650 V  152 V, to 520 V   22 V; V_GS HS  -5.6 .. -0.3, LS  -2.9 .. 17.8 V
- 50 A 450 V  board high 2.2n  HS sw.  V_DS max  495 V (HS  495, LS  448); margin to 650 V  155 V, to 520 V   25 V; V_GS HS  -2.9 .. 17.8, LS  -5.6 .. -0.3 V
- 25 A 450 V  board low 1.0n   LS sw.  V_DS max  476 V (HS  450, LS  476); margin to 650 V  174 V, to 520 V   44 V; V_GS HS  -5.6 .. -0.3, LS  -2.9 .. 17.8 V
- 25 A 450 V  board low 1.0n   HS sw.  V_DS max  474 V (HS  474, LS  449); margin to 650 V  176 V, to 520 V   46 V; V_GS HS  -2.9 .. 17.8, LS  -5.5 .. -0.3 V
- 25 A 450 V  board likely 1.4n LS sw.  V_DS max  477 V (HS  450, LS  477); margin to 650 V  173 V, to 520 V   43 V; V_GS HS  -5.6 .. -0.3, LS  -2.9 .. 17.8 V
- 25 A 450 V  board likely 1.4n HS sw.  V_DS max  475 V (HS  475, LS  449); margin to 650 V  175 V, to 520 V   45 V; V_GS HS  -2.9 .. 17.8, LS  -5.5 .. -0.3 V
- 25 A 450 V  board high 2.2n  LS sw.  V_DS max  479 V (HS  450, LS  479); margin to 650 V  171 V, to 520 V   41 V; V_GS HS  -5.6 .. -0.3, LS  -2.9 .. 17.8 V
- 25 A 450 V  board high 2.2n  HS sw.  V_DS max  478 V (HS  478, LS  449); margin to 650 V  172 V, to 520 V   42 V; V_GS HS  -2.9 .. 17.8, LS  -5.5 .. -0.3 V
+ 50 A 450 V  board low 1.1n   LS sw.  V_DS max  493 V (HS  451, LS  493); margin to 650 V  157 V, to 520 V   27 V; V_GS HS  -5.7 .. -0.3, LS  -2.9 .. 17.8 V
+ 50 A 450 V  board low 1.1n   HS sw.  V_DS max  490 V (HS  490, LS  448); margin to 650 V  160 V, to 520 V   30 V; V_GS HS  -2.9 .. 17.8, LS  -5.6 .. -0.3 V
+ 50 A 450 V  board likely 1.6n LS sw.  V_DS max  495 V (HS  451, LS  495); margin to 650 V  155 V, to 520 V   25 V; V_GS HS  -5.7 .. -0.3, LS  -2.9 .. 17.8 V
+ 50 A 450 V  board likely 1.6n HS sw.  V_DS max  492 V (HS  492, LS  448); margin to 650 V  158 V, to 520 V   28 V; V_GS HS  -2.9 .. 17.8, LS  -5.6 .. -0.3 V
+ 50 A 450 V  board high 2.7n  LS sw.  V_DS max  500 V (HS  451, LS  500); margin to 650 V  150 V, to 520 V   20 V; V_GS HS  -5.6 .. -0.3, LS  -2.9 .. 17.8 V
+ 50 A 450 V  board high 2.7n  HS sw.  V_DS max  497 V (HS  497, LS  448); margin to 650 V  153 V, to 520 V   23 V; V_GS HS  -2.9 .. 17.8, LS  -5.6 .. -0.3 V
+ 25 A 450 V  board low 1.1n   LS sw.  V_DS max  476 V (HS  450, LS  476); margin to 650 V  174 V, to 520 V   44 V; V_GS HS  -5.6 .. -0.3, LS  -2.9 .. 17.8 V
+ 25 A 450 V  board low 1.1n   HS sw.  V_DS max  475 V (HS  475, LS  449); margin to 650 V  175 V, to 520 V   45 V; V_GS HS  -2.9 .. 17.8, LS  -5.5 .. -0.3 V
+ 25 A 450 V  board likely 1.6n LS sw.  V_DS max  478 V (HS  450, LS  478); margin to 650 V  172 V, to 520 V   42 V; V_GS HS  -5.6 .. -0.3, LS  -2.9 .. 17.8 V
+ 25 A 450 V  board likely 1.6n HS sw.  V_DS max  476 V (HS  476, LS  449); margin to 650 V  174 V, to 520 V   44 V; V_GS HS  -2.9 .. 17.8, LS  -5.5 .. -0.3 V
+ 25 A 450 V  board high 2.7n  LS sw.  V_DS max  481 V (HS  450, LS  481); margin to 650 V  169 V, to 520 V   39 V; V_GS HS  -5.6 .. -0.3, LS  -2.9 .. 17.8 V
+ 25 A 450 V  board high 2.7n  HS sw.  V_DS max  479 V (HS  479, LS  449); margin to 650 V  171 V, to 520 V   41 V; V_GS HS  -2.9 .. 17.8, LS  -5.5 .. -0.3 V
 
 == Task 2: commutation-loop inductance from the layout (estimate; arithmetic in sim/loop.py) ==
 segment                                       low  likely   high  nH
@@ -37,28 +37,29 @@ c A DC+ vias to drain leads (d 0.2 mm)       0.15    0.30   0.53
 d Q1 TOLT package                            1.50    2.50   4.00
 e A SW Q1 source to Q2 drain (d 0.2 mm)      0.09    0.10   0.12
 f Q2 TOLT package                            1.50    2.50   4.00
-g Q2 source leads to via rows                0.04    0.08   0.13
+g Q2 source leads to via rows (f635fd7 rows)   0.08    0.15   0.30
 h via arrays                                 0.05    0.10   0.25
-total (packages as estimated)                 4.0     6.4   10.2
-board only (rows without d / f)               1.0     1.4    2.2
+i In1 slot of the SW vias under Q2           0.08    0.15   0.25
+total (packages as estimated)                 4.1     6.6   10.7
+board only (rows without d / f)               1.1     1.6    2.7
 Package, from Infineon's model IMLT65R020M2H_L1: Ld 1.21 nH + Ls 2.71 nH = 3.92 nH per switch in the
 commutation loop (Lg 6.80 nH, Lssk 3.66 nH in the gate loop): 7.8 nH for the two packages, at the 'high'
-end of the earlier estimate (4.0 nH each). With the likely board share the loop is about 9.3 nH.
+end of the earlier estimate (4.0 nH each). With the likely board share the loop is about 9.5 nH.
 
-== Task 3: R_off sweep, 50 A at 450 V, likely board loop 2 x 0.71 nH ==
+== Task 3: R_off sweep, 50 A at 450 V, likely board loop 2 x 0.81 nH ==
 E_off = integral of v_DS(die) * i_D(terminal, C_oss current included) of the switching device from the
 gate command (855 ns) to the first instant after V_DS has passed the bus voltage at which i_D < 2 % of the
 load current. Gate lift = max V_GS at the pins of the switch held at -3 V.
-R_off  3.3 Ohm  LS turns off: V_DS max  517 V (under 520 V); held-off gate  -5.9 ..  -1.0 V; E_off 107.6 uJ (window 855 .. 886 ns; 855 .. 1100 ns with ringing 104.7 uJ)
-R_off  3.3 Ohm  HS turns off: V_DS max  515 V (under 520 V); held-off gate  -5.8 ..  -1.2 V; E_off 102.5 uJ (window 855 .. 886 ns; 855 .. 1100 ns with ringing  99.4 uJ)
-R_off  6.8 Ohm  LS turns off: V_DS max  502 V (under 520 V); held-off gate  -5.7 ..  -0.6 V; E_off 177.8 uJ (window 855 .. 899 ns; 855 .. 1100 ns with ringing 176.7 uJ)
-R_off  6.8 Ohm  HS turns off: V_DS max  499 V (under 520 V); held-off gate  -5.7 ..  -0.6 V; E_off 172.5 uJ (window 855 .. 899 ns; 855 .. 1100 ns with ringing 171.3 uJ)
-R_off 10.0 Ohm  LS turns off: V_DS max  494 V (under 520 V); held-off gate  -5.7 ..  -0.3 V; E_off 243.0 uJ (window 855 .. 912 ns; 855 .. 1100 ns with ringing 242.8 uJ)
-R_off 10.0 Ohm  HS turns off: V_DS max  491 V (under 520 V); held-off gate  -5.6 ..  -0.3 V; E_off 237.6 uJ (window 855 .. 912 ns; 855 .. 1100 ns with ringing 237.3 uJ)
-R_off 15.0 Ohm  LS turns off: V_DS max  486 V (under 520 V); held-off gate  -5.5 ..   0.1 V; E_off 344.4 uJ (window 855 .. 932 ns; 855 .. 1100 ns with ringing 344.9 uJ)
-R_off 15.0 Ohm  HS turns off: V_DS max  483 V (under 520 V); held-off gate  -5.5 ..   0.1 V; E_off 338.2 uJ (window 855 .. 932 ns; 855 .. 1100 ns with ringing 338.7 uJ)
-R_off 22.0 Ohm  LS turns off: V_DS max  479 V (under 520 V); held-off gate  -5.4 ..   0.4 V; E_off 484.1 uJ (window 855 .. 960 ns; 855 .. 1100 ns with ringing 485.2 uJ)
-R_off 22.0 Ohm  HS turns off: V_DS max  476 V (under 520 V); held-off gate  -5.3 ..   0.4 V; E_off 476.6 uJ (window 855 .. 960 ns; 855 .. 1100 ns with ringing 477.6 uJ)
+R_off  3.3 Ohm  LS turns off: V_DS max  518 V (under 520 V); held-off gate  -5.9 ..  -1.0 V; E_off 108.1 uJ (window 855 .. 886 ns; 855 .. 1100 ns with ringing 105.1 uJ)
+R_off  3.3 Ohm  HS turns off: V_DS max  516 V (under 520 V); held-off gate  -5.8 ..  -1.2 V; E_off 103.0 uJ (window 855 .. 886 ns; 855 .. 1100 ns with ringing  99.8 uJ)
+R_off  6.8 Ohm  LS turns off: V_DS max  503 V (under 520 V); held-off gate  -5.7 ..  -0.6 V; E_off 178.4 uJ (window 855 .. 899 ns; 855 .. 1100 ns with ringing 177.2 uJ)
+R_off  6.8 Ohm  HS turns off: V_DS max  501 V (under 520 V); held-off gate  -5.7 ..  -0.6 V; E_off 173.1 uJ (window 855 .. 899 ns; 855 .. 1100 ns with ringing 171.8 uJ)
+R_off 10.0 Ohm  LS turns off: V_DS max  495 V (under 520 V); held-off gate  -5.7 ..  -0.3 V; E_off 243.7 uJ (window 855 .. 912 ns; 855 .. 1100 ns with ringing 243.4 uJ)
+R_off 10.0 Ohm  HS turns off: V_DS max  492 V (under 520 V); held-off gate  -5.6 ..  -0.3 V; E_off 238.2 uJ (window 855 .. 912 ns; 855 .. 1100 ns with ringing 237.9 uJ)
+R_off 15.0 Ohm  LS turns off: V_DS max  487 V (under 520 V); held-off gate  -5.5 ..   0.1 V; E_off 345.1 uJ (window 855 .. 932 ns; 855 .. 1100 ns with ringing 345.6 uJ)
+R_off 15.0 Ohm  HS turns off: V_DS max  484 V (under 520 V); held-off gate  -5.5 ..   0.1 V; E_off 338.9 uJ (window 855 .. 932 ns; 855 .. 1100 ns with ringing 339.4 uJ)
+R_off 22.0 Ohm  LS turns off: V_DS max  480 V (under 520 V); held-off gate  -5.4 ..   0.4 V; E_off 484.9 uJ (window 855 .. 960 ns; 855 .. 1100 ns with ringing 485.9 uJ)
+R_off 22.0 Ohm  HS turns off: V_DS max  476 V (under 520 V); held-off gate  -5.3 ..   0.4 V; E_off 477.3 uJ (window 855 .. 960 ns; 855 .. 1100 ns with ringing 478.3 uJ)
 
 == Task 4: impedance at the card DC node (MLCC row), AC analysis, switches removed ==
 Bulk 940 uF / 50 mOhm / 15 nH, wire pair, bank 1.8 uF / 4 mOhm / 1.5 nH, plane 0.8 nH, MLCC 0.36 uF / 8 mOhm /

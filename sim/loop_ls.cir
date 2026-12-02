@@ -23,7 +23,7 @@
 .param R_DRV_OFF=1.0
 .param V_ON=18
 .param V_OFF=3
-.include /home/jari/dev/hb_power_card-rev1/reference/infineon_spice/infineon-coolsic-g2-650v-v1380-ngspice.lib
+.include /home/jari/dev/hb_power_card/reference/infineon_spice/infineon-coolsic-g2-650v-v1380-ngspice.lib
 * driver steering diodes: N=0.2 (was 0.02). With a 0.5 mV thermal voltage ngspice collapsed its time step to 1e-17 s
 * around zero diode current in the held-off driver and produced single-point spikes of kilovolts to megavolts (also
 * hundreds of volts on the held-off gate) in the LS case. N=0.2 costs about 0.1 V of gate drive.
