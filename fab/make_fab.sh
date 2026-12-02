@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
-# JLCPCB fabrication and assembly outputs from kicad/hb_card.kicad_pcb, all in fab/out/ (not committed):
-#   gerber/                  Gerbers (4 copper layers, mask, paste, silk, outline) + Excellon drills (PTH, NPTH)
-#   hb_card_gerber.zip       the upload for the PCB order
-#   cpl_<variant>.csv        assembly CPL per population variant (standard, dab), from fab/cpl.py
-#   jlc_bom_<variant>.csv    the matching assembly BOM in JLC's upload format
-#   via_in_pad.txt           the vias in pads (order "via in pad, filled and capped" if any), from fab/via_in_pad.py
-# The Gerbers are plotted with the zones refilled in memory (--check-zones); the board file is not changed.
+# JLCPCB fabrication + assembly outputs from kicad/hb_card.kicad_pcb (one board, two populations):
+#   OUT/hb_card_gerber.zip          the upload for the PCB order (4 copper layers, mask, paste, silk, outline, drills)
+#   OUT/gerber/                     the same files unzipped
+#   OUT/pos.csv                     KiCad position file (all parts)
+#   OUT/via_in_pad.txt              vias whose drill touches a same-net pad (fab/via_in_pad.py): order "via in pad"
+#   OUT/standard/, OUT/dab/         jlc_bom.csv, jlc_cpl.csv (JLC assembly) and hand_fit.csv per population
+#   OUT/README.md                   order settings (copied from fab/ORDER.md)
+# OUT is fab/out (not committed); with DEST set (default C:\dev\ac_psu_revb\half_bridge) it is copied there too.
+#   fab/make_fab.sh                 DEST=/some/dir fab/make_fab.sh            DEST= fab/make_fab.sh (no copy)
 # Run tools/check_all.sh first: this script does not run the DRC.
 set -eu
 cd "$(dirname "$0")/.."
 CLI=tools/p2k/bin/kicad-cli
 PCB=kicad/hb_card.kicad_pcb
 OUT=fab/out
+DEST=${DEST-/mnt/c/dev/ac_psu_revb/half_bridge}
+python3 fab/bom.py --check >/dev/null || { echo "make_fab: fab/bom_*.csv out of date (python3 fab/bom.py)"; exit 1; }
 rm -rf "$OUT"; mkdir -p "$OUT/gerber"
-python3 fab/bom.py --check
 tools/p2k/bin/kipy fab/via_in_pad.py "$OUT/via_in_pad.txt" 2>&1 | grep -v "Debug:"
 [ "${PIPESTATUS[0]}" = 0 ] || { echo "make_fab: fab/via_in_pad.py failed"; exit 1; }
 $CLI pcb export gerbers --layers F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.SilkS,B.SilkS,Edge.Cuts \
@@ -21,7 +24,17 @@ $CLI pcb export gerbers --layers F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B
 $CLI pcb export drill --format excellon --drill-origin absolute --excellon-units mm \
     --excellon-separate-th -o "$OUT/gerber/" "$PCB" >/dev/null
 (cd "$OUT/gerber" && zip -q -r ../hb_card_gerber.zip .)
-$CLI pcb export pos --side both --format csv --units mm -o "$OUT/pos.csv" "$PCB" >/dev/null
-python3 fab/cpl.py "$OUT/pos.csv" "$OUT"
-echo "make_fab: from commit $(git rev-parse --short HEAD)$(git diff --quiet -- kicad tools/parts.py fab/stock_*.csv || echo " + uncommitted changes")"
+$CLI pcb export pos --side both --format csv --units mm --exclude-dnp -o "$OUT/pos.csv" "$PCB" >/dev/null
+for v in standard dab; do
+    python3 fab/make_jlc.py $v "$OUT/$v"
+    python3 fab/make_cpl.py "$OUT/pos.csv" "$OUT/$v/jlc_bom.csv" "$OUT/$v/jlc_cpl.csv"
+done
+cp fab/ORDER.md "$OUT/README.md"
+REV="$(git rev-parse --short HEAD)$(git diff --quiet -- kicad fab || echo " + uncommitted changes")"
+echo "Generated from hb_power_card commit $REV on $(date -I)." > "$OUT/SOURCE.txt"
+echo "make_fab: from commit $REV"
 echo "make_fab: $(ls "$OUT/gerber" | wc -l) gerber/drill files -> $OUT/hb_card_gerber.zip"
+if [ -n "$DEST" ]; then
+    mkdir -p "$DEST"; rm -rf "${DEST:?}"/*; cp -r "$OUT"/. "$DEST"/
+    echo "make_fab: copied to $DEST"
+fi

@@ -37,7 +37,7 @@ c A DC+ vias to drain leads (d 0.2 mm)       0.15    0.30   0.53
 d Q1 TOLT package                            1.50    2.50   4.00
 e A SW Q1 source to Q2 drain (d 0.2 mm)      0.09    0.10   0.12
 f Q2 TOLT package                            1.50    2.50   4.00
-g Q2 source leads to via rows (f635fd7 rows)   0.08    0.15   0.30
+g Q2 source leads to via rows (0a89a16 rows)   0.08    0.15   0.30
 h via arrays                                 0.05    0.10   0.25
 i In1 slot of the SW vias under Q2           0.08    0.15   0.25
 total (packages as estimated)                 4.1     6.6   10.7

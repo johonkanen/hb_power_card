@@ -4,6 +4,29 @@ Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `c
 
 
 
+## 2026-12-02: fab outputs for JLCPCB, merged with the fab script below (Claude Opus 5.5)
+
+Two sessions wrote a fab script the same day; this entry merges them. `fab/make_fab.sh` (one script) writes
+`fab/out/` and copies it to `C:\dev\ac_psu_revb\half_bridge` (`DEST=` to change or skip):
+- Gerbers + drills, `hb_card_gerber.zip` (4 layers, 33 x 58 mm), `pos.csv`;
+- `via_in_pad.txt` from `fab/via_in_pad.py` (entry below);
+- per population (`standard/`, `dab/`): `jlc_bom.csv`, `jlc_cpl.csv`, `hand_fit.csv` (`fab/make_jlc.py`,
+  `fab/make_cpl.py`). A line goes to JLC when it is SMD, has a JLC code and stock above 0; everything else is on
+  the hand-fit list, and the script stops if a fitted part is in neither or both lists. `fab/cpl.py` is replaced
+  by these two;
+- `README.md` (from `fab/ORDER.md`, the order settings) and `SOURCE.txt` (commit).
+
+`tools/check_all.sh` passed on the board before plotting.
+
+Stock snapshot `fab/stock_2026-12-02.csv` (closes two items of the entry below): R21 / R22 10R 0603 now C22859
+(basic), D13 / D23 C22395566 (MMSZ5248BS, another maker; the -7-F has 4 in stock). C7-C13 TDK 2220 still 0 at JLC:
+hand-fitted. Q1 / Q2 7 in stock: 3 boards. JLC places 44 parts (standard) / 42 (DAB).
+
+To verify at order time:
+- **7 vias in SMD pads** (entry below): order "via in pad, filled and capped", or move them.
+- 2 oz outer / 1 oz inner with JLC04161H-7628 (or the stack JLC offers), ENIG, press-fit holes 1.475 +-0.05 mm.
+- Every rotation in JLC's placement preview (TOLT, SOIC, SOD-323, bottom side).
+
 ## 2026-12-02: fab script for the Gerbers and CPL (Claude Fable 5.2)
 
 `fab/make_fab.sh` writes `fab/out/` (not committed): `hb_card_gerber.zip` (4 copper layers, mask, paste, silk,
@@ -25,15 +48,15 @@ R12 / R22 stay **10R on both populations** (both BOMs already say so); a lower v
 double-pulse measurement or the DAB losses call for it. `dab/DAB_4KW.md` §5 item 1 updated; its 3R3 table and dead
 times are kept as the bench reference (10R needs the longer dead time: 50 ns gave no ZVS in step 6).
 
-## 2026-12-02: loop study rerun for the f635fd7 via rows; In1 slot under Q2 added to the estimate (Claude Opus 5.5)
+## 2026-12-02: loop study rerun for the 0a89a16 via rows; In1 slot under Q2 added to the estimate (Claude Opus 5.5)
 
-`card-rev1` merged into `dab-4kw` (f635fd7 was missing there). Only the LS-source DC- rows are in the commutation
+`card-rev1` merged into `dab-4kw` (0a89a16 was missing there). Only the LS-source DC- rows are in the commutation
 path; the SW rows carry output current to J3. Two segments of the layout estimate in `sim/loop.py` changed:
 
 - **g, Q2 source leads to the via rows**: the rows (x 17.5 ... 22.5) now overlap only the two east source pins; the
   four west pins run 1.6 ... 5.2 mm east in "A DC-" over In1. 0.04 / 0.08 / 0.13 -> **0.08 / 0.15 / 0.30 nH**.
 - **i, new: In1 slot of the SW vias under Q2's body** (h 24.7 ... 28.5, from the In1 fill), where the return image of
-  Q2's drain-to-source current runs north. Before f635fd7 it spanned x 12 ... 21.7, the whole package width (west
+  Q2's drain-to-source current runs north. Before 0a89a16 it spanned x 12 ... 21.7, the whole package width (west
   strip and a 0.4 mm sliver left, about 0.3 ... 0.9 nH, never counted); now x 12 ... 17.5 with a 4.5 mm passage at
   x 17.6 ... 22.1: **0.08 / 0.15 / 0.25 nH** (two-strip estimate, high end).
 
@@ -49,7 +72,7 @@ R_off sweep at 50 A, likely loop: 3.3R 518 / 516 V (LS / HS), 6.8R 503 / 501 V, 
 22R 480 / 476 V; E_off within 1 uJ of before. Gate pins unchanged (-5.9 ... +17.8 V). Bus resonances unchanged.
 
 Reading: the via move is close to neutral for the loop (+0.2 nH board share, +1 ... 2 V), and the old slot means the
-earlier tables were if anything optimistic for the pre-f635fd7 board. 10R keeps 20 V or more at 50 A / 450 V even
+earlier tables were if anything optimistic for the pre-0a89a16 board. 10R keeps 20 V or more at 50 A / 450 V even
 with the high board loop. **3.3R (the DAB report's recommendation, `dab/DAB_4KW.md` §5) leaves 2 V at 50 A / 450 V
 with the likely loop**: fine for the DAB's own envelope (4 kW turn-off about 30 A at 400 V, 426 V in step 6), not as a
 hard-switching rating of the standard population.

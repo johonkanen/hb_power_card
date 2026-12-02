@@ -267,7 +267,7 @@ def sanity(label, r, vbus):
 #
 # Path: MLCC row (side B, h 48.1 / 51.3 pads) - DC+ via rows h 46.2 / 47.15 (x 21.9 ... 31.4, 20 vias, full board)
 # - side A "A DC+" pour west to the HS drain row - Q1 - "A SW" - Q2 - LS source row - DC- vias h 18.7 / 19.7
-# (x 17.5 ... 22.5, 12 vias since f635fd7, were x 14.5 ... 20.5; F.Cu to In1) - In1 DC- plane north to the DC- via row h 52.3 (x 14.4 ... 31.4, 18 vias,
+# (x 17.5 ... 22.5, 12 vias since 0a89a16, were x 14.5 ... 20.5; F.Cu to In1) - In1 DC- plane north to the DC- via row h 52.3 (x 14.4 ... 31.4, 18 vias,
 # In1 to B.Cu) - MLCC DC- pads.
 # Stackup JLC04161H-7628 (assumed thicknesses): F.Cu - 7628 prepreg about 0.2 mm - In1 - core about 1.07 mm - In2 -
 # prepreg about 0.2 mm - B.Cu.  So F.Cu to In1 d = 0.2 mm; B.Cu to In1 d = 0.2 + 1.07 = about 1.3 mm.
@@ -285,23 +285,23 @@ def sanity(label, r, vbus):
 #  e "A SW" Q1 source row to Q2 drain row:    d 0.2, l 3.4, width
 #    1.2566*0.2*3.4/w                          w 9.8: 0.09         w 8.4: 0.10         w 7: 0.12
 #  f Q2 package                               1.5                 2.5                 4.0
-#  g Q2 source leads to the via rows, F.Cu    Since f635fd7 the rows overlap only the two east source pins (x 17.1, 18.3);
+#  g Q2 source leads to the via rows, F.Cu    Since 0a89a16 the rows overlap only the two east source pins (x 17.1, 18.3);
 #    over In1, d 0.2                           the four west pins (x 12.3 ... 15.9) run 1.6 ... 5.2 mm east in "A DC-".
 #                                              Each pin a 1.2 mm strip, 1 mm north + its lateral run, all in parallel:
 #                                              0.08 (was 0.04 with the old rows). One band, mean run 3.3 mm, w 3:
 #                                              0.27 ... 0.30.                  low 0.08   likely 0.15   high 0.30
-#                                              (before f635fd7: 0.04 / 0.08 / 0.13)
+#                                              (before 0a89a16: 0.04 / 0.08 / 0.13)
 #  h via arrays (partial self, 0.4 mm drill):  L1 = 0.2*h*(ln(4h/0.4)+1) nH: h 1.6: 1.21 nH /20 = 0.06; h 1.3:
 #    0.93 /18 = 0.05; h 0.2: 0.07 /14 = 0.005; sum 0.11 if the vias did not couple. Their vertical part is already in
 #    b; the vias at 1 mm pitch couple strongly:  0.05                0.10                0.25
-#  i In1 slot under Q2's body: the SW via rows h 26.1 / 27.1 (since f635fd7 x 16.9 ... 19.9, 8 vias) with 1.0 mm
+#  i In1 slot under Q2's body: the SW via rows h 26.1 / 27.1 (since 0a89a16 x 16.9 ... 19.9, 8 vias) with 1.0 mm
 #    inner clearance cut In1 at h 24.7 ... 28.5 (3.8 mm) where the return image of Q2's drain-to-source current
 #    runs north. Measured from the In1 fill: slot x 12 ... 17.5, return passes west of it (x 8.6 ... 11.6, 3 mm,
 #    6.3 mm off the package centre) and east of it (x 17.6 ... 22.1, 4.5 mm, 3.35 mm off; In1 ends at x 22.5 there).
 #    Two-strip estimate (package band 9 mm at 2 mm height, GMR 0.2235 w, mu0/pi ln(D/GMR) per mm, 3.8 mm) minus the
 #    unslotted plane pair (0.73): 0.24; long-line formula over a short section, so taken as the high value.
 #                                              low 0.08            likely 0.15         high 0.25
-#    Before f635fd7 the slot ran x 12 ... 21.7, across the whole package, leaving the west strip and a 0.4 mm sliver
+#    Before 0a89a16 the slot ran x 12 ... 21.7, across the whole package, leaving the west strip and a 0.4 mm sliver
 #    in the east: same estimate 0.86 (likely about 0.5). The earlier tables did not include this segment.
 #  total (a-i, packages included)             4.1 nH              6.6 nH              10.7 nH
 #  board share (without d, f; Infineon model) 1.1 nH              1.6 nH              2.7 nH
@@ -325,7 +325,7 @@ LOOP_SEGMENTS = [  # (name, low, likely, high) in nH, from the table above
     ("d Q1 TOLT package", 1.5, 2.5, 4.0),
     ("e A SW Q1 source to Q2 drain (d 0.2 mm)", *(1.2566 * 0.2 * 3.4 / w for w in (9.8, 8.4, 7))),
     ("f Q2 TOLT package", 1.5, 2.5, 4.0),
-    ("g Q2 source leads to via rows (f635fd7 rows)", 0.08, 0.15, 0.30),
+    ("g Q2 source leads to via rows (0a89a16 rows)", 0.08, 0.15, 0.30),
     ("h via arrays", 0.05, 0.10, 0.25),
     ("i In1 slot of the SW vias under Q2", 0.08, 0.15, 0.25),
 ]
