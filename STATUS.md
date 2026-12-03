@@ -22,6 +22,10 @@ Stock snapshot `fab/stock_2026-12-02.csv` (closes two items of the entry below):
 (basic), D13 / D23 C22395566 (MMSZ5248BS, another maker; the -7-F has 4 in stock). C7-C13 TDK 2220 still 0 at JLC:
 hand-fitted. Q1 / Q2 7 in stock: 3 boards. JLC places 44 parts (standard) / 42 (DAB).
 
+Later the same day (Claude Fable 5.2): every JLC stock figure re-read by code. Bank capacitor alternatives in stock
+at JLC noted in the snapshot, neither verified against the datasheet: TDK C5750X6S2W225KT000N (C445674, 498) and
+PSA FS55S225K451EGG (C6807774, 271). Second source for D13 / D23: Yangjie MMSZ5248BS (C20602093, 3227).
+
 To verify at order time:
 - **7 vias in SMD pads** (entry below): order "via in pad, filled and capped", or move them.
 - 2 oz outer / 1 oz inner with JLC04161H-7628 (or the stack JLC offers), ENIG, press-fit holes 1.475 +-0.05 mm.
