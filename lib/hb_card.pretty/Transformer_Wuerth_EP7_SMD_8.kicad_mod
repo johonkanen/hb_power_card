@@ -130,4 +130,15 @@
 			)
 		)
 	)
+	(model "${KIPRJMOD}/../lib/hb_card.3dshapes/Transformer_Wuerth_EP7_SMD_8.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

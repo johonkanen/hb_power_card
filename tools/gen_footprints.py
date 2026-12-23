@@ -17,6 +17,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRETTY = os.path.join(ROOT, "lib", "hb_card.pretty")
 IMPORTED = []
+SHAPES = os.path.join(ROOT, "lib", "hb_card.3dshapes")      # tools/gen_models.py
+MODEL_URI = "${KIPRJMOD}/../lib/hb_card.3dshapes/%s.step"
+WITH_MODEL = ("Infineon_PG-HDSOP-16_TOLT", "Transformer_Wuerth_EP7_SMD_8", "Samtec_SHF-105-01-L-D-TH", "Wuerth_REDCUBE-PressFit_7462810_M3")
 
 
 def n(v):
@@ -59,13 +62,20 @@ def npth(x, y, d):
             f'\t\t(layers "*.Cu" "*.Mask")\n\t)\n')
 
 
+def model(name):
+    if name not in WITH_MODEL:
+        return ""
+    return (f'\t(model "{MODEL_URI % name}"\n' + "".join(f"\t\t({k}\n\t\t\t(xyz {v} {v} {v})\n\t\t)\n" for k, v in (("offset", 0), ("scale", 1), ("rotate", 0)))
+            + "\t)\n")
+
+
 def footprint(name, descr, attr, body, ref_y, val_y):
     return (f'(footprint "{name}"\n\t(version 20260206)\n\t(generator "hb_card_gen_footprints")\n\t(layer "F.Cu")\n'
             f'\t(descr "{descr}")\n' + text("property", "Reference", "REF**", 0, ref_y, "F.SilkS")
             + text("property", "Value", name, 0, val_y, "F.Fab")
             + (f"\t(attr {attr})\n" if attr else "") + body
             + text("fp_text user", "", "", 0, 0, "F.Fab").replace('fp_text user "" ""', 'fp_text user "${REFERENCE}"')
-            + ")\n")
+            + model(name) + ")\n")
 
 
 def tolt():
@@ -168,6 +178,10 @@ def main():
     for name in IMPORTED:
         if not os.path.exists(os.path.join(PRETTY, name + ".kicad_mod")):
             print(f"gen_footprints: imported footprint {name} is missing")
+            bad = 1
+    for name in WITH_MODEL:
+        if not os.path.exists(os.path.join(SHAPES, name + ".step")):
+            print(f"gen_footprints: 3D model of {name} is missing (tools/gen_models.py)")
             bad = 1
     have = {f[:-10] for f in os.listdir(PRETTY) if f.endswith(".kicad_mod")}
     stray = have - set(SPECS) - set(IMPORTED)

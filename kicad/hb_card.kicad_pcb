@@ -1233,6 +1233,17 @@
 			(uuid "e6026a17-de8c-42fb-bce1-e671103d098a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hb_card.3dshapes/Infineon_PG-HDSOP-16_TOLT.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -3676,6 +3687,17 @@
 			(uuid "52472435-fb30-4495-a6d5-188474b419af")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hb_card.3dshapes/Infineon_PG-HDSOP-16_TOLT.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -8850,6 +8872,17 @@
 			(uuid "89bde35f-97a5-4907-a032-d8e429f72586")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hb_card.3dshapes/Samtec_SHF-105-01-L-D-TH.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_2220_5750Metric"
 		(layer "B.Cu")
@@ -9469,6 +9502,17 @@
 			(uuid "c63a56b4-9df4-413d-8c8e-473500c716ff")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hb_card.3dshapes/Transformer_Wuerth_EP7_SMD_8.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_1210_3225Metric"
 		(layer "B.Cu")
@@ -10051,6 +10095,17 @@
 			(uuid "e0d2416b-48bc-42eb-a681-a97538ff7c98")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hb_card.3dshapes/Wuerth_REDCUBE-PressFit_7462810_M3.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_1210_3225Metric"
 		(layer "B.Cu")
@@ -13070,6 +13125,17 @@
 			(uuid "defd2135-defd-4584-9872-0f86ee022429")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hb_card.3dshapes/Wuerth_REDCUBE-PressFit_7462810_M3.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_1210_3225Metric"
 		(layer "B.Cu")
@@ -13457,6 +13523,17 @@
 			(uuid "b5158e6a-1860-4de5-8c7d-5877c5c136b3")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/hb_card.3dshapes/Wuerth_REDCUBE-PressFit_7462810_M3.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")

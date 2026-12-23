@@ -3,6 +3,15 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
+## 2026-12-23: 3D models for the project footprints (Claude Opus 5.6)
+
+`tools/gen_models.py` (CadQuery) writes `lib/hb_card.3dshapes/*.step` for Q1 / Q2 (TOLT), T1 (EP7), J5 (SHF) and J1-J3
+(7462810); `tools/gen_footprints.py` links them and checks that the files exist. Outside sizes from the datasheets, inner
+detail simplified. J1-J3 have their pins cut to 0.5 mm above side A. D10 / D20 are not fitted and have no model. On the
+board only the model links were added; `tools/check_all.sh` passed.
+
+The README shows renders and copper layers, plotted by `.github/workflows/board-plots.yml` on every board change.
+
 
 ## 2026-12-02: fab outputs for JLCPCB, merged with the fab script below (Claude Opus 5.5)
 

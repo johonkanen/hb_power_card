@@ -98,4 +98,15 @@
 			)
 		)
 	)
+	(model "${KIPRJMOD}/../lib/hb_card.3dshapes/Wuerth_REDCUBE-PressFit_7462810_M3.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
