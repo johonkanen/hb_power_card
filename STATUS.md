@@ -3,6 +3,15 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
+## 2026-12-23: order files refreshed with today's JLC stock (Claude Opus 5.6)
+
+`fab/stock_2026-12-23.csv`: every JLC figure re-read by code. The bank capacitors C7-C9 / C11-C13 are in stock again (500)
+and go to JLC; Q1 / Q2 are at 0 and are hand-soldered (user decision, `HAND` in `fab/make_jlc.py`). JLC places 48 parts
+(standard) / 46 (DAB). `tools/check_all.sh` passed; Gerbers, drills and positions are the same as in the set of
+2026-12-03. The zener's second source C20602093 is no longer found by code. `fab/ORDER.md`: PCB remark for the press-fit
+holes (JLC lists +-0.05 mm), two questions to JLC (prepreg with 2 oz outer copper, via in pad on 4 layers).
+
+
 ## 2026-12-23: 3D models for the project footprints (Claude Opus 5.6)
 
 `tools/gen_models.py` (CadQuery) writes `lib/hb_card.3dshapes/*.step` for Q1 / Q2 (TOLT), T1 (EP7), J5 (SHF) and J1-J3

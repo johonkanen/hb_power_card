@@ -19,35 +19,38 @@ populations: **standard** (AFE legs, inverter legs) and **dab** (DAB primary / s
 |---|---|
 | Layers | 4 |
 | Size | 33.0 × 58.0 mm, 1.6 mm thick |
-| Stackup | **JLC04161H-7628**, **outer copper 2 oz, inner copper 1 oz**. If JLC offers 2 oz outer only with another 4-layer stack, take it. The insulation rules assume about 0.2 mm prepreg between F.Cu / In1 and B.Cu / In2: check the stack's prepreg thickness |
+| Stackup | **JLC04161H-7628**, **outer copper 2 oz, inner copper 1 oz**. If JLC offers 2 oz outer only with another 4-layer stack, take it. The insulation rules assume about 0.2 mm prepreg between F.Cu / In1 and B.Cu / In2. JLC's page shows 0.21 mm for JLC04161H-7628, drawn with 1 oz outer copper only (2026-12-23): **ask JLC for the thickness with 2 oz outer / 1 oz inner** |
 | Surface finish | **ENIG** (needed for the press-fit holes, below) |
 | Minimum track / space | 0.2 / 0.2 mm |
 | Vias | 0.3 mm drill / 0.6 mm pad, power vias 0.4 / 0.8 mm |
-| **Via in pad** | **Yes, filled and capped**: 7 vias touch a same-net SMD pad (C40, C42, R5, R10, T1, U1, U5; list in `via_in_pad.txt`). Without it solder wicks down these vias |
-| Press-fit holes | **12 holes, 1.475 mm finished, ±0.05 mm** (J1, J2, J3: Wuerth REDCUBE 7462810, 4 pins each; datasheet value for chemical finishes). Put this in the order remark or choose JLC's press-fit option: it is tighter than standard PTH tolerance |
+| **Via in pad** | **Yes, filled and capped**: 7 vias touch a same-net SMD pad (C40, C42, R5, R10, T1, U1, U5; list in `via_in_pad.txt`). Without it solder wicks down these vias. JLC's page does not say whether it is offered on 4 layers: ask |
+| Press-fit holes | **12 holes, 1.475 mm finished, ±0.05 mm** (J1, J2, J3: Wuerth REDCUBE 7462810, 4 pins each; datasheet value for chemical finishes). JLC lists ±0.05 mm for press-fit holes on multilayer ENIG boards when the holes are named in the PCB remark (2026-12-23). **PCB remark:** "J1, J2, J3: 12 press-fit holes, 1.475 mm finished, ±0.05 mm" |
 | Other holes | 4 × 2.7 mm NPTH (clamp holes), 1 × 2.6 mm PTH (J4, MID lead, DAB only), 10 × 0.74 mm PTH (J5 header) |
 | Solder mask / silk | any colour. Silk is plotted with the mask openings subtracted (DRC lists 89 silk warnings, cosmetic) |
 
 ## Assembly settings
 
-- **Both sides.** Standard: 44 parts (28 top, 16 bottom). DAB: 42 parts (26 top, 16 bottom).
+- **Both sides.** Standard: 48 parts (26 top, 22 bottom). DAB: 46 parts (24 top, 22 bottom).
+- Two assembly orders, one per population. One unit needs 4 standard and 2 DAB cards.
 - Upload the population's `jlc_bom.csv` and `jlc_cpl.csv`.
 - **Check every part's rotation in JLC's placement preview, on both sides.** The corrections in `make_cpl.py` are
   the usual KiCad → JLC values (SOIC-8 270°, SOD-323 180°). The bottom-side sign has not been checked on a real
-  order. The TOLT switches (Q1, Q2) have no known correction: pin 1 (source) and the drain row must match the
-  footprint.
+  order.
 - No fiducials on the board. JLC places using the pads, or adds fiducials on the panel rails.
-- **Q1 / Q2 (IMLT65R020M2H, C25949730): JLC had 7 in stock on 2026-12-02**, 2 per board, so 3 boards at most.
-  For more, consign parts (DigiKey had 1381 on 2026-11-22) or pre-order through JLC global sourcing.
+- **Q1 / Q2 are not in the JLC files** (user 2026-12-23: hand-soldered; JLC stock 0). Their pads and T1's stay empty at
+  JLC: ask that no solder paste is printed on them.
 
 ## Hand-fitted after assembly (`*/hand_fit.csv`)
 
 | Part | Why |
 |---|---|
-| C7-C9, C11-C13: TDK C5750X6S2W225K250KA (2220, 2.2 µF 450 V) | 0 in stock at JLC: buy at a distributor (or consign) |
+| Q1, Q2: Infineon IMLT65R020M2H (TOLT) | hand-soldered, 2 per card; 0 in stock at JLC on 2026-12-23: buy at DigiKey |
 | J1, J2, J3: Wuerth 7462810 REDCUBE M3 | press-fit, needs a press tool |
 | J5: Samtec SHF-105-01-L-D-TH | through-hole |
 | T1: EP7 transformer | hand-wound (bobbin Wuerth 070-7148, EP7 cores) |
 | J4 (DAB only): MID lead hole | the lead is soldered in |
+
+The bank capacitors C7-C9, C11-C13 (TDK C5750X6S2W225K250KA, C2168251) are fitted by JLC since 2026-12-23: 500 in
+stock, 6 per card.
 
 DNP in both populations: D10, D20. Standard leaves J4 empty; DAB leaves R1 and R2 off.

@@ -10,7 +10,8 @@ import csv, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-HAND = {"T1": "hand-wound transformer (EP7 bobbin 070-7148)"}
+HAND = {"T1": "hand-wound transformer (EP7 bobbin 070-7148)",
+        "Q1": "hand-soldered (user 2026-12-23; JLC stock 0)", "Q2": "hand-soldered (user 2026-12-23; JLC stock 0)"}
 
 
 def smd_refs():
@@ -35,7 +36,7 @@ def main(variant, outdir):
         fitted += refs
         why = None
         if any(x in HAND for x in refs):
-            why = "; ".join(HAND[x] for x in refs if x in HAND)
+            why = "; ".join(dict.fromkeys(HAND[x] for x in refs if x in HAND))
         elif not all(smd.get(x) for x in refs):
             why = "through-hole / press-fit"
         elif not r["jlc_code"]:
