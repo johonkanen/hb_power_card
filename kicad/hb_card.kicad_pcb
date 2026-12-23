@@ -4103,7 +4103,7 @@
 				)
 			)
 		)
-		(property "MPN" "1 MOhm 1206 200 V"
+		(property "MPN" "Yageo RV1206FR-071ML 500 V"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4537,7 +4537,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "n.f."
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4583,7 +4583,7 @@
 				)
 			)
 		)
-		(property "Fit" "SD"
+		(property "Fit" "-"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4595,7 +4595,7 @@
 				)
 			)
 		)
-		(property "MPN" "0 Ohm 0805"
+		(property "MPN" ""
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4607,7 +4607,7 @@
 				)
 			)
 		)
-		(property "Note" "the one point where GND joins DC-"
+		(property "Note" "0R for bench tests of a loose card only: GND joins DC- on the baseboard"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4622,7 +4622,7 @@
 		(path "/5e274d13-a414-4d26-9818-9294f520d5d8/c2033deb-2fbd-564a-a0a2-27e92e31d78c")
 		(sheetname "01 Power stage")
 		(sheetfile "01_power_stage.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -6724,7 +6724,7 @@
 				)
 			)
 		)
-		(property "MPN" "1 MOhm 1206 200 V"
+		(property "MPN" "Yageo RV1206FR-071ML 500 V"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9291,7 +9291,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "EP7 8t : 2 x (19t + 3t)"
+		(property "Value" "EP7 8t : 2 x (16t + 3t)"
 			(at 0 -6.3 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -9354,7 +9354,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "primary 8t (1-2); each secondary 19t (A-B) + 3t (B-C), C = Kelvin source; adjust on the prototype"
+		(property "Note" "primary 8t (1-2); each secondary 16t (A-B) + 3t (B-C), C = Kelvin source; start value, measure on the first card"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)

@@ -5,8 +5,8 @@ assembly BOM (written by fab/make_jlc.py).
   python3 fab/make_cpl.py POS.csv JLC_BOM.csv OUT.csv
 
 Columns Designator, Mid X, Mid Y, Layer, Rotation. Coordinates are KiCad's (bottom side not mirrored, as JLC
-expects). Rotation: KiCad's angle plus a per-package correction for JLC's reel orientation (top: + corr, bottom:
-- corr), the usual KiCad -> JLC values (as in ac_psu_kicad/fab/make_cpl.py). The TOLT has no known correction:
+expects). Rotation: KiCad's angle plus a per-package correction for JLC's reel orientation: top angle + corr,
+bottom 180 - angle + corr (JLC looks at the bottom side from below), the usual KiCad -> JLC values (as in ac_psu_kicad/fab/make_cpl.py). The TOLT has no known correction:
 JLC's placement preview is the final check for every part on both sides before the order is confirmed.
 """
 import csv, re, sys
@@ -31,7 +31,7 @@ def main(pos, bom, out):
         seen.add(ref)
         side = r["Side"].strip().lower()
         c = corr(r["Package"])
-        rot = (float(r["Rot"]) + (c if side == "top" else -c)) % 360
+        rot = (float(r["Rot"]) + c if side == "top" else 180 - float(r["Rot"]) + c) % 360
         rows.append([ref, f"{float(r['PosX']):.4f}mm", f"{float(r['PosY']):.4f}mm",
                      "Top" if side == "top" else "Bottom", f"{rot:g}"])
     missing = sorted(want - seen)

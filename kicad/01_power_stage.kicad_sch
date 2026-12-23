@@ -4131,7 +4131,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "1 MOhm 1206 200 V"
+		(property "MPN" "Yageo RV1206FR-071ML 500 V"
 			(at 127 198.12 0)
 			(effects
 				(font
@@ -4289,7 +4289,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "1 MOhm 1206 200 V"
+		(property "MPN" "Yageo RV1206FR-071ML 500 V"
 			(at 127 228.6 0)
 			(effects
 				(font
@@ -4397,7 +4397,7 @@
 		)
 		(uuid "0bdd0cc8-42fe-5b80-87a4-6e0d103b3707")
 	)
-	(text "GND joins DC- at one point"
+	(text "GND to DC-: on the baseboard, not here"
 		(exclude_from_sim no)
 		(at 254 177.8 0)
 		(effects
@@ -4415,7 +4415,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "c2033deb-2fbd-564a-a0a2-27e92e31d78c")
 		(property "Reference" "R5"
 			(at 271.78 194.31 270)
@@ -4425,7 +4425,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "n.f."
 			(at 271.78 196.09 270)
 			(effects
 				(font
@@ -4460,7 +4460,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "SD"
+		(property "Fit" "-"
 			(at 271.78 198.12 0)
 			(effects
 				(font
@@ -4469,7 +4469,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0 Ohm 0805"
+		(property "MPN" ""
 			(at 271.78 198.12 0)
 			(effects
 				(font
@@ -4478,7 +4478,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "the one point where GND joins DC-"
+		(property "Note" "0R for bench tests of a loose card only: GND joins DC- on the baseboard"
 			(at 271.78 198.12 0)
 			(effects
 				(font
@@ -4610,7 +4610,7 @@
 			)
 		)
 	)
-	(text "R5 sits near the LS driver. GND = reference of the CTRL header, the driver\ninputs and the transformer driver."
+	(text "R5 is not fitted: GND joins DC- on the baseboard. Fitted, it would bypass the DAB shunt and\ncarry bus current if a DC- lead opens. 0R only for bench tests of a loose card."
 		(exclude_from_sim no)
 		(at 254 213.36 0)
 		(effects

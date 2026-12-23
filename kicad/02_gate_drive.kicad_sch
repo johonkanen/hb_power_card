@@ -8394,7 +8394,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "EP7 8t : 2 x (19t + 3t)"
+		(property "Value" "EP7 8t : 2 x (16t + 3t)"
 			(at 185.42 219.71 0)
 			(effects
 				(font
@@ -8448,7 +8448,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "primary 8t (1-2); each secondary 19t (A-B) + 3t (B-C), C = Kelvin source; adjust on the prototype"
+		(property "Note" "primary 8t (1-2); each secondary 16t (A-B) + 3t (B-C), C = Kelvin source; start value, measure on the first card"
 			(at 190.5 210.82 0)
 			(effects
 				(font

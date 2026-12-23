@@ -3,6 +3,21 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
+## 2026-12-23: parts list after the design review (Claude Opus 5.6)
+
+Parts list only, no copper change (branch `review-fixes`; `tools/update_board.py` carries values, DNP marks and fields
+from `tools/parts.py` to the board).
+
+- **R5 is not fitted any more.** GND joins DC- on the baseboard (R96: PGND, R97: ISOPGND). With R5 fitted as well, the DAB
+  secondary card bypassed the current shunt R64, and any card would have carried bus current through R5 and its header
+  if its DC- lead came loose. A loose card on the bench needs a GND to DC- link: 0R at R5, taken out afterwards.
+- **R1 / R2: 500 V type** Yageo RV1206FR-071ML (C706459); the 200 V part saw 225 V at a 450 V bus.
+- **T1: 16 + 3 turns as the start value** (19 + 3 gave about 20.3 V, above the 18 V zeners). Pin table card / Wuerth in
+  `fab/ORDER.md`.
+- `fab/make_cpl.py`: bottom-side rotation is 180 - angle + correction (as in kicad-jlcpcb-tools). JLC places 47 parts
+  (standard) / 45 (DAB). Diode directions for JLC's preview are in `fab/ORDER.md`.
+
+
 ## 2026-12-23: order files refreshed with today's JLC stock (Claude Opus 5.6)
 
 `fab/stock_2026-12-23.csv`: every JLC figure re-read by code. The bank capacitors C7-C9 / C11-C13 are in stock again (500)
@@ -585,7 +600,7 @@ Options are listed in the question to the user (see the session report); nothing
 | TL431 option as SOT-23 + 62k / 10k divider, all unfitted | 18.0 V shunt regulator across the + rail |
 | ADuM7701 VDD1: 820R 1206 + MM3Z5V1 from HS +18 V | Today's U5 circuit (R59 470R + D8) scaled from 15 V to 18 V; 470R would dissipate 0.35 W |
 | **XC6206P332MR 3.3 V regulator for the ADuM7701 logic side** (not in the plan) | On the baseboard MCLK / MDAT are 3.3 V signals (U5 / U4 side 2 is on VCC / 3V3_ISO), and the header carries only 5 V and 15 V. The pinout stays as planned |
-| GND joins DC− through R5 (0R 0805) | The plan asks for one joining point; a part makes it visible to ERC and DRC |
+| GND joins DC− through R5 (0R 0805) | The plan asks for one joining point; a part makes it visible to ERC and DRC. Since 2026-12-23 R5 is not fitted: the baseboard joins them |
 | IXDN609 pin 3 left open | It is n.c. on the IXDN; the gate card ties the IXDD's EN to the supply only |
 | Clamp holes at h 23.2 and 40.2 (the package centres), x 4.0 and 29.0 | `sketch/gen.py` draws each bar 6 mm tall, centred on the package centre, screws on the bar centre line |
 | Schematic drawn netlist-style (a net name on every pin) | Fast to generate and to check against the netlist |

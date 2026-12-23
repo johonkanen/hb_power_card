@@ -39,9 +39,9 @@ row(sh, g(100), g(180), [("R2", "MID", "DC-")])
 sh.text("3 + 3 (user 2026-11-23; the plan had 4 + 4 and an RC damper footprint). DAB: the transformer split capacitors;\n"
         "Sense / Plain: series pairs across the bus. R1 / R2 1 MOhm: MID balance, not fitted on DAB cards.", g(20), g(198))
 
-title(sh, "GND joins DC- at one point", g(200), g(140))
+title(sh, "GND to DC-: on the baseboard, not here", g(200), g(140))
 two(sh, "R5", g(214), g(156), "GND", "DC-", horizontal=True)
-sh.text("R5 sits near the LS driver. GND = reference of the CTRL header, the driver\n"
-        "inputs and the transformer driver.", g(200), g(168))
+sh.text("R5 is not fitted: GND joins DC- on the baseboard. Fitted, it would bypass the DAB shunt and\n"
+        "carry bus current if a DC- lead opens. 0R only for bench tests of a loose card.", g(200), g(168))
 
 finish(sh, "sheet01", REFS)

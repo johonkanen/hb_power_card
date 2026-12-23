@@ -30,12 +30,14 @@ populations: **standard** (AFE legs, inverter legs) and **dab** (DAB primary / s
 
 ## Assembly settings
 
-- **Both sides.** Standard: 48 parts (26 top, 22 bottom). DAB: 46 parts (24 top, 22 bottom).
+- **Both sides.** Standard: 47 parts (25 top, 22 bottom). DAB: 45 parts (23 top, 22 bottom).
 - Two assembly orders, one per population. One unit needs 4 standard and 2 DAB cards.
 - Upload the population's `jlc_bom.csv` and `jlc_cpl.csv`.
 - **Check every part's rotation in JLC's placement preview, on both sides.** The corrections in `make_cpl.py` are
-  the usual KiCad → JLC values (SOIC-8 270°, SOD-323 180°). The bottom-side sign has not been checked on a real
-  order.
+  the usual KiCad → JLC values (SOIC-8 270°, SOD-323 180°); bottom side 180° − angle + correction, as in the KiCad
+  plugin kicad-jlcpcb-tools. They have not been through a real order.
+- **Which way the diodes point** (T1 end up, header end down; D11 and D12 are on the bottom side, the others on the top; the band is the cathode):
+  band **up** (T1 end) on D12, D13, D14, D22, D24; band **down** (header end) on D11, D23; band **towards U2** on D21.
 - No fiducials on the board. JLC places using the pads, or adds fiducials on the panel rails.
 - **Q1 / Q2 are not in the JLC files** (user 2026-12-23: hand-soldered; JLC stock 0). Their pads and T1's stay empty at
   JLC: ask that no solder paste is printed on them.
@@ -53,4 +55,25 @@ populations: **standard** (AFE legs, inverter legs) and **dab** (DAB primary / s
 The bank capacitors C7-C9, C11-C13 (TDK C5750X6S2W225K250KA, C2168251) are fitted by JLC since 2026-12-23: 500 in
 stock, 6 per card.
 
-DNP in both populations: D10, D20. Standard leaves J4 empty; DAB leaves R1 and R2 off.
+DNP in both populations: D10, D20, **R5** (since 2026-12-23). GND joins DC- on the baseboard (R96, R97). A 0R at R5 would
+bypass the DAB shunt R64 and would carry bus current if a DC- lead came loose. For a bench test of a loose card, GND
+needs a link to DC-: fit 0R at R5 and take it out again before the card goes into the unit.
+Standard leaves J4 empty; DAB leaves R1 and R2 off. R1 / R2 must be 500 V parts: each sees half the bus, 225 V at 450 V.
+
+## Winding T1
+
+Primary 8 turns; each secondary 16 turns + 3 turns, tapped at the Kelvin source. This is a start value: 19 + 3 turns gave
+about 20.3 V in the calculation and drove the 18 V zeners D13 / D23 into conduction; 16 + 3 gave 18.0 V / -2.7 V in the
+simulation. Wind one, measure both supplies of the first card, then wind the rest. The card's pads and the Wuerth
+bobbin count their pins differently:
+
+| Card pad | Net | Wuerth pin |
+|---|---|---|
+| 1 | TR_P1 | 1 |
+| 2 | TR_P2 | 2 |
+| 3 | LS_KS (tap) | 3 |
+| 4 | LS_TA | 4 |
+| 5 | LS_TB | 8 |
+| 6 | HS_KS (tap) | 5 |
+| 7 | HS_TB | 6 |
+| 8 | HS_TA | 7 |

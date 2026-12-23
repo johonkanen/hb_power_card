@@ -33,7 +33,8 @@ def mark(sh, ref):
     assert ref not in USED, f"{ref} placed twice"
     USED.add(ref)
     if not parts.fit(ref):
-        node = next(c for c in reversed(sh.tree) if isinstance(c, list) and c[0] == "symbol")
+        node = next(c for c in reversed(sh.tree) if isinstance(c, list) and c[0] == "symbol"
+                    and any(isinstance(q, list) and q[:3] == ["property", "Reference", ref] for q in c))
         find(node, "dnp")[1] = Sym("yes")
 
 
