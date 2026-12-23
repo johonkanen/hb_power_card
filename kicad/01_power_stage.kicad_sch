@@ -1691,7 +1691,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "hb_card:WireHole_D4.6mm_Drill2.6mm"
+		(property "Footprint" "hb_card:WireHole_D4.6mm_Drill3.0mm"
 			(at 203.2 45.72 0)
 			(effects
 				(font

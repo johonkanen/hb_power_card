@@ -10497,11 +10497,11 @@
 			)
 		)
 	)
-	(footprint "hb_card:WireHole_D4.6mm_Drill2.6mm"
+	(footprint "hb_card:WireHole_D4.6mm_Drill3.0mm"
 		(layer "B.Cu")
 		(uuid "7a26417c-1df6-458e-813f-6e54897e1960")
 		(at 6.149999 48.55 180)
-		(descr "Plated wire hole 2.6 mm, pad 4.6 mm (MID fly lead, DAB cards)")
+		(descr "Plated wire hole 3.0 mm, pad 4.6 mm (MID fly lead, DAB cards)")
 		(property "Reference" "J4"
 			(at 0 3.6 0)
 			(layer "B.SilkS")
@@ -10632,7 +10632,7 @@
 		(pad "1" thru_hole circle
 			(at 0 0 180)
 			(size 4.6 4.6)
-			(drill 2.6)
+			(drill 3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "MID")

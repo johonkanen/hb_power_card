@@ -153,14 +153,15 @@ def term():
 
 
 def midhole():
-    """Solder hole for the MID fly lead of the DAB transformer (plan section 10): 2.6 mm finished. Pad 4.6 mm, not the 5.0 mm
+    """Solder hole for the MID fly lead of the DAB transformer (plan section 10): 3.0 mm finished (2.6 mm
+    until 2026-12-23; a 2.5 mm2 stranded lead is about 2.1 mm, 4 mm2 about 2.6 mm). Pad 4.6 mm, not the 5.0 mm
     of the plan: between J1 and J2 (12.3 mm apart) a 5.0 mm pad leaves 1.4 mm to J2 where 1.5 mm is wanted."""
-    b = circle(0, 0, 2.3, "F.Fab", 0.1) + circle(0, 0, 2.55, "F.CrtYd", 0.05) + tht(1, 0, 0, 4.6, 2.6)
-    return footprint("WireHole_D4.6mm_Drill2.6mm", "Plated wire hole 2.6 mm, pad 4.6 mm (MID fly lead, DAB cards)", "through_hole", b, -3.6, 3.6)
+    b = circle(0, 0, 2.3, "F.Fab", 0.1) + circle(0, 0, 2.55, "F.CrtYd", 0.05) + tht(1, 0, 0, 4.6, 3.0)
+    return footprint("WireHole_D4.6mm_Drill3.0mm", "Plated wire hole 3.0 mm, pad 4.6 mm (MID fly lead, DAB cards)", "through_hole", b, -3.6, 3.6)
 
 
 SPECS = {"Infineon_PG-HDSOP-16_TOLT": tolt, "ClampHole_M2.5_NPTH_2.7mm": hole, "Transformer_Wuerth_EP7_SMD_8": ep7,
-         "Samtec_SHF-105-01-L-D-TH": hdr, "Wuerth_REDCUBE-PressFit_7462810_M3": term, "WireHole_D4.6mm_Drill2.6mm": midhole}
+         "Samtec_SHF-105-01-L-D-TH": hdr, "Wuerth_REDCUBE-PressFit_7462810_M3": term, "WireHole_D4.6mm_Drill3.0mm": midhole}
 
 
 def main():

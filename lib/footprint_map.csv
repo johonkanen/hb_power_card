@@ -20,7 +20,7 @@ R5,Resistor_SMD:R_0805_2012Metric
 J1,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3
 J2,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3
 J3,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3
-J4,hb_card:WireHole_D4.6mm_Drill2.6mm
+J4,hb_card:WireHole_D4.6mm_Drill3.0mm
 H1,hb_card:ClampHole_M2.5_NPTH_2.7mm
 H2,hb_card:ClampHole_M2.5_NPTH_2.7mm
 H3,hb_card:ClampHole_M2.5_NPTH_2.7mm

@@ -1,8 +1,8 @@
-(footprint "WireHole_D4.6mm_Drill2.6mm"
+(footprint "WireHole_D4.6mm_Drill3.0mm"
 	(version 20260206)
 	(generator "hb_card_gen_footprints")
 	(layer "F.Cu")
-	(descr "Plated wire hole 2.6 mm, pad 4.6 mm (MID fly lead, DAB cards)")
+	(descr "Plated wire hole 3.0 mm, pad 4.6 mm (MID fly lead, DAB cards)")
 	(property "Reference" "REF**"
 		(at 0 -3.6 0)
 		(layer "F.SilkS")
@@ -13,7 +13,7 @@
 			)
 		)
 	)
-	(property "Value" "WireHole_D4.6mm_Drill2.6mm"
+	(property "Value" "WireHole_D4.6mm_Drill3.0mm"
 		(at 0 3.6 0)
 		(layer "F.Fab")
 		(effects
@@ -47,7 +47,7 @@
 	(pad "1" thru_hole circle
 		(at 0 0)
 		(size 4.6 4.6)
-		(drill 2.6)
+		(drill 3)
 		(layers "*.Cu" "*.Mask")
 	)
 	(fp_text user "${REFERENCE}"

@@ -25,7 +25,7 @@ populations: **standard** (AFE legs, inverter legs) and **dab** (DAB primary / s
 | Vias | 0.3 mm drill / 0.6 mm pad, power vias 0.4 / 0.8 mm |
 | **Via in pad** | **Yes, filled and capped**: 7 vias touch a same-net SMD pad (C40, C42, R5, R10, T1, U1, U5; list in `via_in_pad.txt`). Without it solder wicks down these vias. JLC's page does not say whether it is offered on 4 layers: ask |
 | Press-fit holes | **12 holes, 1.475 mm finished, ±0.05 mm** (J1, J2, J3: Wuerth REDCUBE 7462810, 4 pins each; datasheet value for chemical finishes). JLC lists ±0.05 mm for press-fit holes on multilayer ENIG boards when the holes are named in the PCB remark (2026-12-23). **PCB remark:** "J1, J2, J3: 12 press-fit holes, 1.475 mm finished, ±0.05 mm" |
-| Other holes | 4 × 2.7 mm NPTH (clamp holes), 1 × 2.6 mm PTH (J4, MID lead, DAB only), 10 × 0.74 mm PTH (J5 header) |
+| Other holes | 4 × 2.7 mm NPTH (clamp holes), 1 × 3.0 mm PTH (J4, MID lead, DAB only), 10 × 0.74 mm PTH (J5 header) |
 | Solder mask / silk | any colour. Silk is plotted with the mask openings subtracted (DRC lists 89 silk warnings, cosmetic) |
 
 ## Assembly settings

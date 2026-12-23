@@ -20,7 +20,7 @@ R5,R,n.f.,Resistor_SMD:R_0805_2012Metric,,,0R for bench tests of a loose card on
 J1,TERM,DC+,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3,SD,Wuerth 7462810,"M3 press-fit, 70 A; cut the pins to 0.5 mm above side A after fitting"
 J2,TERM,DC-,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3,SD,Wuerth 7462810,"M3 press-fit, 70 A"
 J3,TERM,SW,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3,SD,Wuerth 7462810,"M3 press-fit, 70 A"
-J4,TERM,MID lead,hb_card:WireHole_D4.6mm_Drill2.6mm,D,,"plated hole for the transformer's MID fly lead, soldered (DAB cards)"
+J4,TERM,MID lead,hb_card:WireHole_D4.6mm_Drill3.0mm,D,,"plated hole for the transformer's MID fly lead, soldered (DAB cards)"
 H1,HOLE,M2.5 clamp,hb_card:ClampHole_M2.5_NPTH_2.7mm,SD,,"clamp screw, PE"
 H2,HOLE,M2.5 clamp,hb_card:ClampHole_M2.5_NPTH_2.7mm,SD,,"clamp screw, PE"
 H3,HOLE,M2.5 clamp,hb_card:ClampHole_M2.5_NPTH_2.7mm,SD,,"clamp screw, PE"

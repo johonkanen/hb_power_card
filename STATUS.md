@@ -3,6 +3,12 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
+## 2026-12-23: J4 hole 3.0 mm (Claude Opus 5.6)
+
+J4 (MID lead, DAB cards) has a 3.0 mm hole instead of 2.6 mm in the same 4.6 mm pad, so a thicker lead fits; ring 0.8 mm.
+Nothing else on the board moved. A separate commit, so it can be dropped alone.
+
+
 ## 2026-12-23: parts list after the design review (Claude Opus 5.6)
 
 Parts list only, no copper change (branch `review-fixes`; `tools/update_board.py` carries values, DNP marks and fields
