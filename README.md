@@ -6,6 +6,11 @@ reference/ holds the GaN totem-pole switch card v3 CADCAM (Proteus) and a photo 
 
 Third-party datasheets, papers and the Infineon SPICE models are not included; reference/DOWNLOADS.md lists them.
 
+## Board
+
+<!-- board-plots:start -->
+<!-- board-plots:end -->
+
 ## License
 
 Hardware design files and documentation: CERN-OHL-P-2.0. Software: MIT. See LICENSE for which files are which.
