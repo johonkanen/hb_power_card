@@ -9354,7 +9354,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "primary 8t (1-2); each secondary 16t (A-B) + 3t (B-C), C = Kelvin source; start value, measure on the first card"
+		(property "Note" "8t from pad 2 to 1; each secondary 16t TA-TB + 3t TB-KS, all in one direction (fab/ORDER.md); measure the first card"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)

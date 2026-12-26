@@ -13,7 +13,8 @@ import csv, re, sys
 
 CORR = [  # (package regex, degrees)
     (r"SOIC-", 270),
-    (r"D_SOD-323", 180),
+    # D_SOD-323: none. JLC's drawings (name ends in -RD) have the cathode on the left as KiCad has; the previews recorded in
+    # kicad-jlcpcb-tools (tests/fixtures/jlcfootprint/truth_presses.csv) need 0
 ]
 
 

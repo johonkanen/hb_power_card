@@ -84,7 +84,7 @@ PARTS = [
     ("C31", "C", "4.7u 50V", C0805, ALL, "4.7 uF 50 V X7R 0805", "LS +rail"),
     ("C32", "C", "4.7u", C0603, ALL, "4.7 uF 16 V X5R 0603", "LS -rail"),
     ("T1", "T_EP7", "EP7 8t : 2 x (16t + 3t)", EP7, ALL, "Wuerth 070-7148 bobbin + EP7 core set, wound by hand",
-     "primary 8t (1-2); each secondary 16t (A-B) + 3t (B-C), C = Kelvin source; start value, measure on the first card"),
+     "8t from pad 2 to 1; each secondary 16t TA-TB + 3t TB-KS, all in one direction (fab/ORDER.md); measure the first card"),
     ("U5", "IXDN609", "IXDN609SIATR", SOIC8, ALL, "IXYS IXDN609SIATR", "transformer driver"),
     ("C40", "C", "4.7u 50V", C0805, ALL, "4.7 uF 50 V X7R 0805", "U5 supply"),
     ("C41", "C", "100n", C0603, ALL, "", "U5 supply"),

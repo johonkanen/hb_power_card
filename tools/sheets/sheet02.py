@@ -41,11 +41,11 @@ two(sh, "C42", g(100), g(190), "TR_P2", "GND")
 chip(sh, "T1", g(150), g(166), {1: "TR_P1", 2: "TR_P2", 8: "HS_TA", 7: "HS_TB", 6: "HS_KS",
                                 5: "LS_TB", 4: "LS_TA", 3: "LS_KS"}, n=4)
 sh.text("T1, wound by hand on a Wuerth EP7 SMD bobbin 070-7148 (8 terminals) (dot = start):\n"
-        "  primary 8t: 1 (dot) - 2, driven by U5 through the DC block C42\n"
-        "  HS secondary: 19t 8 (dot) - 7, 3t 7 (dot) - 6;  LS secondary: 19t 5 (dot) - 4, 3t 4 (dot) - 3\n"
-        "  pin 6 / 3 = Kelvin source; + rail from the 22t (D11 / D21), - rail from the 3t tap (D12 / D22).\n"
+        "  primary 8t: 2 (dot) - 1, driven by U5 through the DC block C42, 44 % duty\n"
+        "  HS secondary: 16t 8 (dot) - 7, 3t 7 (dot) - 6;  LS secondary: 16t 4 (dot) - 5, 3t 5 (dot) - 3\n"
+        "  pin 6 / 3 = Kelvin source; + rail from the 19t (D11 / D21), - rail from the 3t tap (D12 / D22).\n"
         "Functional insulation only (switch node to DC-): keep the HS secondary apart from the other windings,\n"
-        "inter-winding capacitance <= 5-10 pF. Turns are a start value: +18 / -3 V at 15 V on the header.\n"
+        "inter-winding capacitance <= 5-10 pF. About +16 / -3 V at 15 V on the header (sim/gate_supply.py).\n"
         "U5 IXDN609SI: pin 3 is n.c. (the gate card's IXDD609 has EN there, tied to the supply).", g(190), g(160))
 
 finish(sh, "sheet02", REFS)

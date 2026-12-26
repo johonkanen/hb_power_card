@@ -3,6 +3,17 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
+## 2026-12-26: fixes after the second review (Claude Opus 5.6)
+
+No copper change.
+
+- **T1: the primary is wound the other way round** (start on pad 2) and the turns stay 16 + 3. The turns of 2026-12-23 were
+  worked out for 50 % duty; the FPGA runs 44 %, which put 0.4-1.7 W into the 200 mW zeners D13 / D23. Now +15.2 to +17.9 V and
+  -2.9 to -3.6 V without zener current (`sim/gate_supply.py`). The winding table in `fab/ORDER.md` named the wrong pin as
+  the tap, and the note on sheet 2 still had 19 turns and a wrong low-side winding: one table now, sheet and order notes agree.
+- **`fab/make_cpl.py`: SOD-323 diodes need no correction** (was 180 degrees: all eight would have been placed backwards).
+  JLC's preview still decides.
+
 ## 2026-12-23: J4 hole 3.0 mm (Claude Opus 5.6)
 
 J4 (MID lead, DAB cards) has a 3.0 mm hole instead of 2.6 mm in the same 4.6 mm pad, so a thicker lead fits; ring 0.8 mm.

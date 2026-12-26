@@ -34,7 +34,8 @@ populations: **standard** (AFE legs, inverter legs) and **dab** (DAB primary / s
 - Two assembly orders, one per population. One unit needs 4 standard and 2 DAB cards.
 - Upload the population's `jlc_bom.csv` and `jlc_cpl.csv`.
 - **Check every part's rotation in JLC's placement preview, on both sides.** The corrections in `make_cpl.py` are
-  the usual KiCad → JLC values (SOIC-8 270°, SOD-323 180°); bottom side 180° − angle + correction, as in the KiCad
+  SOIC-8 270° and none for the SOD-323 diodes (180° until 2026-12-26, which was wrong: JLC's drawings have the cathode
+  where KiCad has it); bottom side 180° − angle + correction, as in the KiCad
   plugin kicad-jlcpcb-tools. They have not been through a real order.
 - **Which way the diodes point** (T1 end up, header end down; D11 and D12 are on the bottom side, the others on the top; the band is the cathode):
   band **up** (T1 end) on D12, D13, D14, D22, D24; band **down** (header end) on D11, D23; band **towards U2** on D21.
@@ -62,18 +63,28 @@ Standard leaves J4 empty; DAB leaves R1 and R2 off. R1 / R2 must be 500 V parts:
 
 ## Winding T1
 
-Primary 8 turns; each secondary 16 turns + 3 turns, tapped at the Kelvin source. This is a start value: 19 + 3 turns gave
-about 20.3 V in the calculation and drove the 18 V zeners D13 / D23 into conduction; 16 + 3 gave 18.0 V / -2.7 V in the
-simulation. Wind one, measure both supplies of the first card, then wind the rest. The card's pads and the Wuerth
-bobbin count their pins differently:
+EP7 core **without air gap** (AL about 1100 nH), bobbin Wuerth 070-7148. Wind every part in the **same direction of
+rotation**, from its start to its end. The start of the primary is on pad **2**, not on pad 1:
 
-| Card pad | Net | Wuerth pin |
-|---|---|---|
-| 1 | TR_P1 | 1 |
-| 2 | TR_P2 | 2 |
-| 3 | LS_KS (tap) | 3 |
-| 4 | LS_TA | 4 |
-| 5 | LS_TB | 8 |
-| 6 | HS_KS (tap) | 5 |
-| 7 | HS_TB | 6 |
-| 8 | HS_TA | 7 |
+| Winding | Turns | Start: card pad / Wuerth pin | End: card pad / Wuerth pin |
+|---|---|---|---|
+| Primary | 8 | 2 TR_P2 / 2 | 1 TR_P1 / 1 |
+| High side, part 1 | 16 | 8 HS_TA / 7 | 7 HS_TB / 6 |
+| High side, part 2 (goes on from there) | 3 | 7 HS_TB / 6 | 6 HS_KS / 5 |
+| Low side, part 1 | 16 | 4 LS_TA / 4 | 5 LS_TB / 8 |
+| Low side, part 2 (goes on from there) | 3 | 5 LS_TB / 8 | 3 LS_KS / 3 |
+
+The tap is **TB**. KS (the Kelvin source) is the end of the winding, not the tap. The card's pads and the Wuerth bobbin
+count their pins differently, so both are given. Keep the high-side secondary apart from the other windings.
+
+Why the sense matters: the FPGA drives the transformer with **44 % duty**, so the two halves of the period differ (+8.4 V /
+-6.6 V on the primary at 15 V). Simulated (`sim/gate_supply.py`), 14.5-16.5 V supply, 3-15 mA load:
+
+| | + rail | - rail | 18 V zeners D13 / D23 | Input at 15 V, idle |
+|---|---|---|---|---|
+| As in the table | 15.2 to 17.9 V | -2.9 to -3.6 V | no current | about 15 mA |
+| Primary the wrong way round | 18.4 to 19.6 V | -2.6 to -3.7 V | **0.4 to 1.7 W in 200 mW parts** | about 140 mA |
+
+These numbers hold for 44 %: do not change the duty register without running the simulation again. Wind one, feed the
+first card with 15 V from a current-limited supply (50 mA), start PWM_TRANS, and measure both rails and the input current
+before winding the rest.

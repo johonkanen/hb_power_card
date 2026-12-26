@@ -161,7 +161,7 @@ The high-side driver corner did not route in three passes (29 connections open a
 - Card height: 33 × 61 mm stays allowed; go back to 58 only if it costs nothing.
 
 **MID on the DAB cards is a soldered lead.**
-- J4 (M3 terminal) is removed. In its place: one plated hole for the transformer's MID fly lead, 2.6 mm finished
+- J4 (M3 terminal) is removed. In its place: one plated hole for the transformer's MID fly lead, 2.6 mm finished (3.0 mm since 2026-12-23)
   hole, 5 mm pad, net MID, on the MID copper of the bank, at least 5 mm from the centres of J1 and J2 so their lugs
   stay free. Fitted (soldered) on DAB cards only.
 - The split capacitors stay on the DAB card. SW keeps its M3 terminal on every card.

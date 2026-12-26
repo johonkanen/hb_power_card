@@ -8448,7 +8448,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "primary 8t (1-2); each secondary 16t (A-B) + 3t (B-C), C = Kelvin source; start value, measure on the first card"
+		(property "Note" "8t from pad 2 to 1; each secondary 16t TA-TB + 3t TB-KS, all in one direction (fab/ORDER.md); measure the first card"
 			(at 190.5 210.82 0)
 			(effects
 				(font
@@ -8746,7 +8746,7 @@
 			)
 		)
 	)
-	(text "T1, wound by hand on a Wuerth EP7 SMD bobbin 070-7148 (8 terminals) (dot = start):\n  primary 8t: 1 (dot) - 2, driven by U5 through the DC block C42\n  HS secondary: 19t 8 (dot) - 7, 3t 7 (dot) - 6;  LS secondary: 19t 5 (dot) - 4, 3t 4 (dot) - 3\n  pin 6 / 3 = Kelvin source; + rail from the 22t (D11 / D21), - rail from the 3t tap (D12 / D22).\nFunctional insulation only (switch node to DC-): keep the HS secondary apart from the other windings,\ninter-winding capacitance <= 5-10 pF. Turns are a start value: +18 / -3 V at 15 V on the header.\nU5 IXDN609SI: pin 3 is n.c. (the gate card's IXDD609 has EN there, tied to the supply)."
+	(text "T1, wound by hand on a Wuerth EP7 SMD bobbin 070-7148 (8 terminals) (dot = start):\n  primary 8t: 2 (dot) - 1, driven by U5 through the DC block C42, 44 % duty\n  HS secondary: 16t 8 (dot) - 7, 3t 7 (dot) - 6;  LS secondary: 16t 4 (dot) - 5, 3t 5 (dot) - 3\n  pin 6 / 3 = Kelvin source; + rail from the 19t (D11 / D21), - rail from the 3t tap (D12 / D22).\nFunctional insulation only (switch node to DC-): keep the HS secondary apart from the other windings,\ninter-winding capacitance <= 5-10 pF. About +16 / -3 V at 15 V on the header (sim/gate_supply.py).\nU5 IXDN609SI: pin 3 is n.c. (the gate card's IXDD609 has EN there, tied to the supply)."
 		(exclude_from_sim no)
 		(at 241.3 203.2 0)
 		(effects
