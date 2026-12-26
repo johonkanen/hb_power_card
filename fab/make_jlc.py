@@ -10,7 +10,7 @@ import csv, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-HAND = {"T1": "hand-wound transformer (EP7 bobbin 070-7148)",
+HAND = {"T1": "hand-wound transformer (ER 11/5: TDK B65526B1010T001 bobbin, B65525J0000R087 core, B65526A2000X000 yoke)",
         "Q1": "hand-soldered (user 2026-12-23; JLC stock 0)", "Q2": "hand-soldered (user 2026-12-23; JLC stock 0)"}
 
 

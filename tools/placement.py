@@ -43,7 +43,7 @@ PLACE = {
     "Q2": (W / 2, LS_C, 0, "A"),
     **{r: (x, h, 0, "A") for r, (x, h) in HOLES.items()},
     # ---- side B, top band: transformer, 630 V MLCCs behind the HS drain row, transformer driver
-    "T1": (6.2, 51.5, 0, "B"),
+    "T1": (6.6, 51.35, 0, "B"),
     **{f"C{i + 1}": (MLCC_X0 + MLCC_DX * i, MLCC_H, 90, "B") for i in range(6)},
     "U5": (17.0, 55.3, 0, "B"), "C40": (23.3, 55.3, 90, "B"), "C41": (25.6, 55.3, 90, "B"),
     "R40": (27.6, 55.3, 90, "B"), "C42": (29.6, 55.3, 90, "B"),

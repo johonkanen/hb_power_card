@@ -17,7 +17,7 @@ qty,refdes,value,footprint,mpn,jlc_code,jlc_part,jlc_stock,jlc_lib,other_source
 3,C21 C31 C40,4.7u 50V,C_0805_2012Metric,4.7 uF 50 V X7R 0805,C6119944,CGA0805X7R475K500MT,74732,extended,
 2,C22 C32,4.7u,C_0603_1608Metric,4.7 uF 16 V X5R 0603,C6119855,CGA0603X5R475K160JT,218528,extended,
 2,R21 R22,10R,R_0603_1608Metric,,C22859,0603WAF100JT5E,4495748,basic,
-1,T1,EP7 8t : 2 x (16t + 3t),Transformer_Wuerth_EP7_SMD_8,"Wuerth 070-7148 bobbin + EP7 core set, wound by hand",,,,,bobbin 070-7148; cores 150-2365 / 150-0341 (Wuerth; not checked)
+1,T1,ER11 8t : 2 x (16t + 3t),Transformer_TDK_ER11_SMD_10,"TDK B65526B1010T001 bobbin + B65525J0000R087 core set + B65526A2000X000 yoke, wound by hand",,,,,"DigiKey 2026-12-26: bobbin 13448, core 758, yoke 29293"
 1,U5,IXDN609SIATR,SOIC-8_3.9x4.9mm_P1.27mm,IXYS IXDN609SIATR,C5242049,IXDN609SIATR,712,extended,
 1,C42,100n,C_0603_1608Metric,100 nF 50 V X7R 0603,C14663,CC0603KRX7R9BB104,34859334,basic,
 1,J5,CTRL,Samtec_SHF-105-01-L-D-TH,Samtec SHF-105-01-L-D-TH,C5883263,SHF-105-01-L-D-TH,337,extended,through hole: hand fitted or JLC through-hole assembly

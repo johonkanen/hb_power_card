@@ -6,7 +6,7 @@
 Generated here (dimensions and their sources in SPECS below):
   Infineon_PG-HDSOP-16_TOLT            datasheet IMLT65R020M2H rev 2.0, figures 1 and 2
   ClampHole_M2.5_NPTH_2.7mm            CARD_REV1_PLAN.md section 5
-  Transformer_Wuerth_EP7_SMD_8         Wuerth 070-7148 datasheet
+  Transformer_TDK_ER11_SMD_10          TDK B65526 datasheet
   Samtec_SHF-105-01-L-D-TH             Samtec prints
   Wuerth_REDCUBE-PressFit_7462810_M3   Wuerth 7462810 datasheet
 Every other footprint is a KiCad library footprint (tools/parts.py).
@@ -19,7 +19,7 @@ PRETTY = os.path.join(ROOT, "lib", "hb_card.pretty")
 IMPORTED = []
 SHAPES = os.path.join(ROOT, "lib", "hb_card.3dshapes")      # tools/gen_models.py
 MODEL_URI = "${KIPRJMOD}/../lib/hb_card.3dshapes/%s.step"
-WITH_MODEL = ("Infineon_PG-HDSOP-16_TOLT", "Transformer_Wuerth_EP7_SMD_8", "Samtec_SHF-105-01-L-D-TH", "Wuerth_REDCUBE-PressFit_7462810_M3")
+WITH_MODEL = ("Infineon_PG-HDSOP-16_TOLT", "Transformer_TDK_ER11_SMD_10", "Samtec_SHF-105-01-L-D-TH", "Wuerth_REDCUBE-PressFit_7462810_M3")
 
 
 def n(v):
@@ -106,20 +106,22 @@ def hole():
                      "", b, -3.8, 3.8)
 
 
-def ep7():
-    """Wuerth EP7 SMD bobbin 070-7148 (datasheet land pattern): 8 terminals, 4 per side at 2.50 mm, pads
-    1.17 x 1.91, 6.22 mm between the pad rows inside, 10.04 outside; body 9.78 x 9.5 max, 10.54 high.
-    Row y = -4.065 (upper in the drawing): pins 1-4 left to right; row y = +4.065: pins 5, 8, 7, 6 left to right
-    (numbering chosen for this card: 1-4 primary and LS, 5 LS; HS start 8, tap 7, Kelvin source 6 at the row end,
-    beside the gap the gate pair leaves through)."""
-    b = rect(-4.89, -4.75, 4.89, 4.75, "F.Fab", 0.1) + rect(-5.15, -5.3, 5.15, 5.3, "F.CrtYd", 0.05)
-    b += line(-5.0, -3.0, -5.0, 3.0, "F.SilkS", 0.12) + line(5.0, -3.0, 5.0, 3.0, "F.SilkS", 0.12)
-    b += circle(-5.0, -5.4, 0.15, "F.SilkS", 0.3, "yes")
-    for i in range(4):
-        x = (i - 1.5) * 2.5
-        b += smd(i + 1, x, -4.065, 1.17, 1.91, rr=0.15) + smd((5, 8, 7, 6)[i], x, 4.065, 1.17, 1.91, rr=0.15)
-    return footprint("Transformer_Wuerth_EP7_SMD_8", "Wuerth EP7 SMD bobbin 070-7148, 8 terminals, pitch 2.5 mm, land pattern of the "
-                     "datasheet (pads 1.17 x 1.91, 10.04 over the pads)", "smd", b, -6.3, 6.3)
+def er11():
+    """TDK ER 11/5 SMD bobbin B65526B1010T001 (datasheet 2/25): 10 terminals, 5 per side at 2.00 mm, 12.3 -0.3 over the
+    leads, lead 0.7 wide; rails 10.5 long, core 11.2 with the yoke. Pad numbers = TDK's pin numbers: upper row 5 4 3 2 1 left
+    to right, lower row 8 9 10. Pins 6 and 7 have no pads: beside the clamp screw, cut off before soldering.
+    Pads 0.9 x 1.25 (TDK: 1.2 x 1.5, 13.2 over the pads): 12.6 over the pads for 2.5 mm to the screw circle and 0.35 mm to
+    the card edge, 1.1 mm between the pads. The part is soldered by hand."""
+    b = rect(-5.6, -6.15, 5.6, 6.15, "F.Fab", 0.1) + rect(-5.8, -6.55, 5.8, 6.55, "F.CrtYd", 0.05)
+    b += line(-5.72, -4.5, -5.72, 4.5, "F.SilkS", 0.12) + line(5.72, -4.5, 5.72, 4.5, "F.SilkS", 0.12)
+    b += circle(5.3, -5.7, 0.15, "F.SilkS", 0.3, "yes")
+    for i in range(5):
+        x = (i - 2) * 2.0
+        b += smd(5 - i, x, -5.675, 0.9, 1.25, rr=0.15)
+        if i > 1:
+            b += smd(6 + i, x, 5.675, 0.9, 1.25, rr=0.15)
+    return footprint("Transformer_TDK_ER11_SMD_10", "TDK ER 11/5 SMD bobbin B65526B1010T001, 10 terminals, pitch 2.0 mm, pins 6 and 7 cut off "
+                     "(pads 0.9 x 1.25, 12.6 over the pads)", "smd", b, 7.4, -7.4)
 
 
 def hdr():
@@ -160,7 +162,7 @@ def midhole():
     return footprint("WireHole_D4.6mm_Drill3.0mm", "Plated wire hole 3.0 mm, pad 4.6 mm (MID fly lead, DAB cards)", "through_hole", b, -3.6, 3.6)
 
 
-SPECS = {"Infineon_PG-HDSOP-16_TOLT": tolt, "ClampHole_M2.5_NPTH_2.7mm": hole, "Transformer_Wuerth_EP7_SMD_8": ep7,
+SPECS = {"Infineon_PG-HDSOP-16_TOLT": tolt, "ClampHole_M2.5_NPTH_2.7mm": hole, "Transformer_TDK_ER11_SMD_10": er11,
          "Samtec_SHF-105-01-L-D-TH": hdr, "Wuerth_REDCUBE-PressFit_7462810_M3": term, "WireHole_D4.6mm_Drill3.0mm": midhole}
 
 

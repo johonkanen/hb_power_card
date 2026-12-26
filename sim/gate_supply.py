@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Gate supply of the card in ngspice: U5 (IXDN609) - C42 100 nF - T1 (EP7) - two + / - rails with their zeners.
+"""Gate supply of the card in ngspice: U5 (IXDN609) - C42 100 nF - T1 (ER 11/5) - two + / - rails with their zeners.
 
   python3 sim/gate_supply.py            table for the turns and winding senses below (about 20 s) -> sim/gate_supply.txt
 
 The FPGA drives PWM_TRANS at 239.5 kHz with 44 % duty (tz100_ac_psu fpga/psu/gate_power.vhd). C42 takes the DC away, so the
 primary sees +0.56 VIN for 44 % and -0.44 VIN for 56 % of the period: the winding sense decides which half makes the + rail.
-Assumed: AL 1100 nH (EP7, no gap), coupling 0.985 between the windings, load 3 ... 15 mA per rail pair. Zeners: 18 V
+Assumed: AL 1200 nH (ER 11/5 N87, no gap; 960 ... 1560 nH change the rails by 0.2 V at most), coupling 0.985 between the windings, load 3 ... 15 mA per rail pair. Zeners: 18 V
 (MMSZ5248B, 200 mW) and 3.9 V. Sense "reversed": TR_P2 (pad 2) in phase with HS_TA / LS_TA.
 """
 import itertools
@@ -16,7 +16,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
-F, AL, K = 239.5e3, 1100e-9, 0.985
+F, AL, K = 239.5e3, 1200e-9, 0.985
 
 
 def run(npos, nneg, reverse, vin, load, duty=0.44, build="right"):

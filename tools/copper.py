@@ -52,10 +52,6 @@ def rules():
                 out.append(f'(rule "{a}-{b} {where}"\n  (layer {where})\n  (constraint clearance (min {g}mm))\n'
                            f'  (condition "((A.NetClass == \'{ca}\' && B.NetClass == \'{cb}\') || (A.NetClass == \'{cb}\' && '
                            f'B.NetClass == \'{ca}\')) && !(A.Type == \'Pad\' && B.Type == \'Pad\')"))')
-    # T1: the LS winding end on pin 5 and the HS winding end on pin 8 are neighbours on the bobbin, 1.3 mm between the
-    # pads. A track leaving pad 8 cannot be further from pad 5 than the pad itself is (later rules win in KiCad).
-    out.append('(rule "T1 pin row"\n  (constraint clearance (min 1.3mm))\n'
-               '  (condition "(A.NetName == \'HS_TA\' && B.NetName == \'LS_TB\') || (A.NetName == \'LS_TB\' && B.NetName == \'HS_TA\')"))')
     pe = PL.PE_GAP + (PL.HOLE_PE_D - 2.7) / 2
     return DRU.format(rules="\n".join(out), pe=f"{pe:.2f}")
 

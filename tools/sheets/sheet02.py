@@ -34,16 +34,16 @@ def driver(Y, s, u, n, pwm):
 driver(g(40), "HS", "U1", 1, "PWM_HI")
 driver(g(100), "LS", "U2", 2, "PWM_LO")
 
-title(sh, "Gate-supply transformer T1 (EP7) and its driver", g(20), g(146))
+title(sh, "Gate-supply transformer T1 (ER 11/5) and its driver", g(20), g(146))
 chip(sh, "U5", g(60), g(166), {1: "15V", 8: "15V", 2: "PWM_TRANS", 3: None, 7: "TR_P1", 6: "TR_P1", 4: "GND", 5: "GND"}, n=4)
 row(sh, g(24), g(190), [("R40", "PWM_TRANS", "GND"), ("C40", "15V", "GND"), ("C41", "15V", "GND")])
 two(sh, "C42", g(100), g(190), "TR_P2", "GND")
-chip(sh, "T1", g(150), g(166), {1: "TR_P1", 2: "TR_P2", 8: "HS_TA", 7: "HS_TB", 6: "HS_KS",
-                                5: "LS_TB", 4: "LS_TA", 3: "LS_KS"}, n=4)
-sh.text("T1, wound by hand on a Wuerth EP7 SMD bobbin 070-7148 (8 terminals) (dot = start):\n"
+chip(sh, "T1", g(150), g(166), {1: "TR_P1", 2: "TR_P2", 8: "HS_TA", 9: "HS_TB", 10: "HS_KS",
+                                5: "LS_TA", 3: "LS_TB", 4: "LS_KS"}, n=4)
+sh.text("T1, wound by hand on a TDK ER 11/5 SMD bobbin B65526B1010T001, core B65525J0000R087 (dot = start):\n"
         "  primary 8t: 2 (dot) - 1, driven by U5 through the DC block C42, 44 % duty\n"
-        "  HS secondary: 16t 8 (dot) - 7, 3t 7 (dot) - 6;  LS secondary: 16t 4 (dot) - 5, 3t 5 (dot) - 3\n"
-        "  pin 6 / 3 = Kelvin source; + rail from the 19t (D11 / D21), - rail from the 3t tap (D12 / D22).\n"
+        "  HS secondary: 16t 8 (dot) - 9, 3t 9 (dot) - 10;  LS secondary: 16t 5 (dot) - 3, 3t 3 (dot) - 4\n"
+        "  pin 10 / 4 = Kelvin source; + rail from the 19t (D11 / D21), - rail from the 3t tap (D12 / D22). Cut pins 6 and 7 off.\n"
         "Functional insulation only (switch node to DC-): keep the HS secondary apart from the other windings,\n"
         "inter-winding capacitance <= 5-10 pF. About +16 / -3 V at 15 V on the header (sim/gate_supply.py).\n"
         "U5 IXDN609SI: pin 3 is n.c. (the gate card's IXDD609 has EN there, tied to the supply).", g(190), g(160))

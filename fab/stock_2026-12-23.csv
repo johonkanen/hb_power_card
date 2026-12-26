@@ -8,7 +8,7 @@ FKK5R0020FE-TR,C2482698,FKK5R0020FE-TR,0,extended,not at JLC: distributor (not c
 TDK C5750X6S2W225K250KA,C2168251,C5750X6S2W225K250KA,500,extended,second source at JLC: TDK C5750X6S2W225KT000N (C445674; 1129; same series under another TDK ordering code: not verified); PSA FS55S225K451EGG (C6807774; 489; not verified)
 Wuerth 7462810,,,,,press-fit M3; not searched at JLC; buy at a distributor (not checked)
 Samtec SHF-105-01-L-D-TH,C5883263,SHF-105-01-L-D-TH,337,extended,through hole: hand fitted or JLC through-hole assembly
-"Wuerth 070-7148 bobbin + EP7 core set, wound by hand",,,,,bobbin 070-7148; cores 150-2365 / 150-0341 (Wuerth; not checked)
+"TDK B65526B1010T001 bobbin + B65525J0000R087 core set + B65526A2000X000 yoke, wound by hand",,,,,"DigiKey 2026-12-26: bobbin 13448, core 758, yoke 29293"
 Nexperia PMEG6010CEJ,C406049,"PMEG6010CEJ,115",76495,extended,
 MMSZ5248BS-7-F,C22395566,MMSZ5248BS,126291,extended,JLC code is the same 18 V 5 % 200 mW SOD-323 zener from Hongjiacheng; second source Yangjie C20602093 (3227 on 2026-12-02; not found by code on 2026-12-23); Diodes Inc MMSZ5248BS-7-F itself is C460919 (4 in stock on 2026-12-02)
 MMSZ5228BS-7-F,C2895358,MMSZ5228BS-7-F,2154,extended,

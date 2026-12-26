@@ -70,9 +70,9 @@ def _path(net, layer, w, pts):
 LANES = {"In1.Cu": ("GND", "LS_TB", "LS_KS", "LS_TA"), "In2.Cu": ("5V", "PWM_HI", "15V", "PWM_TRANS", "GND")}
 TRACKS = (
     _path("GND", "In1.Cu", 0.2, [(7.4, 17.2), (9.5, 17.2), (9.5, 30.3), (0.8, 30.3)])
-    + _path("LS_TB", "In1.Cu", 0.2, [(5.6, 15.6), (6.4, 16.4), (9.9, 16.4), (9.9, 49.3), (1.3, 49.3)])
-    + _path("LS_KS", "In1.Cu", 0.2, [(6.8, 15.6), (10.3, 15.6), (10.3, 53.2), (7.4, 53.2)])
-    + _path("LS_TA", "In1.Cu", 0.2, [(10.7, 16.8), (10.7, 54.0), (9.4, 54.0)])
+    + _path("LS_TB", "In1.Cu", 0.2, [(5.6, 15.6), (6.4, 16.4), (9.9, 16.4), (9.9, 52.4), (6.6, 52.4)])
+    + _path("LS_KS", "In1.Cu", 0.2, [(6.8, 15.6), (10.3, 15.6), (10.3, 53.2), (4.6, 53.2)])
+    + _path("LS_TA", "In1.Cu", 0.2, [(10.7, 16.8), (10.7, 54.0), (2.6, 54.0)])
     + _path("5V", "In2.Cu", 0.2, [(9.4, 16.8), (9.4, 31.5), (0.8, 31.5)])
     + _path("PWM_HI", "In2.Cu", 0.2, [(9.8, 16.4), (9.8, 32.8), (0.8, 32.8)])
     + _path("15V", "In2.Cu", 0.2, [(10.2, 16.0), (10.2, 57.2), (11.6, 57.2)])
@@ -85,17 +85,17 @@ ZONES.append(("In2 GND", "In2.Cu", "GND", [(E, E, 11.9, 20.0)], 0))
 SIGNAL_VIAS = [("GND", 7.4, 17.2),       # 0.6 / 0.3
                ("GND", 0.8, 30.3), ("5V", 0.8, 31.5), ("PWM_HI", 0.8, 32.8),
                ("LS_TB", 5.6, 15.6), ("LS_KS", 6.8, 15.6),
-               ("LS_TB", 1.3, 49.3), ("LS_KS", 7.4, 53.2), ("LS_TA", 9.4, 54.0),
+               ("LS_TB", 6.6, 52.4), ("LS_KS", 4.6, 53.2), ("LS_TA", 2.6, 54.0),
                ("15V", 11.6, 57.2), ("PWM_TRANS", 11.6, 55.9), ("GND", 11.6, 53.4)]
 # The HS secondary of T1 crosses the HS bar on side B as three drawn lanes between the H3 clamp circle and the
 # MLCC DC+ keep-out: HS_TA x 9.4 to D11, HS_TB x 10.0 to D12, HS_KS x 11.2 to a via at Q1's Kelvin-source pin.
-# T1's lower pad row is numbered 5, 8, 7, 6 for this, so the three tracks nest without crossing.
+# They have T1's lower pad row to themselves (pins 8, 9, 10); the LS secondary and the primary are on the upper row.
 SIGNAL_VIAS += [("HS_KS", 13.5, 36.3), ("HS_G", 12.5, 35.3), ("HS_VP", 7.9, 35.9), ("HS_VN", 7.5, 27.9)]
 
 TRACKS += (
-    _path("HS_TA", "B.Cu", 0.2, [(5.3, 47.0), (6.2, 47.0), (6.2, 46.6), (9.4, 43.4), (9.4, 37.6), (9.1, 37.3), (9.1, 36.9)])
-    + _path("HS_TB", "B.Cu", 0.2, [(7.4, 46.7), (7.4, 46.3), (10.0, 43.7), (10.0, 37.9), (10.6, 37.3), (10.6, 36.9)])
-    + _path("HS_KS", "B.Cu", 0.25, [(10.0, 46.7), (10.0, 46.3), (11.2, 45.1), (11.2, 36.3), (13.5, 36.3)])
+    _path("HS_TA", "B.Cu", 0.2, [(6.6, 45.7), (6.7, 45.7), (9.4, 43.0), (9.4, 37.6), (9.1, 37.3), (9.1, 36.9)])
+    + _path("HS_TB", "B.Cu", 0.2, [(8.6, 45.7), (8.6, 45.1), (10.0, 43.7), (10.0, 37.9), (10.6, 37.3), (10.6, 36.9)])
+    + _path("HS_KS", "B.Cu", 0.25, [(10.6, 45.7), (10.6, 45.1), (11.2, 44.5), (11.2, 36.3), (13.5, 36.3)])
     + _path("HS_KS", "F.Cu", 0.25, [(13.5, 36.3), (13.5, 34.5)])
     # HS driver cluster on side B (U1, R11, R12, D11, D12); rail capacitors and clamps are behind it on side A
     + _path("HS_G", "B.Cu", 0.25, [(11.3, 30.6), (11.3, 32.3), (11.75, 32.8), (11.75, 35.0), (12.5, 35.3)])

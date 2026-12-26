@@ -42,20 +42,21 @@ def tolt():
     return [("body", body.cut(pad), MOULD), ("pad", pad, TIN), ("leads", leads.combine(), TIN), ("pin1", mark, MARK)]
 
 
-def ep7():
-    """Wuerth 070-7148 bobbin with an EP7 core set: 9.78 x 9.5 x 10.54 high over all, terminals on the land pattern.
-    The split into bobbin base, core and winding is drawn."""
-    base = box(-4.89, 4.89, -3.9, 3.9, 0.3, 2.3)
+def er11():
+    """TDK B65526B1010T001 bobbin with an ER 11/5 core set and yoke: 11.2 x 12.3 over all, about 6 mm high (drawn: core 0.9 to
+    5.9 mm above the card). Pins 6 and 7 cut off."""
+    base = box(-5.25, 5.25, 3.1, 4.65, 0.5, 2.3).union(box(-5.25, 5.25, -4.65, -3.1, 0.5, 2.3))
     pins = cq.Workplane("XY")
-    for i in range(4):
+    for i in range(5):
+        x = (i - 2) * 2.0
         for s in (-1, 1):
-            x = (i - 1.5) * 2.5
-            pins = pins.add(box(x - 0.35, x + 0.35, *sorted((s * 3.0, s * 4.75)), 0.0, 0.3))
-    core = box(-4.6, 4.6, -3.2, 3.2, 2.3, 10.54).edges("|Z").chamfer(0.3)
-    window = box(-3.4, 3.4, -3.3, -1.9, 3.2, 9.6)
-    winding = box(-3.4, 3.4, -2.9, -1.9, 3.2, 9.6)
-    split = box(-4.7, 4.7, -3.3, 3.3, 6.39, 6.45)       # joint of the two core halves
-    return [("bobbin", base, PLASTIC), ("terminals", pins.combine(), TIN), ("core", core.cut(window).cut(split), FERRITE), ("winding", winding, (0.72, 0.4, 0.18))]
+            if s < 0 and i < 2:
+                continue
+            pins = pins.add(box(x - 0.35, x + 0.35, *sorted((s * 4.6, s * 6.15)), 0.0, 0.3))
+    core = box(-5.5, 5.5, -3.0, 3.0, 0.9, 5.9).cut(box(-4.35, 4.35, -3.1, 3.1, 1.9, 4.9))
+    winding = cq.Workplane("XY").circle(3.85).extrude(2.4).translate((0, 0, 2.3))
+    yoke = box(-5.6, 5.6, -2.5, 2.5, 5.9, 6.05)
+    return [("bobbin", base, PLASTIC), ("terminals", pins.combine(), TIN), ("core", core, FERRITE), ("winding", winding, (0.72, 0.4, 0.18)), ("yoke", yoke, TIN)]
 
 
 def hdr():
@@ -82,7 +83,7 @@ def term():
 
 
 # name -> (parts, outside size x, y, z min, z max)
-MODELS = {"Infineon_PG-HDSOP-16_TOLT": (tolt, 10.1, 15.2, 0.0, 2.36), "Transformer_Wuerth_EP7_SMD_8": (ep7, 9.78, 9.5, 0.0, 10.54),
+MODELS = {"Infineon_PG-HDSOP-16_TOLT": (tolt, 10.1, 15.2, 0.0, 2.36), "Transformer_TDK_ER11_SMD_10": (er11, 11.2, 12.3, 0.0, 6.05),
           "Samtec_SHF-105-01-L-D-TH": (hdr, 5.59, 12.7, -1.91, 5.33), "Wuerth_REDCUBE-PressFit_7462810_M3": (term, 5.0, 5.0, -2.1, 7.0)}
 
 

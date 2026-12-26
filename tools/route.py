@@ -142,9 +142,7 @@ class Router:
                     continue             # the GND pour on In2 gives way to the DC- group's tracks
                 if ob.zone and via and (L in (1, 2) or ob.group == g):
                     continue             # a via through a plane or a pour of its own group: the zone fill makes room
-                if {net, ob.net} == {"LS_TB", "HS_TA"}:
-                    d = 1.3              # T1 pins 5 and 8 are neighbours (DRC rule "T1 pin row")
-                elif ob.group is None or ob.group == g:
+                if ob.group is None or ob.group == g:
                     d = 0.2
                 else:
                     d = PL.gap(g, ob.group, outer=L in (0, 3))

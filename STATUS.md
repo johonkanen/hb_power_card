@@ -3,6 +3,20 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
+## 2026-12-26: T1 on an ER 11/5 bobbin (branch `t1-er11`, Claude Opus 5.6)
+
+The Wuerth EP7 bobbin 070-7148 has no distributor stock. T1 is now a TDK ER 11/5 (bobbin B65526B1010T001, core
+B65525J0000R087, yoke B65526A2000X000; all at DigiKey). Circuit and turns (8, 16 + 3) unchanged.
+
+- New footprint, its tracks redrawn (`tools/t1_er11.py`), no other part moved. 0 unconnected, DRC clean.
+- The HS secondary has the lower pad row to itself; LS secondary and primary are on the upper row. The 1.3 mm exception
+  between HS_TA and LS_TB (DRC rule "T1 pin row") is gone.
+- Pads 0.9 x 1.25 mm instead of TDK's 1.2 x 1.5, for 2.5 mm to the clamp screw H3 (2.56) and 0.35 mm to the card edge. Pins 6
+  and 7 have no pads and are cut off. 1.1 mm between the pads of the primary and the LS secondary (1.33 before; control ground
+  against DC-, joined on the baseboard).
+- `sim/gate_supply.py` with 1200 nH: +15.1 / 16.1 / 17.9 V, zeners at most 4 mW (27 mW at the low end of the core's tolerance).
+- Not tried: winding one and soldering it.
+
 ## 2026-12-26: fixes after the second review (Claude Opus 5.6)
 
 No copper change.

@@ -50,7 +50,7 @@ populations: **standard** (AFE legs, inverter legs) and **dab** (DAB primary / s
 | Q1, Q2: Infineon IMLT65R020M2H (TOLT) | hand-soldered, 2 per card; 0 in stock at JLC on 2026-12-23: buy at DigiKey |
 | J1, J2, J3: Wuerth 7462810 REDCUBE M3 | press-fit, needs a press tool |
 | J5: Samtec SHF-105-01-L-D-TH | through-hole |
-| T1: EP7 transformer | hand-wound (bobbin Wuerth 070-7148, EP7 cores) |
+| T1: gate transformer ER 11/5 | hand-wound (TDK bobbin B65526B1010T001, core B65525J0000R087, yoke B65526A2000X000) |
 | J4 (DAB only): MID lead hole | the lead is soldered in |
 
 The bank capacitors C7-C9, C11-C13 (TDK C5750X6S2W225K250KA, C2168251) are fitted by JLC since 2026-12-23: 500 in
@@ -63,19 +63,26 @@ Standard leaves J4 empty; DAB leaves R1 and R2 off. R1 / R2 must be 500 V parts:
 
 ## Winding T1
 
-EP7 core **without air gap** (AL about 1100 nH), bobbin Wuerth 070-7148. Wind every part in the **same direction of
-rotation**, from its start to its end. The start of the primary is on pad **2**, not on pad 1:
+Parts, all TDK, in stock at DigiKey on 2026-12-26 (bobbin 13 448, core 758, yoke 29 293); 12 transformers for 12 cards, buy about 20:
 
-| Winding | Turns | Start: card pad / Wuerth pin | End: card pad / Wuerth pin |
+- bobbin **B65526B1010T001** (ER 11/5, SMD, 10 pins)
+- core **B65525J0000R087** (N87, **no air gap**, AL 1200 nH; one order unit = a set of 2 halves)
+- yoke (clip) **B65526A2000X000**
+
+**Cut pins 6 and 7 off** the bobbin before soldering: they would stand next to the earthed clamp screw and have no pads. Wind every
+part in the **same direction of rotation**, from its start to its end. The pad numbers on the card are TDK's pin numbers.
+
+| Winding | Turns | Start pin | End pin |
 |---|---|---|---|
-| Primary | 8 | 2 TR_P2 / 2 | 1 TR_P1 / 1 |
-| High side, part 1 | 16 | 8 HS_TA / 7 | 7 HS_TB / 6 |
-| High side, part 2 (goes on from there) | 3 | 7 HS_TB / 6 | 6 HS_KS / 5 |
-| Low side, part 1 | 16 | 4 LS_TA / 4 | 5 LS_TB / 8 |
-| Low side, part 2 (goes on from there) | 3 | 5 LS_TB / 8 | 3 LS_KS / 3 |
+| Primary | 8 | **2** TR_P2 | 1 TR_P1 |
+| Low side, part 1 | 16 | 5 LS_TA | 3 LS_TB |
+| Low side, part 2 (goes on from there) | 3 | 3 LS_TB | 4 LS_KS |
+| High side, part 1 | 16 | 8 HS_TA | 9 HS_TB |
+| High side, part 2 (goes on from there) | 3 | 9 HS_TB | 10 HS_KS |
 
-The tap is **TB**. KS (the Kelvin source) is the end of the winding, not the tap. The card's pads and the Wuerth bobbin
-count their pins differently, so both are given. Keep the high-side secondary apart from the other windings.
+The tap is **TB**. KS (the Kelvin source) is the end of the winding, not the tap. Enamelled wire of about 0.15 mm fits (window 3.3 mm2).
+Wind the primary and the low side first, then polyimide tape, then the high side on top: it carries the switch node. Keep its
+leads on their own side (pins 8 to 10). The winding space is about 1.9 mm wide: about 2 layers per secondary.
 
 Why the sense matters: the FPGA drives the transformer with **44 % duty**, so the two halves of the period differ (+8.4 V /
 -6.6 V on the primary at 15 V). Simulated (`sim/gate_supply.py`), 14.5-16.5 V supply, 3-15 mA load:

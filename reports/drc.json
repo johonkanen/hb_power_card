@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-23T22:14:48",
+    "date": "2026-12-26T08:11:24",
     "ignored_checks": [
         {
             "description": "Courtyards overlap",
@@ -56,29 +56,6 @@
                         "y": 57.48
                     },
                     "uuid": "02de29dd-9f47-44ac-ba94-c910d5aff370"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_edge_clearance"
-        },
-        {
-            "description": "Silkscreen clipped by board edge",
-            "items": [
-                {
-                    "description": "Segment on Edge.Cuts",
-                    "pos": {
-                        "x": 0.0,
-                        "y": 0.0
-                    },
-                    "uuid": "436dfd09-8fb0-4f9f-b152-c527b1983443"
-                },
-                {
-                    "description": "Reference field of T1",
-                    "pos": {
-                        "x": 26.8,
-                        "y": 0.2
-                    },
-                    "uuid": "5645aefa-5c0e-42ee-bbd4-efd64a222a7d"
                 }
             ],
             "severity": "warning",
@@ -1422,6 +1399,52 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
+                    "description": "Segment of C4 on B.Silkscreen",
+                    "pos": {
+                        "x": 7.34,
+                        "y": 9.036252
+                    },
+                    "uuid": "31aadb00-f807-4d41-8ecc-12d88e04e4ec"
+                },
+                {
+                    "description": "Reference field of C5",
+                    "pos": {
+                        "x": 7.999999,
+                        "y": 8.325
+                    },
+                    "uuid": "898be1a7-de5d-46e6-83b0-ebfd3932affe"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of C5 on B.Silkscreen",
+                    "pos": {
+                        "x": 4.339999,
+                        "y": 9.036252
+                    },
+                    "uuid": "23a13c1d-a98b-4201-ac75-4d8f757f4bb4"
+                },
+                {
+                    "description": "Reference field of C6",
+                    "pos": {
+                        "x": 4.999999,
+                        "y": 8.325
+                    },
+                    "uuid": "5fccfc7e-304b-4a03-a8b0-42e361126dbe"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
                     "description": "Segment of C40 on B.Silkscreen",
                     "pos": {
                         "x": 8.965,
@@ -1629,6 +1652,29 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
+                    "description": "Reference field of C3",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 8.325
+                    },
+                    "uuid": "2e5ce008-625d-471c-9d4e-0e79850f0b38"
+                },
+                {
+                    "description": "Segment of C2 on B.Silkscreen",
+                    "pos": {
+                        "x": 13.34,
+                        "y": 9.036252
+                    },
+                    "uuid": "ae8509b3-ee64-4f63-bced-331c2feee1b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
                     "description": "Segment of C8 on B.Silkscreen",
                     "pos": {
                         "x": 14.49,
@@ -1698,20 +1744,20 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Reference field of C3",
+                    "description": "Segment of C3 on B.Silkscreen",
                     "pos": {
-                        "x": 14.0,
-                        "y": 8.325
-                    },
-                    "uuid": "2e5ce008-625d-471c-9d4e-0e79850f0b38"
-                },
-                {
-                    "description": "Segment of C2 on B.Silkscreen",
-                    "pos": {
-                        "x": 13.34,
+                        "x": 10.34,
                         "y": 9.036252
                     },
-                    "uuid": "ae8509b3-ee64-4f63-bced-331c2feee1b2"
+                    "uuid": "398c9644-cb2e-469e-830a-b39d837903ce"
+                },
+                {
+                    "description": "Reference field of C4",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 8.325
+                    },
+                    "uuid": "b43a55fb-c2df-4432-87bb-195d045ea252"
                 }
             ],
             "severity": "warning",
@@ -1741,75 +1787,6 @@
             "type": "silk_overlap"
         },
         {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Segment of C4 on B.Silkscreen",
-                    "pos": {
-                        "x": 7.34,
-                        "y": 9.036252
-                    },
-                    "uuid": "31aadb00-f807-4d41-8ecc-12d88e04e4ec"
-                },
-                {
-                    "description": "Reference field of C5",
-                    "pos": {
-                        "x": 7.999999,
-                        "y": 8.325
-                    },
-                    "uuid": "898be1a7-de5d-46e6-83b0-ebfd3932affe"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Segment of C3 on B.Silkscreen",
-                    "pos": {
-                        "x": 10.34,
-                        "y": 9.036252
-                    },
-                    "uuid": "398c9644-cb2e-469e-830a-b39d837903ce"
-                },
-                {
-                    "description": "Reference field of C4",
-                    "pos": {
-                        "x": 11.0,
-                        "y": 8.325
-                    },
-                    "uuid": "b43a55fb-c2df-4432-87bb-195d045ea252"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Segment of C5 on B.Silkscreen",
-                    "pos": {
-                        "x": 4.339999,
-                        "y": 9.036252
-                    },
-                    "uuid": "23a13c1d-a98b-4201-ac75-4d8f757f4bb4"
-                },
-                {
-                    "description": "Reference field of C6",
-                    "pos": {
-                        "x": 4.999999,
-                        "y": 8.325
-                    },
-                    "uuid": "5fccfc7e-304b-4a03-a8b0-42e361126dbe"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
@@ -1827,29 +1804,6 @@
                         "y": 1.75
                     },
                     "uuid": "26da36e6-ccbd-41f2-aacc-2e9caba673f3"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C41",
-                    "pos": {
-                        "x": 8.829999,
-                        "y": 2.7
-                    },
-                    "uuid": "f1bd2e40-e1d0-4a9c-94ca-7582cdecc0ee"
-                },
-                {
-                    "description": "Pad 1 [15V] of C40 on B.Cu",
-                    "pos": {
-                        "x": 9.7,
-                        "y": 3.65
-                    },
-                    "uuid": "24ae3fef-7fa6-4b2f-8862-b52c3d1a24cb"
                 }
             ],
             "severity": "warning",
@@ -1896,6 +1850,29 @@
                         "y": 3.525
                     },
                     "uuid": "80c207ce-d7a5-4231-b5c2-fc41082a009f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C41",
+                    "pos": {
+                        "x": 8.829999,
+                        "y": 2.7
+                    },
+                    "uuid": "f1bd2e40-e1d0-4a9c-94ca-7582cdecc0ee"
+                },
+                {
+                    "description": "Pad 1 [15V] of C40 on B.Cu",
+                    "pos": {
+                        "x": 9.7,
+                        "y": 3.65
+                    },
+                    "uuid": "24ae3fef-7fa6-4b2f-8862-b52c3d1a24cb"
                 }
             ],
             "severity": "warning",

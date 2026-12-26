@@ -1623,7 +1623,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "hb_card:T_EP7"
+		(symbol "hb_card:T_ER11"
 			(pin_names
 				(offset 1.016)
 			)
@@ -1639,7 +1639,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "T_EP7"
+			(property "Value" "T_ER11"
 				(at -5.08 -8.89 0)
 				(effects
 					(font
@@ -1666,7 +1666,7 @@
 					)
 				)
 			)
-			(property "Description" "Gate-supply transformer on an EP7 SMD bobbin (8 terminals): primary 1-2, HS secondary 8 (start) - 7 (tap) - 6 (end = Kelvin source), LS secondary 5 - 4 - 3"
+			(property "Description" "Gate-supply transformer on an ER 11/5 SMD bobbin: primary 2 (start) - 1, HS secondary 8 (start) - 9 (tap) - 10 (end = Kelvin source), LS secondary 5 (start) - 3 (tap) - 4 (end); pins 6 and 7 cut off"
 				(at 0 0 0)
 				(hide yes)
 				(effects
@@ -1675,7 +1675,7 @@
 					)
 				)
 			)
-			(symbol "T_EP7_0_1"
+			(symbol "T_ER11_0_1"
 				(rectangle
 					(start -5.08 10.16)
 					(end 5.08 -7.62)
@@ -1688,7 +1688,7 @@
 					)
 				)
 			)
-			(symbol "T_EP7_1_1"
+			(symbol "T_ER11_1_1"
 				(pin passive line
 					(at -7.62 7.62 0)
 					(length 2.54)
@@ -1753,7 +1753,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1771,7 +1771,7 @@
 							)
 						)
 					)
-					(number "6"
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1807,7 +1807,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1825,7 +1825,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6957,7 +6957,7 @@
 		)
 		(uuid "4396cdb0-eef7-559d-a7d4-6bedcc4f140a")
 	)
-	(text "Gate-supply transformer T1 (EP7) and its driver"
+	(text "Gate-supply transformer T1 (ER 11/5) and its driver"
 		(exclude_from_sim no)
 		(at 25.4 185.42 0)
 		(effects
@@ -8377,7 +8377,7 @@
 		)
 	)
 	(symbol
-		(lib_id "hb_card:T_EP7")
+		(lib_id "hb_card:T_ER11")
 		(at 190.5 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8394,7 +8394,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "EP7 8t : 2 x (16t + 3t)"
+		(property "Value" "ER11 8t : 2 x (16t + 3t)"
 			(at 185.42 219.71 0)
 			(effects
 				(font
@@ -8403,7 +8403,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "hb_card:Transformer_Wuerth_EP7_SMD_8"
+		(property "Footprint" "hb_card:Transformer_TDK_ER11_SMD_10"
 			(at 190.5 210.82 0)
 			(effects
 				(font
@@ -8421,7 +8421,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Gate-supply transformer on an EP7 SMD bobbin (8 terminals): primary 1-2, HS secondary 8 (start) - 7 (tap) - 6 (end = Kelvin source), LS secondary 5 - 4 - 3"
+		(property "Description" "Gate-supply transformer on an ER 11/5 SMD bobbin: primary 2 (start) - 1, HS secondary 8 (start) - 9 (tap) - 10 (end = Kelvin source), LS secondary 5 (start) - 3 (tap) - 4 (end); pins 6 and 7 cut off"
 			(at 190.5 210.82 0)
 			(effects
 				(font
@@ -8439,7 +8439,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Wuerth 070-7148 bobbin + EP7 core set, wound by hand"
+		(property "MPN" "TDK B65526B1010T001 bobbin + B65525J0000R087 core set + B65526A2000X000 yoke, wound by hand"
 			(at 190.5 210.82 0)
 			(effects
 				(font
@@ -8448,7 +8448,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "8t from pad 2 to 1; each secondary 16t TA-TB + 3t TB-KS, all in one direction (fab/ORDER.md); measure the first card"
+		(property "Note" "8t from pad 2 to 1; each secondary 16t TA-TB + 3t TB-KS, all in one direction, pins 6 / 7 cut off (fab/ORDER.md); measure the first card"
 			(at 190.5 210.82 0)
 			(effects
 				(font
@@ -8466,20 +8466,20 @@
 		(pin "8"
 			(uuid "2813bea9-e2ff-537c-bf5f-36d34b999ff9")
 		)
-		(pin "7"
-			(uuid "58bd95e9-3459-5e7a-98d5-2d7c3ff39352")
+		(pin "9"
+			(uuid "83788f4b-30d8-59af-9197-4b12ece70a4d")
 		)
-		(pin "6"
-			(uuid "5575652b-1147-567f-ad32-670599ca5c0e")
+		(pin "10"
+			(uuid "96efe629-c774-5e18-af83-10945c260e60")
 		)
 		(pin "5"
 			(uuid "1be326c5-a2a6-579f-80ce-bc64df89d8a0")
 		)
-		(pin "4"
-			(uuid "ce83b3d0-bdc2-5b16-b203-4c4d90f52180")
-		)
 		(pin "3"
 			(uuid "51d95703-d185-5124-b10c-c8acb0677a9f")
+		)
+		(pin "4"
+			(uuid "ce83b3d0-bdc2-5b16-b203-4c4d90f52180")
 		)
 		(instances
 			(project "hb_card"
@@ -8660,7 +8660,7 @@
 		)
 		(uuid "1039dded-0fc2-5c6e-a112-18b4274d1ab6")
 	)
-	(global_label "LS_TB"
+	(global_label "LS_TA"
 		(shape passive)
 		(at 203.2 210.82 0)
 		(fields_autoplaced yes)
@@ -8692,7 +8692,7 @@
 		)
 		(uuid "0ee80ce0-bf61-5479-a0ee-b9f50a0ebd8d")
 	)
-	(global_label "LS_TA"
+	(global_label "LS_TB"
 		(shape passive)
 		(at 203.2 213.36 0)
 		(fields_autoplaced yes)
@@ -8746,7 +8746,7 @@
 			)
 		)
 	)
-	(text "T1, wound by hand on a Wuerth EP7 SMD bobbin 070-7148 (8 terminals) (dot = start):\n  primary 8t: 2 (dot) - 1, driven by U5 through the DC block C42, 44 % duty\n  HS secondary: 16t 8 (dot) - 7, 3t 7 (dot) - 6;  LS secondary: 16t 4 (dot) - 5, 3t 5 (dot) - 3\n  pin 6 / 3 = Kelvin source; + rail from the 19t (D11 / D21), - rail from the 3t tap (D12 / D22).\nFunctional insulation only (switch node to DC-): keep the HS secondary apart from the other windings,\ninter-winding capacitance <= 5-10 pF. About +16 / -3 V at 15 V on the header (sim/gate_supply.py).\nU5 IXDN609SI: pin 3 is n.c. (the gate card's IXDD609 has EN there, tied to the supply)."
+	(text "T1, wound by hand on a TDK ER 11/5 SMD bobbin B65526B1010T001, core B65525J0000R087 (dot = start):\n  primary 8t: 2 (dot) - 1, driven by U5 through the DC block C42, 44 % duty\n  HS secondary: 16t 8 (dot) - 9, 3t 9 (dot) - 10;  LS secondary: 16t 5 (dot) - 3, 3t 3 (dot) - 4\n  pin 10 / 4 = Kelvin source; + rail from the 19t (D11 / D21), - rail from the 3t tap (D12 / D22). Cut pins 6 and 7 off.\nFunctional insulation only (switch node to DC-): keep the HS secondary apart from the other windings,\ninter-winding capacitance <= 5-10 pF. About +16 / -3 V at 15 V on the header (sim/gate_supply.py).\nU5 IXDN609SI: pin 3 is n.c. (the gate card's IXDD609 has EN there, tied to the supply)."
 		(exclude_from_sim no)
 		(at 241.3 203.2 0)
 		(effects

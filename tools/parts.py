@@ -33,7 +33,7 @@ SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 TOLT = f"{LIB}:Infineon_PG-HDSOP-16_TOLT"
 TERM = f"{LIB}:Wuerth_REDCUBE-PressFit_7462810_M3"
 MIDHOLE = f"{LIB}:WireHole_D4.6mm_Drill3.0mm"
-EP7 = f"{LIB}:Transformer_Wuerth_EP7_SMD_8"
+ER11 = f"{LIB}:Transformer_TDK_ER11_SMD_10"
 HDR = f"{LIB}:Samtec_SHF-105-01-L-D-TH"
 HOLE = f"{LIB}:ClampHole_M2.5_NPTH_2.7mm"
 
@@ -83,8 +83,8 @@ PARTS = [
     ("D24", "D_Zener", "MMSZ5228BS", SOD323, ALL, "MMSZ5228BS-7-F", "LS -3.9 V clamp"),
     ("C31", "C", "4.7u 50V", C0805, ALL, "4.7 uF 50 V X7R 0805", "LS +rail"),
     ("C32", "C", "4.7u", C0603, ALL, "4.7 uF 16 V X5R 0603", "LS -rail"),
-    ("T1", "T_EP7", "EP7 8t : 2 x (16t + 3t)", EP7, ALL, "Wuerth 070-7148 bobbin + EP7 core set, wound by hand",
-     "8t from pad 2 to 1; each secondary 16t TA-TB + 3t TB-KS, all in one direction (fab/ORDER.md); measure the first card"),
+    ("T1", "T_ER11", "ER11 8t : 2 x (16t + 3t)", ER11, ALL, "TDK B65526B1010T001 bobbin + B65525J0000R087 core set + B65526A2000X000 yoke, wound by hand",
+     "8t from pad 2 to 1; each secondary 16t TA-TB + 3t TB-KS, all in one direction, pins 6 / 7 cut off (fab/ORDER.md); measure the first card"),
     ("U5", "IXDN609", "IXDN609SIATR", SOIC8, ALL, "IXYS IXDN609SIATR", "transformer driver"),
     ("C40", "C", "4.7u 50V", C0805, ALL, "4.7 uF 50 V X7R 0805", "U5 supply"),
     ("C41", "C", "100n", C0603, ALL, "", "U5 supply"),
