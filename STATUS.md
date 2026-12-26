@@ -3,7 +3,7 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
-## 2026-12-26: T1 on an ER 11/5 bobbin (branch `t1-er11`, Claude Opus 5.6)
+## 2026-12-26: T1 on an ER 11/5 bobbin (merged to `main`, Claude Opus 5.6)
 
 The Wuerth EP7 bobbin 070-7148 has no distributor stock. T1 is now a TDK ER 11/5 (bobbin B65526B1010T001, core
 B65525J0000R087, yoke B65526A2000X000; all at DigiKey). Circuit and turns (8, 16 + 3) unchanged.
