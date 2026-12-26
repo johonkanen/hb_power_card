@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Put the ER 11/5 transformer in T1's place on the routed board (2026-12-26): new footprint, the old T1 track ends out, new
-ones in. Everything else on the board stays. Run once on the board with the EP7 footprint, then tools/fill.sh.
+"""Put the EE10 transformer (pins bent outwards) in T1's place on the routed board (2026-12-26): new footprint, the old T1 track ends out, new
+ones in. Everything else on the board stays. Run once on the board with the ER 11/5 footprint, then tools/fill.sh.
 
-  tools/p2k/bin/kicad_env.sh tools/p2k/bin/kipy tools/t1_er11.py
+  tools/p2k/bin/kicad_env.sh tools/p2k/bin/kipy tools/t1_ee10.py
 
 KiCad frame, mm (card frame of tools/copper_data.py: x = 33 - X, h = 58 - Y)."""
 import os
@@ -19,19 +19,20 @@ PCB = os.path.join(ROOT, "kicad", "hb_card.kicad_pcb")
 mm, MM = pcbnew.FromMM, pcbnew.ToMM
 # net: (test for the old track ends that go, new tracks (layer, width, points), new vias)
 NEW = {
-    "TR_P1": (lambda x, y: x > 23.6, [("F.Cu", .3, [(16.9, 3.3), (23.5, 3.3)]), ("B.Cu", .3, [(23.5, 3.3), (23.5, 2.9), (22.4, 1.8), (22.4, 1.0)])], [(23.5, 3.3)]),
-    "TR_P2": (lambda x, y: x > 22.1, [("F.Cu", .3, [(22.0, 2.6), (24.6, 2.6)]), ("B.Cu", .3, [(24.6, 2.6), (24.4, 2.4), (24.4, 1.0)])], [(24.6, 2.6)]),
-    "LS_TB": (lambda x, y: y < 20, [("In1.Cu", .2, [(23.1, 41.6), (23.1, 5.6), (26.4, 5.6)]), ("B.Cu", .2, [(26.4, 5.6), (26.4, 1.0)])], [(26.4, 5.6)]),
-    "LS_KS": (lambda x, y: y < 20 and x > 22.8, [("In1.Cu", .2, [(22.7, 4.8), (28.4, 4.8)]), ("B.Cu", .2, [(28.4, 4.8), (28.4, 1.0)])], [(28.4, 4.8)]),
-    "LS_TA": (lambda x, y: y < 20 and x > 22.4, [("In1.Cu", .2, [(22.3, 4.0), (30.4, 4.0)]), ("B.Cu", .2, [(30.4, 4.0), (30.4, 1.0)])], [(30.4, 4.0)]),
-    "HS_KS": (lambda x, y: y < 13.0, [("B.Cu", .25, [(22.4, 12.3), (22.4, 12.9), (21.8, 13.5), (21.8, 21.7)])], []),
-    "HS_TB": (lambda x, y: y < 14.2, [("B.Cu", .2, [(24.4, 12.3), (24.4, 12.9), (23.0, 14.3)])], []),
-    "HS_TA": (lambda x, y: y < 14.7, [("B.Cu", .2, [(26.4, 12.3), (26.3, 12.3), (23.6, 15.0), (23.6, 20.4)])], []),
+    "TR_P1": (lambda x, y: x > 22.3, [("F.Cu", .3, [(16.9, 3.3), (23.4, 3.3)]), ("B.Cu", .3, [(23.4, 3.3), (23.4, 1.3)])], [(23.4, 3.3)]),
+    "TR_P2": (lambda x, y: x > 22.1, [("F.Cu", .3, [(22.0, 2.6), (25.7, 2.6), (25.9, 2.8)]), ("B.Cu", .3, [(25.9, 2.8), (25.9, 1.3)])], [(25.9, 2.8)]),
+    "LS_TB": (lambda x, y: y < 20, [("In1.Cu", .2, [(23.1, 41.6), (23.1, 5.6), (28.5, 5.6)]), ("B.Cu", .2, [(28.5, 5.6), (28.5, 1.3)])], [(28.5, 5.6)]),
+    "LS_KS": (lambda x, y: y < 20 and x > 22.8, [("In1.Cu", .2, [(22.7, 4.8), (30.3, 4.8)]), ("B.Cu", .2, [(30.3, 4.8), (30.3, 3.2), (30.9, 2.6), (30.9, 1.3)])], [(30.3, 4.8)]),
+    # pad 5 in the lower row: down the card edge, 2.55 mm beside the HS pad 6
+    "LS_TA": (lambda x, y: y < 20 and x > 22.4, [("In1.Cu", .2, [(22.3, 4.0), (31.45, 4.0)]), ("B.Cu", .2, [(31.45, 4.0), (31.45, 11.4)])], [(31.45, 4.0)]),
+    "HS_KS": (lambda x, y: y < 13.6, [("B.Cu", .25, [(23.4, 11.5), (23.4, 12.6), (21.8, 14.2), (21.8, 21.7)])], []),
+    "HS_TB": (lambda x, y: y < 14.4, [("B.Cu", .2, [(25.9, 12.0), (25.2, 12.0), (23.0, 14.2), (23.0, 20.1)])], []),
+    "HS_TA": (lambda x, y: y < 15.1, [("B.Cu", .2, [(28.04, 12.1), (27.1, 12.1), (23.6, 15.6), (23.6, 20.4)])], []),
 }
 board = pcbnew.LoadBoard(PCB)
 old = board.FindFootprintByReference("T1")
-if "ER11" in old.GetFPIDAsString():
-    sys.exit("t1_er11: T1 is the ER 11/5 already")
+if "EE10" in old.GetFPIDAsString():
+    sys.exit("t1_ee10: T1 is the EE10 already")
 comps, nets = pcb.export_netlist()
 cm = comps["T1"]
 pin = {p: n for n, nodes in nets.items() for r, p in nodes if r == "T1"}
@@ -85,5 +86,5 @@ for net, (gone, tracks, vias) in NEW.items():
         v.SetDrill(mm(0.3))
         v.SetNet(ni)
         board.Add(v)
-    print(f"t1_er11: {net}: {n} old pieces out")
+    print(f"t1_ee10: {net}: {n} old pieces out")
 pcbnew.SaveBoard(PCB, board)

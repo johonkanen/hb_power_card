@@ -2241,7 +2241,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "T_ER11"
+	(symbol "T_EE10"
 		(pin_names
 			(offset 1.016)
 		)
@@ -2257,7 +2257,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "T_ER11"
+		(property "Value" "T_EE10"
 			(at -5.08 -8.89 0)
 			(effects
 				(font
@@ -2284,7 +2284,7 @@
 				)
 			)
 		)
-		(property "Description" "Gate-supply transformer on an ER 11/5 SMD bobbin: primary 2 (start) - 1, HS secondary 8 (start) - 9 (tap) - 10 (end = Kelvin source), LS secondary 5 (start) - 3 (tap) - 4 (end); pins 6 and 7 cut off"
+		(property "Description" "Gate-supply transformer on an EE10 bobbin, 8 pins bent outwards: primary 2 (start) - 1, HS secondary 6 (start) - 7 (tap) - 8 (end = Kelvin source), LS secondary 5 (start) - 3 (tap) - 4 (end)"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2293,7 +2293,7 @@
 				)
 			)
 		)
-		(symbol "T_ER11_0_1"
+		(symbol "T_EE10_0_1"
 			(rectangle
 				(start -5.08 10.16)
 				(end 5.08 -7.62)
@@ -2306,7 +2306,7 @@
 				)
 			)
 		)
-		(symbol "T_ER11_1_1"
+		(symbol "T_EE10_1_1"
 			(pin passive line
 				(at -7.62 7.62 0)
 				(length 2.54)
@@ -2353,7 +2353,7 @@
 						)
 					)
 				)
-				(number "8"
+				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2371,7 +2371,7 @@
 						)
 					)
 				)
-				(number "9"
+				(number "7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2389,7 +2389,7 @@
 						)
 					)
 				)
-				(number "10"
+				(number "8"
 					(effects
 						(font
 							(size 1.27 1.27)

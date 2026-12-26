@@ -3,6 +3,20 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
+## 2026-12-26: T1 on an EE10 with its pins bent outwards (branch `t1-ee10`, not on `main`, Claude Opus 5.6)
+
+Alternative to the ER 11/5: the core of the built unit, wound on a through-hole bobbin that is soldered flat like an SMD part.
+
+- New footprint (4 + 4 pads, 12.0 over the pads) and redrawn T1 tracks (`tools/t1_ee10.py`); no other part moved. DRC clean, 0 unconnected.
+- **Drawn for pin rows 8.0 mm apart (TDK BE10-118CPSFR). The bobbins to be used are not measured.** The old gate board has 10.16 mm
+  between the rows: a bobbin like that does not fit with its pins bent outwards.
+- 2.64 mm from the pads to the clamp screw H3. All tracks keep 2.5 mm between the high side and the rest. Pads 5 (LS_TA) and 6
+  (HS_TA) are 1.85 mm apart: eight winding ends on eight pins leave no free pin between them. No DRC rule covers this (pads of one part).
+- Turns 10 : 20 + 4 instead of 8 : 16 + 3: the EE10's AL is lower (850 nH), and with 8 turns the 18 V zeners took 64 mW at
+  16.5 V in (172 mW with a core at -25 %, rated 200 mW). Now 19 mW (56 mW). Rails +15.2 / 16.2 / 18.0 V, -3.1 / -3.5 / -3.7 V.
+- About 12 mm high instead of 6 (18 mm allowed on side B).
+- Not tried: bending the pins, winding one and soldering it.
+
 ## 2026-12-26: T1 on an ER 11/5 bobbin (merged to `main`, Claude Opus 5.6)
 
 The Wuerth EP7 bobbin 070-7148 has no distributor stock. T1 is now a TDK ER 11/5 (bobbin B65526B1010T001, core

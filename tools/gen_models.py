@@ -42,21 +42,19 @@ def tolt():
     return [("body", body.cut(pad), MOULD), ("pad", pad, TIN), ("leads", leads.combine(), TIN), ("pin1", mark, MARK)]
 
 
-def er11():
-    """TDK B65526B1010T001 bobbin with an ER 11/5 core set and yoke: 11.2 x 12.3 over all, about 6 mm high (drawn: core 0.9 to
-    5.9 mm above the card). Pins 6 and 7 cut off."""
-    base = box(-5.25, 5.25, 3.1, 4.65, 0.5, 2.3).union(box(-5.25, 5.25, -4.65, -3.1, 0.5, 2.3))
+def ee10():
+    """EE10 core set on a through-hole bobbin, pins bent outwards (sizes TDK E141: core 10.4 wide and 11.2 high, bobbin
+    10.15 x 10.2, pins 0.5). Drawn 0.6 mm above the card on the bent pins, so 11.8 high; tips at 11.8 over all."""
+    base = box(-5.075, 5.075, 2.6, 5.1, 0.6, 2.4).union(box(-5.075, 5.075, -5.1, -2.6, 0.6, 2.4))
     pins = cq.Workplane("XY")
-    for i in range(5):
-        x = (i - 2) * 2.0
+    for i in range(4):
+        x = (i - 1.5) * 2.54
         for s in (-1, 1):
-            if s < 0 and i < 2:
-                continue
-            pins = pins.add(box(x - 0.35, x + 0.35, *sorted((s * 4.6, s * 6.15)), 0.0, 0.3))
-    core = box(-5.5, 5.5, -3.0, 3.0, 0.9, 5.9).cut(box(-4.35, 4.35, -3.1, 3.1, 1.9, 4.9))
-    winding = cq.Workplane("XY").circle(3.85).extrude(2.4).translate((0, 0, 2.3))
-    yoke = box(-5.6, 5.6, -2.5, 2.5, 5.9, 6.05)
-    return [("bobbin", base, PLASTIC), ("terminals", pins.combine(), TIN), ("core", core, FERRITE), ("winding", winding, (0.72, 0.4, 0.18)), ("yoke", yoke, TIN)]
+            pins = pins.add(box(x - 0.25, x + 0.25, *sorted((s * 3.75, s * 5.9)), 0.0, 0.5)).add(box(x - 0.25, x + 0.25, *sorted((s * 3.75, s * 4.25)), 0.5, 0.7))
+    core = box(-5.2, 5.2, -2.4, 2.4, 0.6, 11.8).cut(box(-3.9, 3.9, -2.5, 2.5, 1.9, 10.5))
+    winding = box(-3.4, 3.4, -3.6, 3.6, 2.9, 9.5)
+    flange = box(-3.6, 3.6, -4.4, 4.4, 9.5, 9.9).union(box(-3.6, 3.6, -4.4, 4.4, 2.4, 2.9))
+    return [("bobbin", base.union(flange), PLASTIC), ("terminals", pins.combine(), TIN), ("core", core, FERRITE), ("winding", winding, (0.72, 0.4, 0.18))]
 
 
 def hdr():
@@ -83,7 +81,7 @@ def term():
 
 
 # name -> (parts, outside size x, y, z min, z max)
-MODELS = {"Infineon_PG-HDSOP-16_TOLT": (tolt, 10.1, 15.2, 0.0, 2.36), "Transformer_TDK_ER11_SMD_10": (er11, 11.2, 12.3, 0.0, 6.05),
+MODELS = {"Infineon_PG-HDSOP-16_TOLT": (tolt, 10.1, 15.2, 0.0, 2.36), "Transformer_EE10_THT8_PinsBentOut": (ee10, 10.4, 11.8, 0.0, 11.8),
           "Samtec_SHF-105-01-L-D-TH": (hdr, 5.59, 12.7, -1.91, 5.33), "Wuerth_REDCUBE-PressFit_7462810_M3": (term, 5.0, 5.0, -2.1, 7.0)}
 
 

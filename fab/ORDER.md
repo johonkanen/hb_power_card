@@ -50,7 +50,7 @@ populations: **standard** (AFE legs, inverter legs) and **dab** (DAB primary / s
 | Q1, Q2: Infineon IMLT65R020M2H (TOLT) | hand-soldered, 2 per card; 0 in stock at JLC on 2026-12-23: buy at DigiKey |
 | J1, J2, J3: Wuerth 7462810 REDCUBE M3 | press-fit, needs a press tool |
 | J5: Samtec SHF-105-01-L-D-TH | through-hole |
-| T1: gate transformer ER 11/5 | hand-wound (TDK bobbin B65526B1010T001, core B65525J0000R087, yoke B65526A2000X000) |
+| T1: gate transformer EE10 | hand-wound, the bobbin's 8 pins bent outwards and soldered flat |
 | J4 (DAB only): MID lead hole | the lead is soldered in |
 
 The bank capacitors C7-C9, C11-C13 (TDK C5750X6S2W225K250KA, C2168251) are fitted by JLC since 2026-12-23: 500 in
@@ -63,34 +63,46 @@ Standard leaves J4 empty; DAB leaves R1 and R2 off. R1 / R2 must be 500 V parts:
 
 ## Winding T1
 
-Parts, all TDK, in stock at DigiKey on 2026-12-26 (bobbin 13 448, core 758, yoke 29 293); 12 transformers for 12 cards, buy about 20:
+EE10 core and through-hole bobbin, as in the built unit, with the **pins bent outwards** and soldered flat on the card like an
+SMD part (no pins on the heatsink side). 12 transformers for 12 cards.
 
-- bobbin **B65526B1010T001** (ER 11/5, SMD, 10 pins)
-- core **B65525J0000R087** (N87, **no air gap**, AL 1200 nH; one order unit = a set of 2 halves)
-- yoke (clip) **B65526A2000X000**
+**Measure the bobbins before ordering the cards.** The pads are drawn for:
 
-**Cut pins 6 and 7 off** the bobbin before soldering: they would stand next to the earthed clamp screw and have no pads. Wind every
-part in the **same direction of rotation**, from its start to its end. The pad numbers on the card are TDK's pin numbers.
+| | Drawn for | If yours differs |
+|---|---|---|
+| Pins | 4 + 4 | another bobbin needs another footprint |
+| Between the two pin rows, middle to middle | 8.0 mm | with 10.16 mm (0.4 inch) bending outwards is too wide for the card: bending the pins inwards might reach the pads, not checked |
+| Between neighbouring pins | 2.5 to 2.6 mm | |
+| Core | EE10, **no air gap**, AL about 850 nH | a gapped core gives too much magnetising current |
 
-| Winding | Turns | Start pin | End pin |
+Bend each pin outwards close to the plastic, flat on the card, and trim to **at most 11.8 mm over the tips**. Bend a spare one
+first: no pin may come loose. The core must not stand on the card's copper: leave about 0.5 mm.
+
+Wind every part in the **same direction of rotation**, from its start to its end. Seen from above with the clamp-screw side
+towards you, the pads are **4 3 2 1** from the left along the card edge and **5 6 7 8** from the left on the screw side; the white dot is at pad 1.
+
+| Winding | Turns | Start pad | End pad |
 |---|---|---|---|
-| Primary | 8 | **2** TR_P2 | 1 TR_P1 |
-| Low side, part 1 | 16 | 5 LS_TA | 3 LS_TB |
-| Low side, part 2 (goes on from there) | 3 | 3 LS_TB | 4 LS_KS |
-| High side, part 1 | 16 | 8 HS_TA | 9 HS_TB |
-| High side, part 2 (goes on from there) | 3 | 9 HS_TB | 10 HS_KS |
+| Primary | 10 | **2** TR_P2 | 1 TR_P1 |
+| Low side, part 1 | 20 | 5 LS_TA | 3 LS_TB |
+| Low side, part 2 (goes on from there) | 4 | 3 LS_TB | 4 LS_KS |
+| High side, part 1 | 20 | 6 HS_TA | 7 HS_TB |
+| High side, part 2 (goes on from there) | 4 | 7 HS_TB | 8 HS_KS |
 
-The tap is **TB**. KS (the Kelvin source) is the end of the winding, not the tap. Enamelled wire of about 0.15 mm fits (window 3.3 mm2).
-Wind the primary and the low side first, then polyimide tape, then the high side on top: it carries the switch node. Keep its
-leads on their own side (pins 8 to 10). The winding space is about 1.9 mm wide: about 2 layers per secondary.
+The tap is **TB**. KS (the Kelvin source) is the end of the winding, not the tap. Enamelled wire of 0.2 mm: each winding is one
+layer (window 6.6 mm wide on TDK's bobbin). Wind the primary first, then the low side, then polyimide tape, then the high side
+on top: it carries the switch node.
+
+**Pad 5 (low side) stands next to pad 6 (high side)**, 1.85 mm between the pads, with the bus voltage across. Put a sleeve on the
+wire from pad 5, keep it away from the wires of pads 6 to 8, clean the flux off, and lacquer the gap.
 
 Why the sense matters: the FPGA drives the transformer with **44 % duty**, so the two halves of the period differ (+8.4 V /
 -6.6 V on the primary at 15 V). Simulated (`sim/gate_supply.py`), 14.5-16.5 V supply, 3-15 mA load:
 
 | | + rail | - rail | 18 V zeners D13 / D23 | Input at 15 V, idle |
 |---|---|---|---|---|
-| As in the table | 15.2 to 17.9 V | -2.9 to -3.6 V | no current | about 15 mA |
-| Primary the wrong way round | 18.4 to 19.6 V | -2.6 to -3.7 V | **0.4 to 1.7 W in 200 mW parts** | about 140 mA |
+| As in the table | 15.2 to 18.0 V | -3.1 to -3.7 V | at most 19 mW (56 mW with a core at the low end of its tolerance) | about 15 mA |
+| Primary the wrong way round | 18.5 to 19.7 V | -2.8 to -3.8 V | **0.5 to 1.8 W in 200 mW parts** | about 150 mA |
 
 These numbers hold for 44 %: do not change the duty register without running the simulation again. Wind one, feed the
 first card with 15 V from a current-limited supply (50 mA), start PWM_TRANS, and measure both rails and the input current
