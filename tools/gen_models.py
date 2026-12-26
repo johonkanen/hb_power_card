@@ -43,7 +43,7 @@ def tolt():
 
 
 def ee10():
-    """EE10 core set on a through-hole bobbin, pins bent outwards (sizes TDK E141: core 10.4 wide and 11.2 high, bobbin
+    """EE10 core set on a through-hole bobbin, drawn with 8.0 mm rows and the pins bent outwards (sizes TDK E141: core 10.4 wide and 11.2 high, bobbin
     10.15 x 10.2, pins 0.5). Drawn 0.6 mm above the card on the bent pins, so 11.8 high; tips at 11.8 over all."""
     base = box(-5.075, 5.075, 2.6, 5.1, 0.6, 2.4).union(box(-5.075, 5.075, -5.1, -2.6, 0.6, 2.4))
     pins = cq.Workplane("XY")
@@ -81,7 +81,7 @@ def term():
 
 
 # name -> (parts, outside size x, y, z min, z max)
-MODELS = {"Infineon_PG-HDSOP-16_TOLT": (tolt, 10.1, 15.2, 0.0, 2.36), "Transformer_EE10_THT8_PinsBentOut": (ee10, 10.4, 11.8, 0.0, 11.8),
+MODELS = {"Infineon_PG-HDSOP-16_TOLT": (tolt, 10.1, 15.2, 0.0, 2.36), "Transformer_EE10_THT8_PinsBent": (ee10, 10.4, 11.8, 0.0, 11.8),
           "Samtec_SHF-105-01-L-D-TH": (hdr, 5.59, 12.7, -1.91, 5.33), "Wuerth_REDCUBE-PressFit_7462810_M3": (term, 5.0, 5.0, -2.1, 7.0)}
 
 

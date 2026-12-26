@@ -40,7 +40,7 @@ row(sh, g(24), g(190), [("R40", "PWM_TRANS", "GND"), ("C40", "15V", "GND"), ("C4
 two(sh, "C42", g(100), g(190), "TR_P2", "GND")
 chip(sh, "T1", g(150), g(166), {1: "TR_P1", 2: "TR_P2", 6: "HS_TA", 7: "HS_TB", 8: "HS_KS",
                                 5: "LS_TA", 3: "LS_TB", 4: "LS_KS"}, n=4)
-sh.text("T1, wound by hand on an EE10 bobbin with its 8 pins bent outwards, core set without air gap (dot = start):\n"
+sh.text("T1, wound by hand on an EE10 bobbin with its 8 pins bent flat, core set without air gap (dot = start):\n"
         "  primary 10t: 2 (dot) - 1, driven by U5 through the DC block C42, 44 % duty\n"
         "  HS secondary: 20t 6 (dot) - 7, 4t 7 (dot) - 8;  LS secondary: 20t 5 (dot) - 3, 4t 3 (dot) - 4\n"
         "  pin 8 / 4 = Kelvin source; + rail from the 24t (D11 / D21), - rail from the 4t tap (D12 / D22). Pad 5 is in the HS pin row.\n"

@@ -3,13 +3,14 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
-## 2026-12-26: T1 on an EE10 with its pins bent outwards (branch `t1-ee10`, not on `main`, Claude Opus 5.6)
+## 2026-12-26: T1 on an EE10 with its pins bent flat (branch `t1-ee10`, not on `main`, Claude Opus 5.6)
 
 Alternative to the ER 11/5: the core of the built unit, wound on a through-hole bobbin that is soldered flat like an SMD part.
 
-- New footprint (4 + 4 pads, 12.0 over the pads) and redrawn T1 tracks (`tools/t1_ee10.py`); no other part moved. DRC clean, 0 unconnected.
-- **Drawn for pin rows 8.0 mm apart (TDK BE10-118CPSFR). The bobbins to be used are not measured.** The old gate board has 10.16 mm
-  between the rows: a bobbin like that does not fit with its pins bent outwards.
+- New footprint (4 + 4 pads of 2.6 mm, 12.0 over the pads) and redrawn T1 tracks (`tools/t1_ee10.py`); no other part moved. DRC clean, 0 unconnected.
+- One set of pads for two bobbins: rows 10.16 mm apart (the old gate board's holes) with the pins bent inwards, about 1 mm of pin flat on
+  the pad and 0.6 mm of pad outside it; or rows 8.0 mm apart (TDK BE10-118CPSFR) with the pins bent outwards. Calculated for
+  0.5 to 0.6 mm pins. **The bobbins to be used are not measured** (4 + 4 pins, body at most 11 x 11 mm).
 - 2.64 mm from the pads to the clamp screw H3. All tracks keep 2.5 mm between the high side and the rest. Pads 5 (LS_TA) and 6
   (HS_TA) are 1.85 mm apart: eight winding ends on eight pins leave no free pin between them. No DRC rule covers this (pads of one part).
 - Turns 10 : 20 + 4 instead of 8 : 16 + 3: the EE10's AL is lower (850 nH), and with 8 turns the 18 V zeners took 64 mW at

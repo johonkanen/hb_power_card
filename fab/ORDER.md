@@ -63,20 +63,20 @@ Standard leaves J4 empty; DAB leaves R1 and R2 off. R1 / R2 must be 500 V parts:
 
 ## Winding T1
 
-EE10 core and through-hole bobbin, as in the built unit, with the **pins bent outwards** and soldered flat on the card like an
-SMD part (no pins on the heatsink side). 12 transformers for 12 cards.
+EE10 core and through-hole bobbin, as in the built unit, with the **pins bent flat** and soldered like an SMD part (no pins on
+the heatsink side). 12 transformers for 12 cards. The pads take two kinds of bobbin; measure yours before ordering the cards:
 
-**Measure the bobbins before ordering the cards.** The pads are drawn for:
+| | Must be |
+|---|---|
+| Pins | 4 + 4, 2.5 to 2.6 mm apart in the row |
+| Pin rows **10.16 mm** apart (middle to middle; the old gate board's holes) | bend the pins **inwards**, trim so that the tips of the two rows stay at least 6.5 mm apart |
+| Pin rows **8.0 mm** apart | bend the pins **outwards**, trim to at most 11.8 mm over the tips |
+| Body with core | at most 11 x 11 mm |
+| Core | EE10, **no air gap**, AL about 850 nH (a gapped core gives too much magnetising current) |
 
-| | Drawn for | If yours differs |
-|---|---|---|
-| Pins | 4 + 4 | another bobbin needs another footprint |
-| Between the two pin rows, middle to middle | 8.0 mm | with 10.16 mm (0.4 inch) bending outwards is too wide for the card: bending the pins inwards might reach the pads, not checked |
-| Between neighbouring pins | 2.5 to 2.6 mm | |
-| Core | EE10, **no air gap**, AL about 850 nH | a gapped core gives too much magnetising current |
-
-Bend each pin outwards close to the plastic, flat on the card, and trim to **at most 11.8 mm over the tips**. Bend a spare one
-first: no pin may come loose. The core must not stand on the card's copper: leave about 0.5 mm.
+Wind first and solder the wires to the pins close to the plastic. Then bend the pins **below** those joints, with a small radius
+(at most 0.5 mm inside), so that they lie flat on the card. The transformer then stands about 1 to 1.5 mm above it. Pins bent
+inwards must stay clear of the winding above them, pins 6 to 8 (high side) above all. Try one spare bobbin first: no pin may come loose.
 
 Wind every part in the **same direction of rotation**, from its start to its end. Seen from above with the clamp-screw side
 towards you, the pads are **4 3 2 1** from the left along the card edge and **5 6 7 8** from the left on the screw side; the white dot is at pad 1.

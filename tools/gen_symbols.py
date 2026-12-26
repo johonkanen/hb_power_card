@@ -50,7 +50,7 @@ def build():
             desc="3.3 V LDO SOT-23 (1 GND, 2 VOUT, 3 VIN)"),
         box("T_EE10", "T", [(1, "P1", PAS), (2, "P2", PAS)],
             [(6, "HA", PAS), (7, "HB", PAS), (8, "HC", PAS), (5, "LA", PAS), (3, "LB", PAS), (4, "LC", PAS)],
-            desc="Gate-supply transformer on an EE10 bobbin, 8 pins bent outwards: primary 2 (start) - 1, HS secondary 6 (start) - 7 (tap) - "
+            desc="Gate-supply transformer on an EE10 bobbin, 8 pins bent flat: primary 2 (start) - 1, HS secondary 6 (start) - 7 (tap) - "
                  "8 (end = Kelvin source), LS secondary 5 (start) - 3 (tap) - 4 (end)"),
     ]
     l, r = header(range(1, 11))

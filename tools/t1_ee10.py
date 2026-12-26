@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Put the EE10 transformer (pins bent outwards) in T1's place on the routed board (2026-12-26): new footprint, the old T1 track ends out, new
+"""Put the EE10 transformer (pins bent flat) in T1's place on the routed board (2026-12-26): new footprint, the old T1 track ends out, new
 ones in. Everything else on the board stays. Run once on the board with the ER 11/5 footprint, then tools/fill.sh.
 
   tools/p2k/bin/kicad_env.sh tools/p2k/bin/kipy tools/t1_ee10.py
@@ -20,7 +20,7 @@ mm, MM = pcbnew.FromMM, pcbnew.ToMM
 # net: (test for the old track ends that go, new tracks (layer, width, points), new vias)
 NEW = {
     "TR_P1": (lambda x, y: x > 22.3, [("F.Cu", .3, [(16.9, 3.3), (23.4, 3.3)]), ("B.Cu", .3, [(23.4, 3.3), (23.4, 1.3)])], [(23.4, 3.3)]),
-    "TR_P2": (lambda x, y: x > 22.1, [("F.Cu", .3, [(22.0, 2.6), (25.7, 2.6), (25.9, 2.8)]), ("B.Cu", .3, [(25.9, 2.8), (25.9, 1.3)])], [(25.9, 2.8)]),
+    "TR_P2": (lambda x, y: x > 22.1, [("F.Cu", .3, [(22.0, 2.6), (25.2, 2.6), (25.9, 3.3)]), ("B.Cu", .3, [(25.9, 3.3), (25.9, 1.3)])], [(25.9, 3.3)]),
     "LS_TB": (lambda x, y: y < 20, [("In1.Cu", .2, [(23.1, 41.6), (23.1, 5.6), (28.5, 5.6)]), ("B.Cu", .2, [(28.5, 5.6), (28.5, 1.3)])], [(28.5, 5.6)]),
     "LS_KS": (lambda x, y: y < 20 and x > 22.8, [("In1.Cu", .2, [(22.7, 4.8), (30.3, 4.8)]), ("B.Cu", .2, [(30.3, 4.8), (30.3, 3.2), (30.9, 2.6), (30.9, 1.3)])], [(30.3, 4.8)]),
     # pad 5 in the lower row: down the card edge, 2.55 mm beside the HS pad 6

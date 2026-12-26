@@ -2284,7 +2284,7 @@
 				)
 			)
 		)
-		(property "Description" "Gate-supply transformer on an EE10 bobbin, 8 pins bent outwards: primary 2 (start) - 1, HS secondary 6 (start) - 7 (tap) - 8 (end = Kelvin source), LS secondary 5 (start) - 3 (tap) - 4 (end)"
+		(property "Description" "Gate-supply transformer on an EE10 bobbin, 8 pins bent flat: primary 2 (start) - 1, HS secondary 6 (start) - 7 (tap) - 8 (end = Kelvin source), LS secondary 5 (start) - 3 (tap) - 4 (end)"
 			(at 0 0 0)
 			(hide yes)
 			(effects
