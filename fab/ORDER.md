@@ -50,7 +50,7 @@ populations: **standard** (AFE legs, inverter legs) and **dab** (DAB primary / s
 | Q1, Q2: Infineon IMLT65R020M2H (TOLT) | hand-soldered, 2 per card; 0 in stock at JLC on 2026-12-23: buy at DigiKey |
 | J1, J2, J3: Wuerth 7462810 REDCUBE M3 | press-fit, needs a press tool |
 | J5: Samtec SHF-105-01-L-D-TH | through-hole |
-| T1: gate transformer EE10 | hand-wound, the bobbin's 8 pins bent outwards and soldered flat |
+| T1: gate transformer EE10 | hand-wound, the bobbin's 8 pins bent and soldered flat (see Winding T1) |
 | J4 (DAB only): MID lead hole | the lead is soldered in |
 
 The bank capacitors C7-C9, C11-C13 (TDK C5750X6S2W225K250KA, C2168251) are fitted by JLC since 2026-12-23: 500 in
