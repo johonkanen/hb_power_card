@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Put the EE10 transformer (pins bent flat) in T1's place on the routed board (2026-12-26): new footprint, the old T1 track ends out, new
-ones in. Everything else on the board stays. Run once on the board with the ER 11/5 footprint, then tools/fill.sh.
+"""Put the through-hole EE10 transformer in T1's place on the routed board (2026-12-28): new footprint, the old T1 track ends out, new
+ones in. Everything else on the board stays. Run once on the board with the bent-pin EE10 footprint, then tools/fill.sh.
 
-  tools/p2k/bin/kicad_env.sh tools/p2k/bin/kipy tools/t1_ee10.py
+  tools/p2k/bin/kicad_env.sh tools/p2k/bin/kipy tools/t1_tht.py
 
 KiCad frame, mm (card frame of tools/copper_data.py: x = 33 - X, h = 58 - Y)."""
 import os
@@ -19,20 +19,24 @@ PCB = os.path.join(ROOT, "kicad", "hb_card.kicad_pcb")
 mm, MM = pcbnew.FromMM, pcbnew.ToMM
 # net: (test for the old track ends that go, new tracks (layer, width, points), new vias)
 NEW = {
-    "TR_P1": (lambda x, y: x > 22.3, [("F.Cu", .3, [(16.9, 3.3), (23.4, 3.3)]), ("B.Cu", .3, [(23.4, 3.3), (23.4, 1.3)])], [(23.4, 3.3)]),
-    "TR_P2": (lambda x, y: x > 22.1, [("F.Cu", .3, [(22.0, 2.6), (25.2, 2.6), (25.9, 3.3)]), ("B.Cu", .3, [(25.9, 3.3), (25.9, 1.3)])], [(25.9, 3.3)]),
-    "LS_TB": (lambda x, y: y < 20, [("In1.Cu", .2, [(23.1, 41.6), (23.1, 5.6), (28.5, 5.6)]), ("B.Cu", .2, [(28.5, 5.6), (28.5, 1.3)])], [(28.5, 5.6)]),
-    "LS_KS": (lambda x, y: y < 20 and x > 22.8, [("In1.Cu", .2, [(22.7, 4.8), (30.3, 4.8)]), ("B.Cu", .2, [(30.3, 4.8), (30.3, 3.2), (30.9, 2.6), (30.9, 1.3)])], [(30.3, 4.8)]),
-    # pad 5 in the lower row: down the card edge, 2.55 mm beside the HS pad 6
-    "LS_TA": (lambda x, y: y < 20 and x > 22.4, [("In1.Cu", .2, [(22.3, 4.0), (31.45, 4.0)]), ("B.Cu", .2, [(31.45, 4.0), (31.45, 11.4)])], [(31.45, 4.0)]),
-    "HS_KS": (lambda x, y: y < 13.6, [("B.Cu", .25, [(23.4, 11.5), (23.4, 12.6), (21.8, 14.2), (21.8, 21.7)])], []),
-    "HS_TB": (lambda x, y: y < 14.4, [("B.Cu", .2, [(25.9, 12.0), (25.2, 12.0), (23.0, 14.2), (23.0, 20.1)])], []),
-    "HS_TA": (lambda x, y: y < 15.1, [("B.Cu", .2, [(28.04, 12.1), (27.1, 12.1), (23.6, 15.6), (23.6, 20.4)])], []),
+    "TR_P1": (lambda x, y: x > 19.5, [("F.Cu", .3, [(16.9, 3.3), (19.95, 3.3), (20.4, 3.75)])], []),
+    "TR_P2": (lambda x, y: x > 22.1, [("F.Cu", .3, [(22.0, 2.6), (22.35, 2.6), (23.65, 1.3)])], []),
+    # the LS lanes end on In1 in the pins, no vias
+    "LS_TB": (lambda x, y: y < 20, [("In1.Cu", .2, [(23.1, 41.6), (23.1, 5.6), (31.15, 5.6), (31.15, 1.3)])], []),
+    "LS_KS": (lambda x, y: y < 20 and x > 22.6, [("In1.Cu", .2, [(22.7, 42.4), (22.7, 4.8), (28.65, 4.8), (28.65, 1.3)])], []),
+    "LS_TA": (lambda x, y: y < 20 and x > 22.2, [("In1.Cu", .2, [(22.3, 41.2), (22.3, 4.0), (26.15, 4.0), (26.15, 1.3)])], []),
+    # the two In2 lanes beside pin 1 turn off earlier
+    "15V": (lambda x, y: x > 22.7 and y < 5, [("In2.Cu", .2, [(22.8, 42.0), (22.8, 2.33), (21.65, 1.18), (21.4, 0.8)])], []),
+    "PWM_TRANS": (lambda x, y: x > 22.3 and y < 5, [("In2.Cu", .2, [(22.4, 42.4), (22.4, 2.5), (22.0, 2.1), (21.4, 2.1)])], []),
+    # HS: over the pins, the outermost pin to the outermost lane
+    "HS_KS": (lambda x, y: y < 14.3, [("B.Cu", .25, [(31.15, 11.7), (31.15, 9.7), (24.3, 9.7), (21.8, 12.2), (21.8, 21.7)])], []),
+    "HS_TB": (lambda x, y: y < 14.4, [("B.Cu", .2, [(28.65, 11.7), (28.65, 10.2), (24.7, 10.2), (23.0, 11.9), (23.0, 20.1)])], []),
+    "HS_TA": (lambda x, y: y < 15.7, [("B.Cu", .2, [(26.15, 11.7), (23.6, 14.25), (23.6, 20.4)])], []),
 }
 board = pcbnew.LoadBoard(PCB)
 old = board.FindFootprintByReference("T1")
-if "EE10" in old.GetFPIDAsString():
-    sys.exit("t1_ee10: T1 is the EE10 already")
+if "EE10_THT7" in old.GetFPIDAsString():
+    sys.exit("t1_tht: T1 has the through-hole footprint already")
 comps, nets = pcb.export_netlist()
 cm = comps["T1"]
 pin = {p: n for n, nodes in nets.items() for r, p in nodes if r == "T1"}
@@ -86,5 +90,5 @@ for net, (gone, tracks, vias) in NEW.items():
         v.SetDrill(mm(0.3))
         v.SetNet(ni)
         board.Add(v)
-    print(f"t1_ee10: {net}: {n} old pieces out")
+    print(f"t1_tht: {net}: {n} old pieces out")
 pcbnew.SaveBoard(PCB, board)

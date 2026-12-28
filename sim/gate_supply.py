@@ -7,7 +7,7 @@ The FPGA drives PWM_TRANS at 239.5 kHz with 44 % duty (tz100_ac_psu fpga/psu/gat
 primary sees +0.56 VIN for 44 % and -0.44 VIN for 56 % of the period: the winding sense decides which half makes the + rail.
 Assumed: AL 850 nH (EE10/11 PC40, no gap, TDK E141; at 640 / 1060 nH the 10 : 20 + 4 winding
 gives +15.4 ... 18.0 / +15.1 ... 17.9 V and at most 56 mW in the zener), coupling 0.985 between the windings, load 3 ... 15 mA per rail pair. Zeners: 18 V
-(MMSZ5248B, 200 mW) and 3.9 V. Sense "reversed": TR_P2 (pad 2) in phase with HS_TA / LS_TA.
+(MMSZ5248B, 200 mW) and 3.9 V. Sense "reversed": TR_P2 (pin 1) in phase with HS_TA / LS_TA.
 """
 import itertools
 import os

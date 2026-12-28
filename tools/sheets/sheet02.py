@@ -38,12 +38,12 @@ title(sh, "Gate-supply transformer T1 (EE10) and its driver", g(20), g(146))
 chip(sh, "U5", g(60), g(166), {1: "15V", 8: "15V", 2: "PWM_TRANS", 3: None, 7: "TR_P1", 6: "TR_P1", 4: "GND", 5: "GND"}, n=4)
 row(sh, g(24), g(190), [("R40", "PWM_TRANS", "GND"), ("C40", "15V", "GND"), ("C41", "15V", "GND")])
 two(sh, "C42", g(100), g(190), "TR_P2", "GND")
-chip(sh, "T1", g(150), g(166), {1: "TR_P1", 2: "TR_P2", 6: "HS_TA", 7: "HS_TB", 8: "HS_KS",
-                                5: "LS_TA", 3: "LS_TB", 4: "LS_KS"}, n=4)
-sh.text("T1, wound by hand on an EE10 bobbin with its 8 pins bent flat, core set without air gap (dot = start):\n"
-        "  primary 10t: 2 (dot) - 1, driven by U5 through the DC block C42, 44 % duty\n"
-        "  HS secondary: 20t 6 (dot) - 7, 4t 7 (dot) - 8;  LS secondary: 20t 5 (dot) - 3, 4t 3 (dot) - 4\n"
-        "  pin 8 / 4 = Kelvin source; + rail from the 24t (D11 / D21), - rail from the 4t tap (D12 / D22). Pad 5 is in the HS pin row.\n"
+chip(sh, "T1", g(150), g(166), {9: "TR_P1", 1: "TR_P2", 7: "HS_TA", 6: "HS_TB", 5: "HS_KS",
+                                2: "LS_TA", 4: "LS_TB", 3: "LS_KS"}, n=4)
+sh.text("T1, wound by hand on a lying EE10 bobbin through the card, core set without air gap (dot = start):\n"
+        "  primary 10t: 1 (dot) - 9 (wire into its own hole), driven by U5 through the DC block C42, 44 % duty\n"
+        "  HS secondary: 20t 7 (dot) - 6, 4t 6 (dot) - 5;  LS secondary: 20t 2 (dot) - 4, 4t 4 (dot) - 3\n"
+        "  pin 5 / 3 = Kelvin source; + rail from the 24t (D11 / D21), - rail from the 4t tap (D12 / D22). Pin 8 is cut off.\n"
         "Functional insulation only (switch node to DC-): keep the HS secondary apart from the other windings,\n"
         "inter-winding capacitance <= 5-10 pF. About +16 / -3 V at 15 V on the header (sim/gate_supply.py).\n"
         "U5 IXDN609SI: pin 3 is n.c. (the gate card's IXDD609 has EN there, tied to the supply).", g(190), g(160))

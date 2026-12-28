@@ -3,6 +3,20 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
+## 2026-12-28: T1 through-hole again (branch `t1-through-hole`, Claude Opus 5.6)
+
+The user tried the bent pins: the bobbin breaks or the pins come loose. T1 is now a lying EE10 bobbin through the card, its pins trimmed
+to at most 0.7 mm on side A, with an oversized insulating pad towards the heatsink (user's decision). `fab/ORDER.md`, Winding T1.
+
+- New footprint: 7 holes of 1.0 mm (pitch 2.5, rows 10.4) and wire hole 9 (0.6 mm). T1 moved 0.2 mm; no other part moved (`tools/t1_tht.py`).
+- **New pin assignment.** The lower row is the high side alone (7 HS_TA, 6 HS_TB, 5 HS_KS), the upper row 1 TR_P2, 2 LS_TA, 3 LS_KS, 4 LS_TB;
+  the primary's end TR_P1 goes as a wire into hole 9. Pin 8 is cut off (it would stand 1.6 mm from the DC+ pour of side A). The low side next to
+  the high side at 1.85 mm (pads 5 and 6 of the bent version) is gone.
+- High side to every other group: 4.1 mm on side A, 2.73 mm on side B, 1.0 mm inside. Pins to the clamp screw circle at least 2.5 mm.
+- The LS lanes end on In1 in the pins (three vias fewer); 15V and PWM_TRANS turn off earlier on In2 beside pin 1.
+- Turns, sense and simulation unchanged. All checks pass, 0 unconnected; 3D assembly with a 11 x 13 x 12 mm body: no new contact.
+- To verify: the kit's real sizes (nothing measured yet).
+
 ## 2026-12-28: T1 bobbin chosen: lying EE10, rows 10.4 mm apart (Claude Opus 5.6)
 
 Text only (`fab/ORDER.md`, Winding T1); board and footprint unchanged. AliExpress kit, 4 + 4 pins, 2.5 mm pitch, pins bent inwards.

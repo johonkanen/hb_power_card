@@ -23,9 +23,9 @@ populations: **standard** (AFE legs, inverter legs) and **dab** (DAB primary / s
 | Surface finish | **ENIG** (needed for the press-fit holes, below) |
 | Minimum track / space | 0.2 / 0.2 mm |
 | Vias | 0.3 mm drill / 0.6 mm pad, power vias 0.4 / 0.8 mm |
-| **Via in pad** | **Yes, filled and capped**: 7 vias touch a same-net SMD pad (C40, C42, R5, R10, T1, U1, U5; list in `via_in_pad.txt`). Without it solder wicks down these vias. JLC's page does not say whether it is offered on 4 layers: ask |
+| **Via in pad** | **Yes, filled and capped**: 6 vias touch a same-net SMD pad (C40, C42, R5, R10, U1, U5; list in `via_in_pad.txt`). Without it solder wicks down these vias. JLC's page does not say whether it is offered on 4 layers: ask |
 | Press-fit holes | **12 holes, 1.475 mm finished, ±0.05 mm** (J1, J2, J3: Wuerth REDCUBE 7462810, 4 pins each; datasheet value for chemical finishes). JLC lists ±0.05 mm for press-fit holes on multilayer ENIG boards when the holes are named in the PCB remark (2026-12-23). **PCB remark:** "J1, J2, J3: 12 press-fit holes, 1.475 mm finished, ±0.05 mm" |
-| Other holes | 4 × 2.7 mm NPTH (clamp holes), 1 × 3.0 mm PTH (J4, MID lead, DAB only), 10 × 0.74 mm PTH (J5 header) |
+| Other holes | 4 × 2.7 mm NPTH (clamp holes), 1 × 3.0 mm PTH (J4, MID lead, DAB only), 10 × 0.74 mm PTH (J5 header), 7 × 1.0 mm and 1 × 0.6 mm PTH (T1) |
 | Solder mask / silk | any colour. Silk is plotted with the mask openings subtracted (DRC lists 89 silk warnings, cosmetic) |
 
 ## Assembly settings
@@ -50,7 +50,7 @@ populations: **standard** (AFE legs, inverter legs) and **dab** (DAB primary / s
 | Q1, Q2: Infineon IMLT65R020M2H (TOLT) | hand-soldered, 2 per card; 0 in stock at JLC on 2026-12-23: buy at DigiKey |
 | J1, J2, J3: Wuerth 7462810 REDCUBE M3 | press-fit, needs a press tool |
 | J5: Samtec SHF-105-01-L-D-TH | through-hole |
-| T1: gate transformer EE10 | hand-wound, the bobbin's 8 pins bent and soldered flat (see Winding T1) |
+| T1: gate transformer EE10 | hand-wound, through-hole, pins trimmed on the heatsink side (see Winding T1) |
 | J4 (DAB only): MID lead hole | the lead is soldered in |
 
 The bank capacitors C7-C9, C11-C13 (TDK C5750X6S2W225K250KA, C2168251) are fitted by JLC since 2026-12-23: 500 in
@@ -63,42 +63,46 @@ Standard leaves J4 empty; DAB leaves R1 and R2 off. R1 / R2 must be 500 V parts:
 
 ## Winding T1
 
-EE10 core and through-hole bobbin, as in the built unit, with the **pins bent flat** and soldered like an SMD part (no pins on
-the heatsink side). 12 transformers for 12 cards. Chosen 2026-12-28: the **lying ("horizontal") bobbin** from AliExpress, sold as
-"EE10 Ferrite Magnetic Core + 4+4Pins Bobbin, Horizontal, Pin Pitch 2.5 mm, Array Pitch 10.4 mm", 15 sets a lot. Its sizes are the
-seller's; measure one before ordering the cards:
+EE10 core on a **lying ("horizontal") bobbin through the card**, as on the old gate board. 12 transformers for 12 cards. Bending the
+pins flat was tried on 2026-12-28 and given up: the bobbin breaks or the pins come loose. Bobbin (AliExpress): "EE10 Ferrite Magnetic
+Core + 4+4Pins Bobbin, Horizontal, Pin Pitch 2.5 mm, Array Pitch 10.4 mm", 15 sets a lot. Measure one before ordering the cards:
 
 | | Must be |
 |---|---|
-| Pins | 4 + 4, 2.5 to 2.6 mm apart in the row |
-| Pin rows **10.4 mm** apart, middle to middle (10.16 mm, the old gate board's holes, fits too) | bend the pins **inwards**, trim so that the tips of the two rows stay at least 6.5 mm apart; about 1 mm of each pin lies flat on its pad |
-| Body with core | at most 13 mm across the pin rows, 11 mm along them (checked in the 3D model at 12 mm height) |
+| Pins | 4 + 4, 2.5 mm apart in the row, rows 10.4 mm apart (2.54 and 10.16 mm fit too), at most 0.8 mm thick (holes 1.0 mm) |
+| Body with core | at most 13 mm across the pin rows, 11 mm along them, 12 mm high |
 | Core | EE10, **no air gap**, AL about 850 nH (a gapped core gives too much magnetising current). The seller does not say: 10 turns on a closed core must give about 85 uH, much less means a gap |
 
-Spare choice: a standing ("vertical") bobbin with rows 8.0 mm apart. Bend its pins **outwards**, at most 11.8 mm over the tips.
+**Pin 8 is cut off at the bobbin.** The card has no hole for it: it would stand 1.6 mm from the DC+ copper on the heatsink side.
 
-Wind first and solder the wires to the pins close to the plastic. Then bend the pins **below** those joints, with a small radius
-(at most 0.5 mm inside), so that they lie flat on the card. The transformer then stands about 1 to 1.5 mm above it. Pins bent
-inwards must stay clear of the winding and the core above them, pins 6 to 8 (high side) above all: the ferrite counts as a
-conductor, so put polyimide tape between it and the pins. Try one spare bobbin first: no pin may come loose.
+**Heatsink side (side A).** The card stands 2.55 mm from the heatsink, and pins 5 to 7 carry the switch node:
+
+1. Trim pins 1 to 7 so that they stand **at most 0.7 mm** out of side A (2.3 mm below the bobbin's foot when it sits on the card).
+   Trim before soldering; if you cut a finished joint, melt it again.
+2. Solder on side A. Pin and solder together at most **1.0 mm** high, no spikes.
+3. The insulating pad between card and heatsink (at least 4 kV) must lie under all pins and reach **at least 3 mm past the card's top edge
+   and outer side edges**: pins 1 to 4 are 0.5 mm from the top edge, pin 5 is 1 mm from the side edge. One piece for the three cards of a wall is best.
+   No cut or hole in it except the four screw holes of each card.
+4. Before switching on the bus: insulation test from the pins to the heatsink.
 
 Wind every part in the **same direction of rotation**, from its start to its end. Seen from above with the clamp-screw side
-towards you, the pads are **4 3 2 1** from the left along the card edge and **5 6 7 8** from the left on the screw side; the white dot is at pad 1.
+towards you, the pins are **4 3 2 1** from the left along the card edge and **5 6 7** from the left on the screw side; the white dot is at pin 1. Hole 9 is
+the small one to the right of the bobbin, beside U5.
 
-| Winding | Turns | Start pad | End pad |
+| Winding | Turns | Start pin | End pin |
 |---|---|---|---|
-| Primary | 10 | **2** TR_P2 | 1 TR_P1 |
-| Low side, part 1 | 20 | 5 LS_TA | 3 LS_TB |
-| Low side, part 2 (goes on from there) | 4 | 3 LS_TB | 4 LS_KS |
-| High side, part 1 | 20 | 6 HS_TA | 7 HS_TB |
-| High side, part 2 (goes on from there) | 4 | 7 HS_TB | 8 HS_KS |
+| Primary | 10 | **1** TR_P2 | wire into **hole 9** TR_P1 |
+| Low side, part 1 | 20 | 2 LS_TA | 4 LS_TB |
+| Low side, part 2 (goes on from there) | 4 | 4 LS_TB | 3 LS_KS |
+| High side, part 1 | 20 | 7 HS_TA | 6 HS_TB |
+| High side, part 2 (goes on from there) | 4 | 6 HS_TB | 5 HS_KS |
 
 The tap is **TB**. KS (the Kelvin source) is the end of the winding, not the tap. Enamelled wire of 0.2 mm: each winding is one
 layer, 24 turns take about 5.5 mm (window 6.6 mm wide on TDK's bobbin; measure it on this one). Wind the primary first, then the low side, then polyimide tape, then the high side
 on top: it carries the switch node.
 
-**Pad 5 (low side) stands next to pad 6 (high side)**, 1.85 mm between the pads, with the bus voltage across. Put a sleeve on the
-wire from pad 5, keep it away from the wires of pads 6 to 8, clean the flux off, and lacquer the gap.
+The lower pin row belongs to the high side alone. Keep the wires of the primary and the low side out of it, and take the primary's
+end straight from the upper row to hole 9. Put tape between the core and the pins: the ferrite counts as a conductor.
 
 Why the sense matters: the FPGA drives the transformer with **44 % duty**, so the two halves of the period differ (+8.4 V /
 -6.6 V on the primary at 15 V). Simulated (`sim/gate_supply.py`), 14.5-16.5 V supply, 3-15 mA load:

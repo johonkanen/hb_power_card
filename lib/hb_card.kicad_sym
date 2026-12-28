@@ -2284,7 +2284,7 @@
 				)
 			)
 		)
-		(property "Description" "Gate-supply transformer on an EE10 bobbin, 8 pins bent flat: primary 2 (start) - 1, HS secondary 6 (start) - 7 (tap) - 8 (end = Kelvin source), LS secondary 5 (start) - 3 (tap) - 4 (end)"
+		(property "Description" "Gate-supply transformer on a lying EE10 bobbin, pin 8 cut off: primary 1 (start) - 9 (wire end in its own hole), HS secondary 7 (start) - 6 (tap) - 5 (end = Kelvin source), LS secondary 2 (start) - 4 (tap) - 3 (end)"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2317,7 +2317,7 @@
 						)
 					)
 				)
-				(number "1"
+				(number "9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2335,7 +2335,7 @@
 						)
 					)
 				)
-				(number "2"
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2353,7 +2353,7 @@
 						)
 					)
 				)
-				(number "6"
+				(number "7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2371,7 +2371,7 @@
 						)
 					)
 				)
-				(number "7"
+				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2389,7 +2389,7 @@
 						)
 					)
 				)
-				(number "8"
+				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2407,7 +2407,7 @@
 						)
 					)
 				)
-				(number "5"
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2425,7 +2425,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2443,7 +2443,7 @@
 						)
 					)
 				)
-				(number "4"
+				(number "3"
 					(effects
 						(font
 							(size 1.27 1.27)

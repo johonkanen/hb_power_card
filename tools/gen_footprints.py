@@ -6,7 +6,7 @@
 Generated here (dimensions and their sources in SPECS below):
   Infineon_PG-HDSOP-16_TOLT            datasheet IMLT65R020M2H rev 2.0, figures 1 and 2
   ClampHole_M2.5_NPTH_2.7mm            CARD_REV1_PLAN.md section 5
-  Transformer_EE10_THT8_PinsBent    TDK BE10-118CPSFR (E141) and the old gate board's holes, pins bent by hand
+  Transformer_EE10_THT7_P2.5mm_Row10.4mm  seller's sizes of the lying EE10 bobbin (AliExpress), 2026-12-28
   Samtec_SHF-105-01-L-D-TH             Samtec prints
   Wuerth_REDCUBE-PressFit_7462810_M3   Wuerth 7462810 datasheet
 Every other footprint is a KiCad library footprint (tools/parts.py).
@@ -19,7 +19,7 @@ PRETTY = os.path.join(ROOT, "lib", "hb_card.pretty")
 IMPORTED = []
 SHAPES = os.path.join(ROOT, "lib", "hb_card.3dshapes")      # tools/gen_models.py
 MODEL_URI = "${KIPRJMOD}/../lib/hb_card.3dshapes/%s.step"
-WITH_MODEL = ("Infineon_PG-HDSOP-16_TOLT", "Transformer_EE10_THT8_PinsBent", "Samtec_SHF-105-01-L-D-TH", "Wuerth_REDCUBE-PressFit_7462810_M3")
+WITH_MODEL = ("Infineon_PG-HDSOP-16_TOLT", "Transformer_EE10_THT7_P2.5mm_Row10.4mm", "Samtec_SHF-105-01-L-D-TH", "Wuerth_REDCUBE-PressFit_7462810_M3")
 
 
 def n(v):
@@ -107,23 +107,20 @@ def hole():
 
 
 def ee10():
-    """EE10 through-hole bobbin (4 + 4 pins, pitch 2.5 to 2.6) with its pins bent and soldered flat like an SMD part. One set of
-    pads for two bobbins: rows 8.0 apart (TDK BE10-118CPSFR, E141 page 8) with the pins bent outwards, or rows 10.16 apart (the
-    holes of the old gate board) with the pins bent inwards. Pads from 3.4 to 6.0 mm off the middle: a 0.5 ... 0.6 pin with an
-    inside bend radius of 0.3 ... 0.5 lies flat from about 4.6 outwards (rows 8.0) or from 4.3 ... 4.5 inwards (rows 10.16, 0.6
-    of pad stays outside the pin for the iron). Body drawn 11 x 11. The bobbins used here are not measured: To verify.
-    Pad numbers run anticlockwise seen from the winding side, like a DIP: upper row 4 3 2 1 left to right, lower row 5 6 7 8.
-    Pad 5 (LS_TA) stands in the row of the HS winding (6, 7, 8): these two pads are 0.9 wide and moved apart, 1.85 mm
-    between them instead of 1.54."""
-    b = rect(-5.5, -5.5, 5.5, 5.5, "F.Fab", 0.1) + rect(-5.7, -6.25, 5.7, 6.25, "F.CrtYd", 0.05)
-    b += line(-5.62, -3.8, -5.62, 3.8, "F.SilkS", 0.12) + line(5.62, -3.8, 5.62, 3.8, "F.SilkS", 0.12)
+    """Lying EE10 bobbin (4 + 4 pins, pitch 2.5, rows 10.4: seller's sizes) through the card, pins trimmed on the heatsink side.
+    Bending the pins flat was tried on 2026-12-28: the bobbin breaks or the pins come loose. Holes 1.0 for pins of 0.5 ... 0.6, so that
+    rows of 10.16 (the old gate board's holes) and a pitch of 2.54 go in as well. Pad 1.6.
+    Bobbin pins, numbered anticlockwise seen from the winding side: upper row 4 3 2 1 left to right, lower row 5 6 7 8.
+    The lower row is the HS winding alone (5, 6, 7). Pin 8 is cut off, it has no hole: it would stand 1.6 mm from the DC+ pour of
+    side A. The primary's other end is a wire into hole 9 beside the bobbin. Body drawn 11 x 13 (the largest that is allowed)."""
+    b = rect(-5.5, -6.5, 5.5, 6.5, "F.Fab", 0.1) + rect(-5.75, -6.75, 5.75, 6.75, "F.CrtYd", 0.05)
+    b += line(-5.62, -4.2, -5.62, 4.2, "F.SilkS", 0.12) + line(5.62, -4.2, 5.62, 4.2, "F.SilkS", 0.12)
     b += circle(5.0, -5.8, 0.15, "F.SilkS", 0.3, "yes")
-    for i in range(4):
-        b += smd(i + 1, (1.5 - i) * 2.54, -4.7, 1.0, 2.6, rr=0.15)
-    for num, x, w in ((5, -3.9, 0.9), (6, -1.15, 0.9), (7, 1.27, 1.0), (8, 3.81, 1.0)):
-        b += smd(num, x, 4.7, w, 2.6, rr=0.15)
-    return footprint("Transformer_EE10_THT8_PinsBent", "EE10 through-hole bobbin, 8 pins, pitch 2.54 mm, soldered flat: rows 8.0 mm apart bent "
-                     "outwards or 10.16 mm apart bent inwards (pads 2.6 long, 12.0 over the pads)", "smd", b, 7.4, -7.4)
+    for num, x, y in ((1, 3.75, -5.2), (2, 1.25, -5.2), (3, -1.25, -5.2), (4, -3.75, -5.2), (5, -3.75, 5.2), (6, -1.25, 5.2), (7, 1.25, 5.2)):
+        b += tht(num, x, y, 1.6, 1.0)
+    b += tht(9, 7.0, -2.75, 1.1, 0.6)
+    return footprint("Transformer_EE10_THT7_P2.5mm_Row10.4mm", "Lying EE10 bobbin, 7 of its 8 pins through the card (pitch 2.5 mm, rows 10.4 mm, pin 8 cut off), "
+                     "hole 9 for a wire end", "through_hole", b, 7.9, -7.9)
 
 
 def hdr():
@@ -164,7 +161,7 @@ def midhole():
     return footprint("WireHole_D4.6mm_Drill3.0mm", "Plated wire hole 3.0 mm, pad 4.6 mm (MID fly lead, DAB cards)", "through_hole", b, -3.6, 3.6)
 
 
-SPECS = {"Infineon_PG-HDSOP-16_TOLT": tolt, "ClampHole_M2.5_NPTH_2.7mm": hole, "Transformer_EE10_THT8_PinsBent": ee10,
+SPECS = {"Infineon_PG-HDSOP-16_TOLT": tolt, "ClampHole_M2.5_NPTH_2.7mm": hole, "Transformer_EE10_THT7_P2.5mm_Row10.4mm": ee10,
          "Samtec_SHF-105-01-L-D-TH": hdr, "Wuerth_REDCUBE-PressFit_7462810_M3": term, "WireHole_D4.6mm_Drill3.0mm": midhole}
 
 

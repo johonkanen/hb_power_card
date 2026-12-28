@@ -48,10 +48,10 @@ def build():
             desc="Shunt regulator SOT-23 (TI DBZ pinout: 1 K, 2 REF, 3 A)"),
         box("XC6206", "U", [(3, "VIN", PAS)], [(2, "VOUT", PAS), (1, "GND", PAS)],
             desc="3.3 V LDO SOT-23 (1 GND, 2 VOUT, 3 VIN)"),
-        box("T_EE10", "T", [(1, "P1", PAS), (2, "P2", PAS)],
-            [(6, "HA", PAS), (7, "HB", PAS), (8, "HC", PAS), (5, "LA", PAS), (3, "LB", PAS), (4, "LC", PAS)],
-            desc="Gate-supply transformer on an EE10 bobbin, 8 pins bent flat: primary 2 (start) - 1, HS secondary 6 (start) - 7 (tap) - "
-                 "8 (end = Kelvin source), LS secondary 5 (start) - 3 (tap) - 4 (end)"),
+        box("T_EE10", "T", [(9, "P1", PAS), (1, "P2", PAS)],
+            [(7, "HA", PAS), (6, "HB", PAS), (5, "HC", PAS), (2, "LA", PAS), (4, "LB", PAS), (3, "LC", PAS)],
+            desc="Gate-supply transformer on a lying EE10 bobbin, pin 8 cut off: primary 1 (start) - 9 (wire end in its own hole), HS secondary "
+                 "7 (start) - 6 (tap) - 5 (end = Kelvin source), LS secondary 2 (start) - 4 (tap) - 3 (end)"),
     ]
     l, r = header(range(1, 11))
     syms.append(box("HDR_2X5", "J", l, r, show_pin_names=False, desc="Keyed shrouded header 2x5, 1.27 mm"))

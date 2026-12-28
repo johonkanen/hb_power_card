@@ -43,18 +43,15 @@ def tolt():
 
 
 def ee10():
-    """EE10 core set on a through-hole bobbin, drawn with 8.0 mm rows and the pins bent outwards (sizes TDK E141: core 10.4 wide and 11.2 high, bobbin
-    10.15 x 10.2, pins 0.5). Drawn 0.6 mm above the card on the bent pins, so 11.8 high; tips at 11.8 over all."""
-    base = box(-5.075, 5.075, 2.6, 5.1, 0.6, 2.4).union(box(-5.075, 5.075, -5.1, -2.6, 0.6, 2.4))
+    """Lying EE10 bobbin with its core set. Only the pins' places are the seller's; the rest is drawn at the largest size that is allowed
+    (11 x 13, 12 high). Pins trimmed 0.7 mm below the card (1.6 mm thick), pin 8 cut off."""
+    rails = box(-5.5, 5.5, 4.0, 6.5, 0.0, 3.0).union(box(-5.5, 5.5, -6.5, -4.0, 0.0, 3.0))
     pins = cq.Workplane("XY")
-    for i in range(4):
-        x = (i - 1.5) * 2.54
-        for s in (-1, 1):
-            pins = pins.add(box(x - 0.25, x + 0.25, *sorted((s * 3.75, s * 5.9)), 0.0, 0.5)).add(box(x - 0.25, x + 0.25, *sorted((s * 3.75, s * 4.25)), 0.5, 0.7))
-    core = box(-5.2, 5.2, -2.4, 2.4, 0.6, 11.8).cut(box(-3.9, 3.9, -2.5, 2.5, 1.9, 10.5))
-    winding = box(-3.4, 3.4, -3.6, 3.6, 2.9, 9.5)
-    flange = box(-3.6, 3.6, -4.4, 4.4, 9.5, 9.9).union(box(-3.6, 3.6, -4.4, 4.4, 2.4, 2.9))
-    return [("bobbin", base.union(flange), PLASTIC), ("terminals", pins.combine(), TIN), ("core", core, FERRITE), ("winding", winding, (0.72, 0.4, 0.18))]
+    for x, y in ((3.75, 5.2), (1.25, 5.2), (-1.25, 5.2), (-3.75, 5.2), (-3.75, -5.2), (-1.25, -5.2), (1.25, -5.2)):
+        pins = pins.add(cq.Workplane("XY").center(x, y).circle(0.3).extrude(-2.3))
+    core = box(-5.2, 5.2, -5.1, 5.1, 3.4, 9.0).cut(box(-3.9, 3.9, -3.9, 3.9, 3.3, 9.1))
+    winding = box(-3.8, 3.8, -3.8, 3.8, 1.5, 12.0)
+    return [("bobbin", rails, PLASTIC), ("terminals", pins.combine(), TIN), ("core", core, FERRITE), ("winding", winding, (0.72, 0.4, 0.18))]
 
 
 def hdr():
@@ -81,7 +78,7 @@ def term():
 
 
 # name -> (parts, outside size x, y, z min, z max)
-MODELS = {"Infineon_PG-HDSOP-16_TOLT": (tolt, 10.1, 15.2, 0.0, 2.36), "Transformer_EE10_THT8_PinsBent": (ee10, 10.4, 11.8, 0.0, 11.8),
+MODELS = {"Infineon_PG-HDSOP-16_TOLT": (tolt, 10.1, 15.2, 0.0, 2.36), "Transformer_EE10_THT7_P2.5mm_Row10.4mm": (ee10, 11.0, 13.0, -2.3, 12.0),
           "Samtec_SHF-105-01-L-D-TH": (hdr, 5.59, 12.7, -1.91, 5.33), "Wuerth_REDCUBE-PressFit_7462810_M3": (term, 5.0, 5.0, -2.1, 7.0)}
 
 
