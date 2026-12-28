@@ -64,19 +64,23 @@ Standard leaves J4 empty; DAB leaves R1 and R2 off. R1 / R2 must be 500 V parts:
 ## Winding T1
 
 EE10 core and through-hole bobbin, as in the built unit, with the **pins bent flat** and soldered like an SMD part (no pins on
-the heatsink side). 12 transformers for 12 cards. The pads take two kinds of bobbin; measure yours before ordering the cards:
+the heatsink side). 12 transformers for 12 cards. Chosen 2026-12-28: the **lying ("horizontal") bobbin** from AliExpress, sold as
+"EE10 Ferrite Magnetic Core + 4+4Pins Bobbin, Horizontal, Pin Pitch 2.5 mm, Array Pitch 10.4 mm", 15 sets a lot. Its sizes are the
+seller's; measure one before ordering the cards:
 
 | | Must be |
 |---|---|
 | Pins | 4 + 4, 2.5 to 2.6 mm apart in the row |
-| Pin rows **10.16 mm** apart (middle to middle; the old gate board's holes) | bend the pins **inwards**, trim so that the tips of the two rows stay at least 6.5 mm apart |
-| Pin rows **8.0 mm** apart | bend the pins **outwards**, trim to at most 11.8 mm over the tips |
-| Body with core | at most 11 x 11 mm |
-| Core | EE10, **no air gap**, AL about 850 nH (a gapped core gives too much magnetising current) |
+| Pin rows **10.4 mm** apart, middle to middle (10.16 mm, the old gate board's holes, fits too) | bend the pins **inwards**, trim so that the tips of the two rows stay at least 6.5 mm apart; about 1 mm of each pin lies flat on its pad |
+| Body with core | at most 13 mm across the pin rows, 11 mm along them (checked in the 3D model at 12 mm height) |
+| Core | EE10, **no air gap**, AL about 850 nH (a gapped core gives too much magnetising current). The seller does not say: 10 turns on a closed core must give about 85 uH, much less means a gap |
+
+Spare choice: a standing ("vertical") bobbin with rows 8.0 mm apart. Bend its pins **outwards**, at most 11.8 mm over the tips.
 
 Wind first and solder the wires to the pins close to the plastic. Then bend the pins **below** those joints, with a small radius
 (at most 0.5 mm inside), so that they lie flat on the card. The transformer then stands about 1 to 1.5 mm above it. Pins bent
-inwards must stay clear of the winding above them, pins 6 to 8 (high side) above all. Try one spare bobbin first: no pin may come loose.
+inwards must stay clear of the winding and the core above them, pins 6 to 8 (high side) above all: the ferrite counts as a
+conductor, so put polyimide tape between it and the pins. Try one spare bobbin first: no pin may come loose.
 
 Wind every part in the **same direction of rotation**, from its start to its end. Seen from above with the clamp-screw side
 towards you, the pads are **4 3 2 1** from the left along the card edge and **5 6 7 8** from the left on the screw side; the white dot is at pad 1.
@@ -90,7 +94,7 @@ towards you, the pads are **4 3 2 1** from the left along the card edge and **5 
 | High side, part 2 (goes on from there) | 4 | 7 HS_TB | 8 HS_KS |
 
 The tap is **TB**. KS (the Kelvin source) is the end of the winding, not the tap. Enamelled wire of 0.2 mm: each winding is one
-layer (window 6.6 mm wide on TDK's bobbin). Wind the primary first, then the low side, then polyimide tape, then the high side
+layer, 24 turns take about 5.5 mm (window 6.6 mm wide on TDK's bobbin; measure it on this one). Wind the primary first, then the low side, then polyimide tape, then the high side
 on top: it carries the switch node.
 
 **Pad 5 (low side) stands next to pad 6 (high side)**, 1.85 mm between the pads, with the bus voltage across. Put a sleeve on the

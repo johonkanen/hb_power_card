@@ -3,6 +3,13 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
+## 2026-12-28: T1 bobbin chosen: lying EE10, rows 10.4 mm apart (Claude Opus 5.6)
+
+Text only (`fab/ORDER.md`, Winding T1); board and footprint unchanged. AliExpress kit, 4 + 4 pins, 2.5 mm pitch, pins bent inwards.
+Calculated: about 1 mm of pin flat on the pad (a little more than with rows of 10.16 mm), 0.5 mm of pad outside the pin. A body
+of 13 mm across the rows x 11 mm x 12 mm high keeps at least 1 mm to everything outside its card in the 3D assembly and does not reach
+the press bar. Not measured, bent or wound yet.
+
 ## 2026-12-26: T1 on an EE10 with its pins bent flat (merged to `main`, Claude Opus 5.6)
 
 Replaces the ER 11/5 (entry below): the core of the built unit, wound on a through-hole bobbin that is soldered flat like an SMD part.
