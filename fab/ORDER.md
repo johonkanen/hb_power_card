@@ -40,8 +40,8 @@ populations: **standard** (AFE legs, inverter legs) and **dab** (DAB primary / s
 - **Which way the diodes point** (T1 end up, header end down; D11 and D12 are on the bottom side, the others on the top; the band is the cathode):
   band **up** (T1 end) on D12, D13, D14, D22, D24; band **down** (header end) on D11, D23; band **towards U2** on D21.
 - No fiducials on the board. JLC places using the pads, or adds fiducials on the panel rails.
-- **Q1 / Q2 are not in the JLC files** (user 2026-12-23: hand-soldered; JLC stock 0). Their pads and T1's stay empty at
-  JLC: ask that no solder paste is printed on them.
+- **Q1 / Q2 are not in the JLC files** (user 2026-12-23: hand-soldered; JLC stock 0). Their pads stay empty at
+  JLC: ask that no solder paste is printed on them (T1 is through-hole, no paste).
 
 ## Hand-fitted after assembly (`*/hand_fit.csv`)
 
