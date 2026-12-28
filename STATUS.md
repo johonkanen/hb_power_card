@@ -3,7 +3,7 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
-## 2026-12-28: T1 through-hole again (branch `t1-through-hole`, Claude Opus 5.6)
+## 2026-12-28: T1 through-hole again (Claude Opus 5.6)
 
 The user tried the bent pins: the bobbin breaks or the pins come loose. T1 is now a lying EE10 bobbin through the card, its pins trimmed
 to at most 0.7 mm on side A, with an oversized insulating pad towards the heatsink (user's decision). `fab/ORDER.md`, Winding T1.
