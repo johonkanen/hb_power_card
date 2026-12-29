@@ -37,7 +37,8 @@ row(sh, g(30), g(180), [(f"C{i}", "MID", "DC-") for i in range(11, 14)])
 row(sh, g(100), g(156), [("R1", "DC+", "MID")])
 row(sh, g(100), g(180), [("R2", "MID", "DC-")])
 sh.text("3 + 3 (user 2026-11-23; the plan had 4 + 4 and an RC damper footprint). DAB: the transformer split capacitors;\n"
-        "Sense / Plain: series pairs across the bus. R1 / R2 1 MOhm: MID balance, not fitted on DAB cards.", g(20), g(198))
+        "Sense / Plain: series pairs across the bus. R1 / R2 1 MOhm: MID balance, on every card\n"
+        "(DAB: they set MID to half the bus before the DAB starts).", g(20), g(198))
 
 title(sh, "GND to DC-: on the baseboard, not here", g(200), g(140))
 two(sh, "R5", g(214), g(156), "GND", "DC-", horizontal=True)

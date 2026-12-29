@@ -4122,7 +4122,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "S"
+		(property "Fit" "SD"
 			(at 127 198.12 0)
 			(effects
 				(font
@@ -4280,7 +4280,7 @@
 				(hide yes)
 			)
 		)
-		(property "Fit" "S"
+		(property "Fit" "SD"
 			(at 127 228.6 0)
 			(effects
 				(font
@@ -4386,7 +4386,7 @@
 			)
 		)
 	)
-	(text "3 + 3 (user 2026-11-23; the plan had 4 + 4 and an RC damper footprint). DAB: the transformer split capacitors;\nSense / Plain: series pairs across the bus. R1 / R2 1 MOhm: MID balance, not fitted on DAB cards."
+	(text "3 + 3 (user 2026-11-23; the plan had 4 + 4 and an RC damper footprint). DAB: the transformer split capacitors;\nSense / Plain: series pairs across the bus. R1 / R2 1 MOhm: MID balance, on every card\n(DAB: they set MID to half the bus before the DAB starts)."
 		(exclude_from_sim no)
 		(at 25.4 251.46 0)
 		(effects

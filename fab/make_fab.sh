@@ -4,7 +4,8 @@
 #   OUT/gerber/                     the same files unzipped
 #   OUT/pos.csv                     KiCad position file (all parts)
 #   OUT/via_in_pad.txt              vias whose drill touches a same-net pad (fab/via_in_pad.py): order "via in pad"
-#   OUT/standard/, OUT/dab/         jlc_bom.csv, jlc_cpl.csv (JLC assembly) and hand_fit.csv per population
+#   OUT/jlc_bom.csv, OUT/jlc_cpl.csv   JLC assembly, the same for all six cards (stops if the two populations differ)
+#   OUT/hand_fit_standard.csv, OUT/hand_fit_dab.csv   the parts JLC does not place, per population (DAB: + J4)
 #   OUT/README.md                   order settings (copied from fab/ORDER.md)
 # OUT is fab/out (not committed) and the only copy (user 2026-12-29). DEST=/some/dir fab/make_fab.sh copies it there too:
 # everything in that folder is deleted first.
@@ -28,7 +29,10 @@ $CLI pcb export pos --side both --format csv --units mm --exclude-dnp -o "$OUT/p
 for v in standard dab; do
     python3 fab/make_jlc.py $v "$OUT/$v"
     python3 fab/make_cpl.py "$OUT/pos.csv" "$OUT/$v/jlc_bom.csv" "$OUT/$v/jlc_cpl.csv"
+    mv "$OUT/$v/hand_fit.csv" "$OUT/hand_fit_$v.csv"
 done
+diff -r "$OUT/standard" "$OUT/dab" || { echo "make_fab: the populations need different JLC files"; exit 1; }
+mv "$OUT/standard/jlc_bom.csv" "$OUT/standard/jlc_cpl.csv" "$OUT/"; rm -r "$OUT/standard" "$OUT/dab"
 cp fab/ORDER.md "$OUT/README.md"
 REV="$(git rev-parse --short HEAD)$(git diff --quiet -- kicad fab || echo " + uncommitted changes")"
 echo "Generated from hb_power_card commit $REV on $(date -I)." > "$OUT/SOURCE.txt"

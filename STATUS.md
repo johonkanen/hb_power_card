@@ -3,6 +3,15 @@
 Plan: `CARD_REV1_PLAN.md`. Branch `main` (the version to order; work branches `card-rev1`, `dab-4kw`). Newest entry on top.
 
 
+## 2026-12-29: balance resistors on the DAB cards too, one assembly order (Claude Opus 5.6)
+
+User: the DAB cards need R1 / R2 as well, so that the split capacitors are balanced when the DAB is first started. They are now fitted on every
+card. No copper or placement change. JLC's files are the same for all six cards, so `make_fab.sh` writes one set; only J4 (DAB lead) differs.
+
+- Nothing else sets MID while the DAB is off: the baseboard has no load on the DAB cards' SW or MID.
+- The resistors carry 225 uA at 450 V, 50 mW each. Q1 / Q2 leakage is 1 uA typical, 75 uA at most (25 C, 650 V): at most about 37 V of offset.
+- Time constant: 500 kOhm x 13.2 uF = 6.6 s nominal, shorter with the capacitors' loss of capacitance under bias.
+
 ## 2026-12-28: T1 through-hole again (Claude Opus 5.6)
 
 The user tried the bent pins: the bobbin breaks or the pins come loose. T1 is now a lying EE10 bobbin through the card, its pins trimmed

@@ -4091,7 +4091,7 @@
 				)
 			)
 		)
-		(property "Fit" "S"
+		(property "Fit" "SD"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6712,7 +6712,7 @@
 				)
 			)
 		)
-		(property "Fit" "S"
+		(property "Fit" "SD"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)

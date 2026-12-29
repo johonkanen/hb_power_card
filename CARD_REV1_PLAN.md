@@ -86,7 +86,7 @@ AFE / inverter plain, DAB). It is a draft: nothing is ordered and nothing is pus
 |---|---|---|---|
 | Sense | AFE leg 1, inverter leg B | shunt, ADuM7701 and its supply, 8 × 2220 as series pairs with both 1 MΩ | MID terminal, damper |
 | Plain | AFE leg 2, inverter leg A | as Sense, but a soldered copper link across the shunt pads and no ADuM7701 parts | MID terminal, damper |
-| DAB | DAB primary, DAB secondary | 6 × 2220 (3 per half), MID terminal, copper link across the shunt pads | ADuM7701 parts, 1 MΩ pair, 4th cap per half, damper |
+| DAB | DAB primary, DAB secondary | 6 × 2220 (3 per half), MID terminal, copper link across the shunt pads | ADuM7701 parts, 4th cap per half, damper (the 1 MΩ pair is fitted since 2026-12-29) |
 
 The schematic carries the variants as KiCad design variants or as a `variant` field per part; the BOM script writes
 one BOM per variant.

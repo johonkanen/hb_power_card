@@ -14,8 +14,8 @@ C9,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SD,TDK C5750X6S2W225K250KA,"bank,
 C11,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SD,TDK C5750X6S2W225K250KA,"bank, MID to DC-"
 C12,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SD,TDK C5750X6S2W225K250KA,"bank, MID to DC-"
 C13,C,2.2u 450V,Capacitor_SMD:C_2220_5750Metric,SD,TDK C5750X6S2W225K250KA,"bank, MID to DC-"
-R1,R,1M,Resistor_SMD:R_1206_3216Metric,S,Yageo RV1206FR-071ML 500 V,"MID balance, DC+ to MID"
-R2,R,1M,Resistor_SMD:R_1206_3216Metric,S,Yageo RV1206FR-071ML 500 V,"MID balance, MID to DC-"
+R1,R,1M,Resistor_SMD:R_1206_3216Metric,SD,Yageo RV1206FR-071ML 500 V,"MID balance, DC+ to MID"
+R2,R,1M,Resistor_SMD:R_1206_3216Metric,SD,Yageo RV1206FR-071ML 500 V,"MID balance, MID to DC-"
 R5,R,n.f.,Resistor_SMD:R_0805_2012Metric,,,0R for bench tests of a loose card only: GND joins DC- on the baseboard
 J1,TERM,DC+,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3,SD,Wuerth 7462810,"M3 press-fit, 70 A; cut the pins to 0.5 mm above side A after fitting"
 J2,TERM,DC-,hb_card:Wuerth_REDCUBE-PressFit_7462810_M3,SD,Wuerth 7462810,"M3 press-fit, 70 A"
