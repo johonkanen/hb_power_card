@@ -6,15 +6,15 @@
 #   OUT/via_in_pad.txt              vias whose drill touches a same-net pad (fab/via_in_pad.py): order "via in pad"
 #   OUT/standard/, OUT/dab/         jlc_bom.csv, jlc_cpl.csv (JLC assembly) and hand_fit.csv per population
 #   OUT/README.md                   order settings (copied from fab/ORDER.md)
-# OUT is fab/out (not committed); with DEST set (default C:\dev\ac_psu_revb\half_bridge) it is copied there too.
-#   fab/make_fab.sh                 DEST=/some/dir fab/make_fab.sh            DEST= fab/make_fab.sh (no copy)
+# OUT is fab/out (not committed) and the only copy (user 2026-12-29). DEST=/some/dir fab/make_fab.sh copies it there too:
+# everything in that folder is deleted first.
 # Run tools/check_all.sh first: this script does not run the DRC.
 set -eu
 cd "$(dirname "$0")/.."
 CLI=tools/p2k/bin/kicad-cli
 PCB=kicad/hb_card.kicad_pcb
 OUT=fab/out
-DEST=${DEST-/mnt/c/dev/ac_psu_revb/half_bridge}
+DEST=${DEST-}
 python3 fab/bom.py --check >/dev/null || { echo "make_fab: fab/bom_*.csv out of date (python3 fab/bom.py)"; exit 1; }
 rm -rf "$OUT"; mkdir -p "$OUT/gerber"
 tools/p2k/bin/kipy fab/via_in_pad.py "$OUT/via_in_pad.txt" 2>&1 | grep -v "Debug:"
